@@ -282,6 +282,28 @@ if (indRoot) {
   new IntersectionObserver(([e]) => indRoot.classList.toggle("live", e.isIntersecting), { threshold: 0.3 }).observe(indRoot);
 }
 
+// Stack: the lit layer spotlights its tools in both marquees; cycles on its own until someone points at it
+const stack = $("#stack"), layerBtns = $$("[data-layer]");
+if (stack && layerBtns.length) {
+  const cap = $("[data-layer-cap]");
+  let k = 0, held = false, seen = false;
+  const pick = (i) => {
+    k = i;
+    const b = layerBtns[i];
+    layerBtns.forEach((x) => x.setAttribute("aria-pressed", x === b));
+    stack.dataset.focus = b.dataset.layer;
+    cap.style.setProperty("--c", `var(--l-${b.dataset.layer})`);
+    $("b", cap).textContent = b.dataset.tools;
+    $("span", cap).textContent = b.dataset.text;
+    cap.animate?.([{ opacity: 0, transform: "translateY(8px)" }, { opacity: 1, transform: "none" }], { duration: reduceMotion ? 0 : 450, easing: "cubic-bezier(.16,1,.3,1)" });
+  };
+  layerBtns.forEach((b, i) => ["mouseenter", "focus", "click"].forEach((e) => b.addEventListener(e, () => { held = true; if (k !== i) pick(i); })));
+  $(".stack-mid", stack).addEventListener("mouseleave", () => (held = false));
+  new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.4 }).observe(stack);
+  pick(0);
+  if (!reduceMotion) setInterval(() => seen && !held && pick((k + 1) % layerBtns.length), 2800);
+}
+
 // Marquee: clone sets until half the track covers the widest screen, so -50% loops seamlessly anywhere
 const tracks = $$(".marquee-track");
 tracks.forEach((t) => {
@@ -322,10 +344,14 @@ if (form) {
     input.setAttribute("aria-invalid", rule ? String(!ok) : "false");
     return ok || !rule;
   };
-  // ticket dot travels From -> To as required fields become valid
-  const progress = () => {
-    form.classList.remove("sent");
-    form.style.setProperty("--p", Object.keys(rules).filter((n) => rules[n](form.elements[n].value)).length / 3);
+  // side panel ready check fills as the required blanks become valid
+  const progress = (sent) => {
+    form.classList.toggle("sent", !!sent);
+    const done = sent ? Object.keys(rules) : Object.keys(rules).filter((n) => rules[n](form.elements[n].value));
+    form.dataset.done = done.length;
+    $("[data-filled]", form).textContent = done.length;
+    $("[data-say]", form).textContent = sent ? "Sent. Talk soon." : ["Three quick things and we're set", "Good start, two to go", "Almost there, one more", "Ready to send"][done.length];
+    $$("[data-need]", form).forEach((li) => li.classList.toggle("done", done.includes(li.dataset.need)));
   };
   $$(".input", form).forEach((i) => {
     i.addEventListener("input", () => { check(i, false); progress(); });
@@ -366,8 +392,7 @@ if (form) {
         services: $$("[name=services]:checked", form).map((c) => c.value).join(", ") || "-",
       }, { publicKey: EMAILJS.publicKey });
       form.reset();
-      progress();
-      form.classList.add("sent");
+      progress(true);
       $$(".field", form).forEach((f) => f.classList.remove("ok", "bad"));
       setStatus("Thanks. Your message is on its way, we'll reply within one business day.", "ok");
     } catch (err) {

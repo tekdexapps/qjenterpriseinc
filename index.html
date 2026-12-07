@@ -355,20 +355,20 @@
     <!-- Stack: two counter-running marquees -->
     <section id="stack" class="py-24 md:py-28">
       <div class="mx-auto max-w-[1320px] px-5 md:px-8">
-        <h2 data-split class="text-4xl tracking-[-0.01em] md:text-5xl">Technology we build with</h2>
-        <ul data-reveal style="--d:1" class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-soft">
-          <li class="flex items-center gap-2"><span class="size-2 rounded-full bg-l-sw"></span>Frontend</li>
-          <li class="flex items-center gap-2"><span class="size-2 rounded-full bg-l-ops"></span>Backend</li>
-          <li class="flex items-center gap-2"><span class="size-2 rounded-full bg-l-data"></span>Databases</li>
-          <li class="flex items-center gap-2"><span class="size-2 rounded-full bg-l-cloud"></span>Cloud &amp; DevOps</li>
-          <li class="flex items-center gap-2"><span class="size-2 rounded-full bg-l-ai"></span>AI &amp; Automation</li>
-        </ul>
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <h2 data-split class="text-4xl tracking-[-0.01em] md:text-6xl lg:col-span-7">Technology we build with</h2>
+          <p data-reveal style="--d:1" class="max-w-[46ch] text-lg leading-relaxed text-soft lg:col-span-5 lg:justify-self-end">We pick proven tools over trendy ones, and choose each layer for the job it has to do. 27 technologies across five layers, one team that knows how they fit together.</p>
+        </div>
       </div>
-      <div class="mt-12 grid gap-3">
+      <div class="mt-12">
         <div class="marquee" style="--dur:48s"><div class="marquee-track">
           <ul aria-label="Frontend, backend and database technologies"><li class="tech" style="--c:var(--l-sw)"><i></i>React</li><li class="tech" style="--c:var(--l-sw)"><i></i>Next.js</li><li class="tech" style="--c:var(--l-sw)"><i></i>Vue</li><li class="tech" style="--c:var(--l-sw)"><i></i>TypeScript</li><li class="tech" style="--c:var(--l-sw)"><i></i>Tailwind CSS</li><li class="tech" style="--c:var(--l-ops)"><i></i>Node.js</li><li class="tech" style="--c:var(--l-ops)"><i></i>Python</li><li class="tech" style="--c:var(--l-ops)"><i></i>Django</li><li class="tech" style="--c:var(--l-ops)"><i></i>FastAPI</li><li class="tech" style="--c:var(--l-ops)"><i></i>Go</li><li class="tech" style="--c:var(--l-ops)"><i></i>Java</li><li class="tech" style="--c:var(--l-data)"><i></i>PostgreSQL</li><li class="tech" style="--c:var(--l-data)"><i></i>MongoDB</li><li class="tech" style="--c:var(--l-data)"><i></i>MySQL</li><li class="tech" style="--c:var(--l-data)"><i></i>Redis</li></ul>
           <ul aria-hidden="true"><li class="tech" style="--c:var(--l-sw)"><i></i>React</li><li class="tech" style="--c:var(--l-sw)"><i></i>Next.js</li><li class="tech" style="--c:var(--l-sw)"><i></i>Vue</li><li class="tech" style="--c:var(--l-sw)"><i></i>TypeScript</li><li class="tech" style="--c:var(--l-sw)"><i></i>Tailwind CSS</li><li class="tech" style="--c:var(--l-ops)"><i></i>Node.js</li><li class="tech" style="--c:var(--l-ops)"><i></i>Python</li><li class="tech" style="--c:var(--l-ops)"><i></i>Django</li><li class="tech" style="--c:var(--l-ops)"><i></i>FastAPI</li><li class="tech" style="--c:var(--l-ops)"><i></i>Go</li><li class="tech" style="--c:var(--l-ops)"><i></i>Java</li><li class="tech" style="--c:var(--l-data)"><i></i>PostgreSQL</li><li class="tech" style="--c:var(--l-data)"><i></i>MongoDB</li><li class="tech" style="--c:var(--l-data)"><i></i>MySQL</li><li class="tech" style="--c:var(--l-data)"><i></i>Redis</li></ul>
         </div></div>
+        <div class="stack-mid" data-reveal>
+          <p class="layer-words"><button type="button" data-layer="sw" data-text="Fast, accessible interfaces that hold up on every screen." data-tools="5 tools" style="--c:var(--l-sw)" aria-pressed="true">Frontend</button><span class="sep" aria-hidden="true">/</span><button type="button" data-layer="ops" data-text="APIs and services built for real traffic, not just demos." data-tools="6 tools" style="--c:var(--l-ops)" aria-pressed="false">Backend</button><span class="sep" aria-hidden="true">/</span><button type="button" data-layer="data" data-text="The right store for each job, from relational data to cache." data-tools="4 tools" style="--c:var(--l-data)" aria-pressed="false">Databases</button><span class="sep" aria-hidden="true">/</span><button type="button" data-layer="cloud" data-text="Infrastructure as code, containers and automated releases." data-tools="6 tools" style="--c:var(--l-cloud)" aria-pressed="false">Cloud &amp; DevOps</button><span class="sep" aria-hidden="true">/</span><button type="button" data-layer="ai" data-text="Models, agents and workflows wired into the systems you run." data-tools="6 tools" style="--c:var(--l-ai)" aria-pressed="false">AI &amp; Automation</button></p>
+          <p class="layer-cap" data-layer-cap aria-live="polite" style="--c:var(--l-sw)"><b>5 tools</b><span>Fast, accessible interfaces that hold up on every screen.</span></p>
+        </div>
         <div class="marquee rev" style="--dur:42s"><div class="marquee-track">
           <ul aria-label="Cloud, DevOps, AI and automation technologies"><li class="tech" style="--c:var(--l-cloud)"><i></i>AWS</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Azure</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Google Cloud</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Docker</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Kubernetes</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Terraform</li><li class="tech" style="--c:var(--l-ai)"><i></i>PyTorch</li><li class="tech" style="--c:var(--l-ai)"><i></i>TensorFlow</li><li class="tech" style="--c:var(--l-ai)"><i></i>OpenAI</li><li class="tech" style="--c:var(--l-ai)"><i></i>LangChain</li><li class="tech" style="--c:var(--l-ai)"><i></i>Hugging Face</li><li class="tech" style="--c:var(--l-ai)"><i></i>ServiceNow</li></ul>
           <ul aria-hidden="true"><li class="tech" style="--c:var(--l-cloud)"><i></i>AWS</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Azure</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Google Cloud</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Docker</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Kubernetes</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Terraform</li><li class="tech" style="--c:var(--l-ai)"><i></i>PyTorch</li><li class="tech" style="--c:var(--l-ai)"><i></i>TensorFlow</li><li class="tech" style="--c:var(--l-ai)"><i></i>OpenAI</li><li class="tech" style="--c:var(--l-ai)"><i></i>LangChain</li><li class="tech" style="--c:var(--l-ai)"><i></i>Hugging Face</li><li class="tech" style="--c:var(--l-ai)"><i></i>ServiceNow</li></ul>
@@ -376,52 +376,51 @@
       </div>
     </section>
 
-    <!-- Contact: the terminus -->
+    <!-- Contact: a fill-in-the-blanks project brief -->
     <section id="contact" class="relative overflow-x-clip">
       <div class="heat top-1/3 right-[10%] h-[460px] w-[620px]" aria-hidden="true"></div>
-      <div class="mx-auto grid max-w-[1320px] gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-12">
-        <div class="lg:col-span-5">
-          <h2 data-split class="text-4xl tracking-[-0.01em] md:text-6xl">Let's build what's next</h2>
-          <p data-reveal style="--d:1" class="mt-5 max-w-[42ch] text-lg leading-relaxed text-soft">Tell us about your project. We respond within one business day.</p>
-          <dl data-reveal style="--d:2" class="mt-12 grid gap-7">
-            <div class="flex gap-4"><i class="ph ph-envelope-simple mt-0.5 text-2xl text-l-ai" aria-hidden="true"></i><div><dt class="text-sm text-soft">Email</dt><dd><a class="text-lg font-medium underline-offset-4 hover:underline" href="mailto:info@qjenterpriseinc.net">info@qjenterpriseinc.net</a></dd></div></div>
-            <div class="flex gap-4"><i class="ph ph-phone mt-0.5 text-2xl text-l-ai" aria-hidden="true"></i><div><dt class="text-sm text-soft">Phone</dt><dd><a class="num text-lg font-medium underline-offset-4 hover:underline" href="tel:+12092871835">+1 209 287 1835</a></dd></div></div>
-            <div class="flex gap-4"><i class="ph ph-map-pin mt-0.5 text-2xl text-l-ai" aria-hidden="true"></i><div><dt class="text-sm text-soft">Headquarters</dt><dd class="text-lg font-medium">6575 Concerto Dr<br>Eastvale, CA 92880</dd></div></div>
-          </dl>
-          <p data-reveal class="mt-10 max-w-[44ch] border-t border-rule pt-6 text-soft"><span class="font-semibold text-ink">Enterprise inquiries.</span> Custom SLAs, dedicated teams and long-term engagements are available on request.</p>
+      <div class="mx-auto max-w-[1320px] px-5 py-24 md:px-8 md:py-32">
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <h2 data-split class="text-4xl tracking-[-0.01em] md:text-6xl lg:col-span-7">Let's build what's next</h2>
+          <p data-reveal style="--d:1" class="max-w-[42ch] text-lg leading-relaxed text-soft lg:col-span-5 lg:justify-self-end">Tell us about your project. We respond within one business day.</p>
         </div>
-
-        <div class="lg:col-span-7">
-          <form id="contact-form" data-reveal data-spot novalidate class="ticket card rounded-[24px] p-6 shadow-[0_30px_80px_-40px_color-mix(in_oklab,var(--l-ai)_45%,transparent)] backdrop-blur-xl md:p-10" style="--p:0">
-            <div class="ticket-route" aria-hidden="true">
-              <div><span class="block text-xs font-semibold tracking-[.08em] text-soft uppercase">From</span><span class="font-display text-xl font-medium">Your idea</span></div>
-              <div class="ticket-rail"><span class="ticket-dot"></span></div>
-              <div class="text-right"><span class="block text-xs font-semibold tracking-[.08em] text-soft uppercase">To</span><span class="font-display text-xl font-medium">QJ Enterprise</span></div>
-            </div>
-            <div class="ticket-tear" aria-hidden="true"></div>
-            <fieldset class="min-w-0 border-0 pb-7 pl-9">
-              <legend class="mb-3 font-medium">What are you building? <span class="font-normal text-soft">(optional)</span></legend>
-              <div class="flex flex-wrap gap-2">
-                <label class="line-chip" style="--c:var(--l-ai)"><input type="checkbox" name="services" value="Artificial Intelligence">Artificial Intelligence</label>
-                <label class="line-chip" style="--c:var(--l-sw)"><input type="checkbox" name="services" value="Custom Software">Custom Software</label>
-                <label class="line-chip" style="--c:var(--l-cloud)"><input type="checkbox" name="services" value="Cloud">Cloud</label>
-                <label class="line-chip" style="--c:var(--l-data)"><input type="checkbox" name="services" value="Data &amp; Analytics">Data &amp; Analytics</label>
-                <label class="line-chip" style="--c:var(--l-ops)"><input type="checkbox" name="services" value="DevOps">DevOps</label>
-                <label class="line-chip" style="--c:var(--l-auto)"><input type="checkbox" name="services" value="Automation">Automation</label>
-                <label class="line-chip" style="--c:var(--l-snow)"><input type="checkbox" name="services" value="ServiceNow">ServiceNow</label>
-              </div>
+        <form id="contact-form" data-reveal novalidate class="brief card mt-12" data-done="0">
+          <div class="brief-main">
+            <p class="brief-kicker"><i class="ph ph-note-pencil" aria-hidden="true"></i>Project brief <span aria-hidden="true">·</span> takes about a minute</p>
+            <p class="brief-text">Hi QJ, I'm <span class="field"><label for="f-name" class="sr-only">Name</label><input id="f-name" name="name" class="input" size="10" autocomplete="name" required maxlength="100" placeholder="your name"><span class="err">Please enter your name.</span></span> from <span class="field"><label for="f-company" class="sr-only">Company (optional)</label><input id="f-company" name="company" class="input" size="16" autocomplete="organization" maxlength="120" placeholder="company (optional)"></span>. We'd like help with</p>
+            <fieldset class="brief-chips">
+              <legend class="sr-only">What are you building? (optional)</legend>
+              <label class="line-chip" style="--c:var(--l-ai)"><input type="checkbox" name="services" value="Artificial Intelligence">Artificial Intelligence</label>
+              <label class="line-chip" style="--c:var(--l-sw)"><input type="checkbox" name="services" value="Custom Software">Custom Software</label>
+              <label class="line-chip" style="--c:var(--l-cloud)"><input type="checkbox" name="services" value="Cloud">Cloud</label>
+              <label class="line-chip" style="--c:var(--l-data)"><input type="checkbox" name="services" value="Data &amp; Analytics">Data &amp; Analytics</label>
+              <label class="line-chip" style="--c:var(--l-ops)"><input type="checkbox" name="services" value="DevOps">DevOps</label>
+              <label class="line-chip" style="--c:var(--l-auto)"><input type="checkbox" name="services" value="Automation">Automation</label>
+              <label class="line-chip" style="--c:var(--l-snow)"><input type="checkbox" name="services" value="ServiceNow">ServiceNow</label>
             </fieldset>
-            <div class="field"><label for="f-name" class="mb-2 block font-medium">Name</label><input id="f-name" name="name" class="input" autocomplete="name" required maxlength="100" placeholder="Your full name"><p class="err">Please enter your name.</p></div>
-            <div class="field"><label for="f-email" class="mb-2 block font-medium">Email</label><input id="f-email" name="email" type="email" class="input" autocomplete="email" required maxlength="150" placeholder="you@company.com"><p class="err">Please enter a valid email address.</p></div>
-            <div class="field"><label for="f-company" class="mb-2 block font-medium">Company <span class="font-normal text-soft">(optional)</span></label><input id="f-company" name="company" class="input" autocomplete="organization" maxlength="120" placeholder="Company name"></div>
-            <div class="field"><label for="f-message" class="mb-2 block font-medium">Message</label><textarea id="f-message" name="message" rows="5" class="input resize-y" required minlength="10" maxlength="3000" placeholder="What are you looking to build?"></textarea><p class="err">Please write at least 10 characters.</p></div>
+            <p class="brief-text">You can reach me at <span class="field"><label for="f-email" class="sr-only">Email</label><input id="f-email" name="email" type="email" class="input" size="17" autocomplete="email" required maxlength="150" placeholder="you@company.com"><span class="err">Please enter a valid email address.</span></span>, and here's the idea:</p>
+            <div class="field field-msg"><label for="f-message" class="sr-only">Message</label><textarea id="f-message" name="message" rows="4" class="input" required minlength="10" maxlength="3000" placeholder="What are you looking to build? Goals, timeline, anything we should know."></textarea><span class="err">Please write at least 10 characters.</span></div>
             <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
-            <div class="flex flex-wrap items-center gap-4 pl-9">
-              <button type="submit" class="btn btn-primary disabled:opacity-70"><span data-label>Send message</span> <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></button>
+          </div>
+          <aside class="brief-side">
+            <div class="brief-check">
+              <div class="flex items-baseline justify-between gap-4"><p class="brief-k">Ready check</p><p class="brief-count"><b data-filled>0</b> / 3</p></div>
+              <div class="brief-bar" aria-hidden="true"><i></i><i></i><i></i></div>
+              <p class="brief-say" data-say aria-live="polite">Three quick things and we're set</p>
+              <ul class="brief-needs" role="list"><li data-need="name"><span class="ic" aria-hidden="true"><i class="ph ph-user"></i><i class="ph ph-check"></i></span>Your name</li><li data-need="email"><span class="ic" aria-hidden="true"><i class="ph ph-envelope-simple"></i><i class="ph ph-check"></i></span>A way to reach you</li><li data-need="message"><span class="ic" aria-hidden="true"><i class="ph ph-chat-text"></i><i class="ph ph-check"></i></span>A few words about the idea</li></ul>
+            </div>
+            <div class="grid gap-3">
+              <button type="submit" class="btn btn-primary w-full justify-center disabled:opacity-70"><span data-label>Send message</span> <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></button>
               <p data-status role="status" class="text-sm"></p>
             </div>
-          </form>
-        </div>
+            <dl class="brief-contact">
+              <div><dt><i class="ph ph-envelope-simple" aria-hidden="true"></i>Email</dt><dd><a href="mailto:info@qjenterpriseinc.net">info@qjenterpriseinc.net</a></dd></div>
+              <div><dt><i class="ph ph-phone" aria-hidden="true"></i>Phone</dt><dd><a class="num" href="tel:+12092871835">+1 209 287 1835</a></dd></div>
+              <div><dt><i class="ph ph-map-pin" aria-hidden="true"></i>Headquarters</dt><dd>6575 Concerto Dr, Eastvale, CA 92880</dd></div>
+            </dl>
+            <p class="brief-note"><b>Enterprise inquiries.</b> Custom SLAs, dedicated teams and long-term engagements are available on request.</p>
+          </aside>
+        </form>
       </div>
     </section>
   </main>

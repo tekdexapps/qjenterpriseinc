@@ -340,37 +340,66 @@ body::after {
   @keyframes spin { to { rotate: 1turn; } }
 
   /* ---------- Contact form as stations ---------- */
-  .field { position: relative; padding-left: 2.25rem; padding-bottom: 1.35rem; }
-  .field::before { content: ""; position: absolute; left: 6px; top: 12px; bottom: -6px; width: 4px; background: var(--rule); border-radius: 4px; transition: background-color .5s, box-shadow .5s; }
-  .field:last-of-type::before { display: none; }
-  .field::after { content: ""; position: absolute; left: 0; top: 4px; width: 16px; height: 16px; border-radius: 50%; background: var(--panel); box-shadow: inset 0 0 0 3px var(--rule); transition: background-color .3s, box-shadow .3s; }
-  .field:focus-within::after { box-shadow: inset 0 0 0 3px var(--l-ai); animation: ring 1.6s var(--ease-out-expo) infinite; }
   @keyframes ring { from { box-shadow: inset 0 0 0 3px var(--l-ai), 0 0 0 0 color-mix(in oklab, var(--l-ai) 55%, transparent); } to { box-shadow: inset 0 0 0 3px var(--l-ai), 0 0 0 12px transparent; } }
-  .field.ok::before { background: var(--l-ai); box-shadow: 0 0 12px color-mix(in oklab, var(--l-ai) 60%, transparent); }
-  .field.ok::after { background: var(--l-ai); box-shadow: inset 0 0 0 3px var(--ink); animation: none; }
-  .field.bad::after { box-shadow: inset 0 0 0 3px var(--err); }
-  .input {
-    width: 100%; border-radius: 12px; background: var(--paper); color: var(--ink);
-    box-shadow: inset 0 0 0 1.5px var(--rule); padding: .8rem 1rem; font-size: 1rem; transition: box-shadow .25s;
-  }
-  .input::placeholder { color: var(--soft); opacity: 1; }
-  .input:hover { box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--soft) 60%, var(--rule)); }
-  .input:focus { outline: none; box-shadow: inset 0 0 0 2px var(--l-ai), 0 0 0 5px color-mix(in oklab, var(--l-ai) 15%, transparent); }
-  .field.bad .input { box-shadow: inset 0 0 0 2px var(--err); }
-  .err { display: none; color: var(--err); font-size: .85rem; margin-top: .35rem; }
-  .field.bad .err { display: block; }
 
-  /* Contact form as a route ticket */
-  .ticket-route { display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 1.25rem; }
-  .ticket-rail { position: relative; height: 4px; margin-bottom: .7rem; border-radius: 4px; background: repeating-linear-gradient(90deg, var(--rule) 0 10px, transparent 0 16px); }
-  .ticket-rail::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--p) * 100%); border-radius: inherit; background: var(--l-ai); transition: width .8s var(--ease-out-expo); }
-  .ticket-dot { position: absolute; top: 50%; left: calc(var(--p) * 100%); width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--l-ai); box-shadow: inset 0 0 0 3px var(--ink); transition: left .8s var(--ease-out-expo); }
-  .sent .ticket-rail::before { width: 100%; }
-  .sent .ticket-dot { left: 100%; animation: ring 1.6s var(--ease-out-expo) 3; }
-  .ticket-tear { position: relative; height: 1px; margin: 1.75rem -2.5rem 2rem; border-top: 2px dashed var(--rule); }
-  .ticket-tear::before, .ticket-tear::after { content: ""; position: absolute; top: -13px; width: 24px; height: 24px; border-radius: 50%; background: var(--paper); box-shadow: inset 0 0 0 1px var(--rule); }
-  .ticket-tear::before { left: -12px; } .ticket-tear::after { right: -12px; }
-  @media (max-width: 767px) { .ticket-tear { margin-inline: -1.5rem; } }
+  /* Contact: the form reads as one sentence with blanks; the side panel fills as it becomes sendable */
+  .brief { display: grid; overflow: hidden; border-radius: 1.75rem; }
+  @media (min-width: 1024px) { .brief { grid-template-columns: minmax(0, 1fr) 23rem; } }
+  .brief-main { display: grid; gap: 1.4rem; align-content: start; padding: clamp(1.5rem, 4.5vw, 3.5rem); }
+  .brief-kicker { display: block; font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); }
+  .brief-kicker i { margin-right: .45rem; font-size: 1.05rem; vertical-align: -.15em; color: var(--l-ai); }
+  .brief-text { font-family: var(--font-display); font-size: clamp(1.4rem, 2.5vw, 2.1rem); font-weight: 500; line-height: 1.75; letter-spacing: -.01em; }
+  .brief .field { position: relative; display: inline-block; max-width: 100%; }
+  .brief .input { max-width: 100%; min-width: 6ch; padding: 0 .1em; font: inherit; color: var(--l-ai); background: none; border: 0; border-bottom: 2px dashed color-mix(in oklab, var(--soft) 55%, transparent); border-radius: 0; outline: none; transition: border-color .3s; }
+  @supports (field-sizing: content) { .brief .field:not(.field-msg) .input { field-sizing: content; } }
+  .brief .input::placeholder { color: color-mix(in oklab, var(--soft) 75%, transparent); opacity: 1; }
+  .brief .input:hover { border-bottom-color: var(--soft); }
+  .brief .input:focus, .brief .field.ok .input { border-bottom: 2px solid var(--l-ai); }
+  .brief .field.bad .input { border-bottom: 2px solid var(--err); }
+  .brief .err { display: none; position: absolute; left: 0; top: calc(100% + .1rem); white-space: nowrap; font-family: var(--font-sans); font-size: .8rem; font-weight: 500; line-height: 1.2; letter-spacing: 0; color: var(--err); }
+  .brief .field.bad .err { display: block; }
+  .brief .field-msg { display: block; }
+  .brief .field-msg .input { display: block; width: 100%; min-height: 8.5rem; padding: 1rem 1.15rem; resize: vertical; font: 400 1.1rem/1.6 var(--font-sans); color: var(--ink); border: 0; border-radius: 1rem; background: color-mix(in oklab, var(--ghost) 55%, transparent); box-shadow: inset 0 0 0 1.5px var(--rule); transition: box-shadow .25s; }
+  .brief .field-msg .input:focus { box-shadow: inset 0 0 0 2px var(--l-ai), 0 0 0 5px color-mix(in oklab, var(--l-ai) 15%, transparent); }
+  .brief .field-msg.bad .input { box-shadow: inset 0 0 0 2px var(--err); }
+  .brief .field-msg .err { position: static; margin-top: .45rem; }
+  .brief-chips { display: flex; flex-wrap: wrap; gap: .5rem; min-width: 0; margin: -.4rem 0 .2rem; padding: 0; border: 0; }
+
+  /* side panel: always navy, so it carries its own accent and error tones */
+  .brief-side {
+    --l-ai: #6f9bff; --on-brand: #06102a; --err: #ff8a8d;
+    display: grid; gap: 1.75rem; align-content: start; padding: clamp(1.5rem, 3vw, 2.5rem); color: #e8edf7;
+    background: radial-gradient(120% 70% at 100% 0%, #1f4fd6 0%, transparent 60%), #0b1530;
+  }
+  .brief-check { display: grid; gap: .9rem; }
+  .brief-k { font-size: .78rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: rgb(232 237 247 / .6); }
+  .brief-count { font-family: var(--font-display); font-size: 1rem; color: rgb(232 237 247 / .6); }
+  .brief-count b { font-size: 1.5rem; font-weight: 600; color: #fff; }
+  .brief-bar { display: grid; grid-template-columns: repeat(3, 1fr); gap: .4rem; }
+  .brief-bar i { position: relative; height: 6px; overflow: hidden; border-radius: 6px; background: rgb(255 255 255 / .12); }
+  .brief-bar i::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--l-ai); transform-origin: left; scale: 0 1; transition: scale .5s var(--ease-out-expo); }
+  [data-done="1"] .brief-bar i:nth-child(-n+1)::after, [data-done="2"] .brief-bar i:nth-child(-n+2)::after, [data-done="3"] .brief-bar i::after { scale: 1 1; }
+  [data-done="3"] .brief-bar i::after { background: linear-gradient(90deg, var(--l-ai), #8cc8ff); }
+  .brief-say { min-height: 2.6em; font-family: var(--font-display); font-size: 1.35rem; font-weight: 500; line-height: 1.25; }
+  .brief-needs { display: grid; gap: .5rem; }
+  .brief-needs li { display: flex; align-items: center; gap: .7rem; padding: .55rem .7rem; border-radius: .85rem; font-size: .95rem; color: rgb(232 237 247 / .7); background: rgb(255 255 255 / .04); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .08); transition: color .3s, background-color .3s, box-shadow .3s; }
+  .brief-needs .ic { position: relative; display: grid; place-items: center; flex: none; width: 1.9rem; aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / .08); transition: background-color .3s; }
+  .brief-needs .ic i { grid-area: 1 / 1; font-size: 1rem; transition: opacity .25s, scale .4s var(--ease-out-expo); }
+  .brief-needs .ic i + i { opacity: 0; scale: .4; color: var(--on-brand); }
+  .brief-needs li.done { color: #fff; background: rgb(111 155 255 / .1); box-shadow: inset 0 0 0 1px rgb(111 155 255 / .35); }
+  .brief-needs li.done .ic { background: var(--l-ai); }
+  .brief-needs li.done .ic i:first-child { opacity: 0; scale: .4; }
+  .brief-needs li.done .ic i + i { opacity: 1; scale: 1; }
+  [data-done="3"]:not(.sent) .brief-side .btn-primary { animation: ready 2s var(--ease-out-expo) infinite; }
+  @keyframes ready { from { box-shadow: 0 0 0 0 rgb(111 155 255 / .55); } to { box-shadow: 0 0 0 14px rgb(111 155 255 / 0); } }
+  .brief-contact { display: grid; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid rgb(255 255 255 / .12); }
+  .brief-contact dt { display: flex; align-items: center; gap: .45rem; font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: rgb(232 237 247 / .6); }
+  .brief-contact dt i { font-size: 1rem; color: var(--l-ai); }
+  .brief-contact dd { margin-top: .2rem; font-size: 1.02rem; font-weight: 500; }
+  .brief-contact a { text-underline-offset: 4px; }
+  .brief-contact a:hover { text-decoration: underline; }
+  .brief-note { font-size: .9rem; line-height: 1.55; color: rgb(232 237 247 / .7); }
+  .brief-note b { color: #fff; }
   .line-chip { position: relative; display: inline-flex; align-items: center; gap: .5rem; border-radius: 999px; padding: .5rem .95rem; font-size: .9rem; font-weight: 500; color: var(--soft); box-shadow: inset 0 0 0 1.5px var(--rule); transition: box-shadow .25s, color .25s, background-color .25s, scale .2s; }
   .line-chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 2px var(--c); transition: background-color .25s; }
   .line-chip input { position: absolute; opacity: 0; pointer-events: none; }
@@ -404,6 +433,21 @@ body::after {
   @keyframes marquee { to { translate: -50% 0; } }
   .tech { display: inline-flex; align-items: center; gap: .65rem; white-space: nowrap; border-radius: 999px; padding: .85rem 1.35rem; font-family: var(--font-display); font-size: 1.15rem; font-weight: 500; background: color-mix(in oklab, var(--panel) 70%, transparent); box-shadow: inset 0 0 0 1px var(--rule); transition: box-shadow .3s, color .3s; }
   .tech:hover { box-shadow: inset 0 0 0 1px var(--c); }
+  /* Stack: a giant outlined line of layers between the marquees; the lit layer spotlights its tools */
+  .stack-mid { padding: clamp(2.75rem, 6vw, 5rem) 1.25rem; text-align: center; }
+  .layer-words { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 0 .35em; max-width: 1240px; margin-inline: auto; font-family: var(--font-display); font-size: clamp(2.2rem, 5.4vw, 5.2rem); font-weight: 600; line-height: 1.08; letter-spacing: -.02em; }
+  .layer-words button { color: transparent; -webkit-text-stroke: 1.5px color-mix(in oklab, var(--ink) 50%, transparent); transition: color .45s var(--ease-out-expo), -webkit-text-stroke-color .45s var(--ease-out-expo); }
+  .layer-words button:hover { -webkit-text-stroke-color: var(--c); }
+  .layer-words button[aria-pressed="true"] { color: var(--c); -webkit-text-stroke-color: var(--c); }
+  .layer-words button:focus-visible { outline: 2px solid var(--c); outline-offset: 4px; border-radius: .5rem; }
+  .layer-words .sep { font-weight: 500; color: var(--rule); }
+  .layer-cap { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .4rem .85rem; margin-top: 1.75rem; font-size: 1.1rem; color: var(--soft); }
+  .layer-cap b { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
+  [data-focus] .tech:not(:hover) { transition: opacity .4s, box-shadow .4s; }
+  [data-focus="sw"] .tech:not([style*="l-sw"]), [data-focus="ops"] .tech:not([style*="l-ops"]), [data-focus="data"] .tech:not([style*="l-data"]),
+  [data-focus="cloud"] .tech:not([style*="l-cloud"]), [data-focus="ai"] .tech:not([style*="l-ai"]) { opacity: .32; }
+  [data-focus="sw"] .tech[style*="l-sw"], [data-focus="ops"] .tech[style*="l-ops"], [data-focus="data"] .tech[style*="l-data"],
+  [data-focus="cloud"] .tech[style*="l-cloud"], [data-focus="ai"] .tech[style*="l-ai"] { box-shadow: inset 0 0 0 1px var(--c); }
   .tech i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
 
   /* Split headline words */
