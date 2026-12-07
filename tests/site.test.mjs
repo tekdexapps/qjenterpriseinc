@@ -85,10 +85,10 @@ ok("all internal links and anchors resolve");
 
 // Industries selector
 await p.goto(`${base}/index.html`);
-await p.click('.ind-btn[data-ind="1"]');
-assert.equal(await p.textContent("[data-ind-title]"), "Finance");
-assert.equal(await p.getAttribute('.ind-btn[data-ind="1"]', "aria-pressed"), "true");
-ok("industries selector updates panel and aria-pressed");
+await p.click('.ind-tab[data-ind="1"]');
+assert.equal(await p.textContent(".ind-card.on h3"), "Finance");
+assert.equal(await p.getAttribute('.ind-tab[data-ind="1"]', "aria-expanded"), "true");
+ok("industries deck expands the chosen card and sets aria-expanded");
 
 // Counters end on real values
 await p.locator("[data-count]").first().scrollIntoViewIfNeeded();

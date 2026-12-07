@@ -66,8 +66,8 @@
       </svg>
       <div class="mx-auto grid max-w-[1320px] items-center gap-10 px-5 pt-10 pb-16 md:px-8 lg:min-h-[calc(100dvh-80px)] lg:grid-cols-12 lg:pt-0 lg:pb-10">
         <div class="lg:col-span-6">
-          <h1 data-split class="text-[2.8rem] leading-[1.02] tracking-[-0.01em] sm:text-6xl lg:text-[4.5rem]">Building intelligent digital solutions for the future</h1>
-          <p data-reveal style="--d:2" class="mt-7 max-w-[44ch] text-lg leading-relaxed text-soft">AI, cloud computing, automation and scalable software, engineered for enterprise-grade performance.</p>
+          <h1 data-split class="text-[2.8rem] leading-[1.02] tracking-[-0.01em] sm:text-6xl lg:text-[4.5rem]">Building <span class="text-l-ai">intelligent</span> digital solutions for the future</h1>
+          <p data-reveal style="--d:2" class="mt-7 max-w-[40ch] text-lg leading-relaxed text-soft">AI, cloud computing, automation and scalable software, engineered for enterprise-grade performance.</p>
           <div data-reveal style="--d:3" class="mt-10 flex flex-wrap gap-3">
             <a href="#contact" class="btn btn-primary">Contact Us <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
             <a href="#services" class="btn btn-ghost">Explore Solutions <i class="ph ph-arrow-down" aria-hidden="true"></i></a>
@@ -75,58 +75,25 @@
         </div>
 
         <div class="lg:col-span-6">
-          <svg class="netmap draw h-auto w-full" viewBox="0 0 660 520" role="group" aria-label="QJ service network: six service lines meeting at one hub">
-            <defs><filter id="qj-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="660" height="520"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-            <g aria-hidden="true">
-              <path class="ghost" d="M40 110H200L260 50H420"/>
-              <path class="ghost" d="M470 500V420L620 270"/>
-              <path class="ghost" d="M30 260H120L170 210"/>
-            </g>
-
-            <a href="#svc-ai" aria-label="Artificial Intelligence Solutions"><g class="line" style="--i:0">
-              <path class="rt" pathLength="1" stroke="var(--l-ai)" d="M322 250V150L392 80H600"/>
-              <g class="pop" style="--i:0"><line class="tick" x1="322" y1="190" x2="322" y2="196"/><circle class="st" cx="600" cy="80" r="9"/>
-                <text x="600" y="56" text-anchor="end">Artificial Intelligence</text><text class="sm" x="470" y="104">LLMs</text></g>
-            </g></a>
-
-            <a href="#svc-sw" aria-label="Custom Software Development"><g class="line" style="--i:1">
-              <path class="rt" pathLength="1" stroke="var(--l-sw)" d="M312 258H200L120 178V70"/>
-              <g class="pop" style="--i:1"><circle class="st" cx="120" cy="70" r="9"/>
-                <text x="140" y="75">Custom Software</text><text class="sm" x="176" y="282">Web &amp; mobile</text></g>
-            </g></a>
-
-            <a href="#svc-cloud" aria-label="Cloud Solutions"><g class="line" style="--i:2">
-              <path class="rt" pathLength="1" stroke="var(--l-cloud)" d="M338 266H470L540 336V450"/>
-              <g class="pop" style="--i:2"><circle class="st" cx="540" cy="450" r="9"/>
-                <text x="560" y="455">Cloud</text><text class="sm" x="430" y="252">AWS / Azure / GCP</text></g>
-            </g></a>
-
-            <a href="#svc-data" aria-label="Data Engineering and Analytics"><g class="line" style="--i:3">
-              <path class="rt" pathLength="1" stroke="var(--l-data)" d="M326 274V390L270 446H90"/>
-              <g class="pop" style="--i:3"><circle class="st" cx="90" cy="446" r="9"/>
-                <text x="90" y="478">Data &amp; Analytics</text><text class="sm" x="340" y="380">Pipelines</text></g>
-            </g></a>
-
-            <a href="#svc-ops" aria-label="DevOps and Infrastructure"><g class="line" style="--i:4">
-              <path class="rt" pathLength="1" stroke="var(--l-ops)" d="M336 250L436 150H620"/>
-              <g class="pop" style="--i:4"><circle class="st" cx="620" cy="150" r="9"/>
-                <text x="620" y="182" text-anchor="end">DevOps</text></g>
-            </g></a>
-
-            <a href="#svc-auto" aria-label="Automation Solutions"><g class="line" style="--i:5">
-              <path class="rt" pathLength="1" stroke="var(--l-auto)" d="M312 272L210 374H60"/>
-              <g class="pop" style="--i:5"><circle class="st" cx="60" cy="374" r="9"/>
-                <text x="60" y="350">Automation</text></g>
-            </g></a>
-
-            <g class="pop" style="--i:6" aria-hidden="true">
-              <circle class="hub-ring" cx="324" cy="261" r="34"/>
-              <rect x="296" y="236" width="56" height="50" rx="25" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
-              <text x="324" y="268" text-anchor="middle" style="font-size:17px;font-weight:600">QJ</text>
-            </g>
-          </svg>
+          <div class="orbit" data-orbit>
+            <svg class="orbit-sky" viewBox="-50 -50 100 100" preserveAspectRatio="none" aria-hidden="true">
+              <g data-orbit-plane><ellipse class="ring faint" rx="49" ry="18.6"/><ellipse class="ring" rx="41" ry="15.6"/><ellipse class="ring dash" rx="29" ry="11"/></g>
+              <g data-orbit-beams></g>
+            </svg>
+            <div class="orbit-hub" aria-hidden="true"><i></i><i></i><span>QJ</span></div>
+            <ul class="orbit-nodes" role="list" aria-label="Our services">
+              <li><a href="#svc-ai" class="orbit-node" style="--c:var(--l-ai);--i:0" aria-label="Artificial Intelligence Solutions"><i class="ph ph-brain" aria-hidden="true"></i>AI</a></li>
+              <li><a href="#svc-sw" class="orbit-node" style="--c:var(--l-sw);--i:1" aria-label="Custom Software Development"><i class="ph ph-code" aria-hidden="true"></i>Software</a></li>
+              <li><a href="#svc-cloud" class="orbit-node" style="--c:var(--l-cloud);--i:2" aria-label="Cloud Solutions"><i class="ph ph-cloud" aria-hidden="true"></i>Cloud</a></li>
+              <li><a href="#svc-data" class="orbit-node" style="--c:var(--l-data);--i:3" aria-label="Data Engineering and Analytics"><i class="ph ph-chart-line-up" aria-hidden="true"></i>Data</a></li>
+              <li><a href="#svc-ops" class="orbit-node" style="--c:var(--l-ops);--i:4" aria-label="DevOps and Infrastructure"><i class="ph ph-infinity" aria-hidden="true"></i>DevOps</a></li>
+              <li><a href="#svc-auto" class="orbit-node" style="--c:var(--l-auto);--i:5" aria-label="Automation Solutions"><i class="ph ph-gear-six" aria-hidden="true"></i>Automation</a></li>
+              <li><a href="#svc-snow" class="orbit-node" style="--c:var(--l-snow);--i:6" aria-label="ServiceNow Solutions"><i class="ph ph-flow-arrow" aria-hidden="true"></i>ServiceNow</a></li>
+            </ul>
+          </div>
         </div>
       </div>
+      <a href="#services" class="hero-cue" aria-label="Scroll to services"><span class="rail"></span>Scroll</a>
     </section>
 
     <!-- Stats: the one drenched cobalt band -->
@@ -144,7 +111,7 @@
     </section>
 
     <!-- Services: pinned console. Scrolling steps through the six lines and the map lights the active one -->
-    <section id="services" class="svc" data-svc style="--n:6">
+    <section id="services" class="svc" data-svc style="--n:7">
       <div class="svc-stage mx-auto max-w-[1320px] px-5 py-24 md:px-8 md:py-32">
         <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
           <h2 data-split class="max-w-[18ch] text-4xl tracking-[-0.01em] md:text-6xl lg:max-w-none lg:text-[3.1rem]">Services engineered for scale</h2>
@@ -158,9 +125,67 @@
           <li><button type="button" class="svc-item" style="--c:var(--l-data)" aria-controls="svc-data" aria-current="false"><span class="n">04</span>Data &amp; Analytics<span class="bar" aria-hidden="true"></span></button></li>
           <li><button type="button" class="svc-item" style="--c:var(--l-ops)" aria-controls="svc-ops" aria-current="false"><span class="n">05</span>DevOps<span class="bar" aria-hidden="true"></span></button></li>
           <li><button type="button" class="svc-item" style="--c:var(--l-auto)" aria-controls="svc-auto" aria-current="false"><span class="n">06</span>Automation<span class="bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="svc-item" style="--c:var(--l-snow)" aria-controls="svc-snow" aria-current="false"><span class="n">07</span>ServiceNow<span class="bar" aria-hidden="true"></span></button></li>
           </ol>
           <div data-reveal data-spot style="--d:1" class="svc-card lg:col-span-7" data-num="01">
-            <div class="svc-map hidden lg:block" data-story-map></div>
+            <div class="svc-map hidden lg:block" data-story-map>
+              <svg class="netmap" viewBox="0 0 660 520" aria-hidden="true">
+            <defs><filter id="qj-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="660" height="520"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <g aria-hidden="true">
+              <path class="ghost" d="M40 110H200L260 50H420"/>
+              <path class="ghost" d="M470 500V420L620 270"/>
+              <path class="ghost" d="M30 260H120L170 210"/>
+            </g>
+
+            <a tabindex="-1" href="#svc-ai" aria-label="Artificial Intelligence Solutions"><g class="line" style="--i:0">
+              <path class="rt" pathLength="1" stroke="var(--l-ai)" d="M322 250V150L392 80H600"/>
+              <g class="pop" style="--i:0"><line class="tick" x1="322" y1="190" x2="322" y2="196"/><circle class="st" cx="600" cy="80" r="9"/>
+                <text x="600" y="56" text-anchor="end">Artificial Intelligence</text><text class="sm" x="470" y="104">LLMs</text></g>
+            </g></a>
+
+            <a tabindex="-1" href="#svc-sw" aria-label="Custom Software Development"><g class="line" style="--i:1">
+              <path class="rt" pathLength="1" stroke="var(--l-sw)" d="M312 258H200L120 178V70"/>
+              <g class="pop" style="--i:1"><circle class="st" cx="120" cy="70" r="9"/>
+                <text x="140" y="75">Custom Software</text><text class="sm" x="176" y="282">Web &amp; mobile</text></g>
+            </g></a>
+
+            <a tabindex="-1" href="#svc-cloud" aria-label="Cloud Solutions"><g class="line" style="--i:2">
+              <path class="rt" pathLength="1" stroke="var(--l-cloud)" d="M338 266H470L540 336V450"/>
+              <g class="pop" style="--i:2"><circle class="st" cx="540" cy="450" r="9"/>
+                <text x="560" y="455">Cloud</text><text class="sm" x="430" y="252">AWS / Azure / GCP</text></g>
+            </g></a>
+
+            <a tabindex="-1" href="#svc-data" aria-label="Data Engineering and Analytics"><g class="line" style="--i:3">
+              <path class="rt" pathLength="1" stroke="var(--l-data)" d="M326 274V390L270 446H90"/>
+              <g class="pop" style="--i:3"><circle class="st" cx="90" cy="446" r="9"/>
+                <text x="90" y="478">Data &amp; Analytics</text><text class="sm" x="340" y="380">Pipelines</text></g>
+            </g></a>
+
+            <a tabindex="-1" href="#svc-ops" aria-label="DevOps and Infrastructure"><g class="line" style="--i:4">
+              <path class="rt" pathLength="1" stroke="var(--l-ops)" d="M336 250L436 150H620"/>
+              <g class="pop" style="--i:4"><circle class="st" cx="620" cy="150" r="9"/>
+                <text x="620" y="182" text-anchor="end">DevOps</text></g>
+            </g></a>
+
+            <a tabindex="-1" href="#svc-auto" aria-label="Automation Solutions"><g class="line" style="--i:5">
+              <path class="rt" pathLength="1" stroke="var(--l-auto)" d="M312 272L210 374H60"/>
+              <g class="pop" style="--i:5"><circle class="st" cx="60" cy="374" r="9"/>
+                <text x="60" y="350">Automation</text></g>
+            </g></a>
+
+            <a tabindex="-1" href="#svc-snow" aria-label="ServiceNow Solutions"><g class="line" style="--i:6">
+              <path class="rt" pathLength="1" stroke="var(--l-snow)" d="M334 272L396 334V480"/>
+              <g class="pop" style="--i:6"><circle class="st" cx="396" cy="480" r="9"/>
+                <text x="414" y="486">ServiceNow</text></g>
+            </g></a>
+
+            <g class="pop" style="--i:6" aria-hidden="true">
+              <circle class="hub-ring" cx="324" cy="261" r="34"/>
+              <rect x="296" y="236" width="56" height="50" rx="25" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+              <text x="324" y="268" text-anchor="middle" style="font-size:17px;font-weight:600">QJ</text>
+            </g>
+          </svg>
+            </div>
             <div class="svc-panes">
             <article id="svc-ai" class="svc-pane route on" style="--c:var(--l-ai)">
               <h3 class="text-2xl md:text-3xl lg:text-4xl"><span class="mr-3 align-middle font-sans text-sm font-semibold text-l-ai lg:hidden">01</span>Artificial Intelligence Solutions</h3>
@@ -191,6 +216,11 @@
               <h3 class="text-2xl md:text-3xl lg:text-4xl"><span class="mr-3 align-middle font-sans text-sm font-semibold text-l-ai lg:hidden">06</span>Automation Solutions</h3>
               <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-soft">Workflow and process automation that removes manual work and connects your systems end to end.</p>
               <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2"><span class="stop">Workflow Automation</span><span class="stop">RPA</span><span class="stop">Integrations</span></div>
+            </article>
+            <article id="svc-snow" class="svc-pane route" style="--c:var(--l-snow)">
+              <h3 class="text-2xl md:text-3xl lg:text-4xl"><span class="mr-3 align-middle font-sans text-sm font-semibold text-l-ai lg:hidden">07</span>ServiceNow Solutions</h3>
+              <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-soft">Implementation, integration and custom development on the ServiceNow platform to streamline IT, HR and customer service workflows.</p>
+              <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2"><span class="stop">ITSM</span><span class="stop">Custom Apps</span><span class="stop">Integrations</span></div>
             </article>
             </div>
           </div>
@@ -236,30 +266,89 @@
 
     <!-- Industries: sector transit line -->
     <section id="solutions" class="mx-auto max-w-[1320px] px-5 py-24 md:px-8 md:py-32">
-      <h2 data-split class="text-4xl tracking-[-0.01em] md:text-6xl">Solutions across every sector</h2>
-      <div class="mt-14" data-industries style="--a:0">
-        <div class="ind-rail -mx-5 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0">
-          <div class="relative min-w-[640px]">
-            <div class="ind-line" aria-hidden="true"><span class="ind-fill"></span></div>
-            <ul class="relative grid grid-cols-6" role="list">
-              <li><button type="button" class="ind-btn" aria-pressed="true" data-ind="0"><span class="dot"></span><span class="lbl"><span class="n">01</span>Healthcare</span><span class="t" aria-hidden="true"></span></button></li>
-              <li><button type="button" class="ind-btn" aria-pressed="false" data-ind="1"><span class="dot"></span><span class="lbl"><span class="n">02</span>Finance</span><span class="t" aria-hidden="true"></span></button></li>
-              <li><button type="button" class="ind-btn" aria-pressed="false" data-ind="2"><span class="dot"></span><span class="lbl"><span class="n">03</span>Education</span><span class="t" aria-hidden="true"></span></button></li>
-              <li><button type="button" class="ind-btn" aria-pressed="false" data-ind="3"><span class="dot"></span><span class="lbl"><span class="n">04</span>Retail</span><span class="t" aria-hidden="true"></span></button></li>
-              <li><button type="button" class="ind-btn" aria-pressed="false" data-ind="4"><span class="dot"></span><span class="lbl"><span class="n">05</span>Enterprise</span><span class="t" aria-hidden="true"></span></button></li>
-              <li><button type="button" class="ind-btn" aria-pressed="false" data-ind="5"><span class="dot"></span><span class="lbl"><span class="n">06</span>Tech Startups</span><span class="t" aria-hidden="true"></span></button></li>
-            </ul>
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <h2 data-split class="text-4xl tracking-[-0.01em] md:text-6xl lg:col-span-7">Solutions across every sector</h2>
+        <p data-reveal style="--d:1" class="max-w-[46ch] text-lg leading-relaxed text-soft lg:col-span-5 lg:justify-self-end">Every industry runs on different rules. We bring the same engineering discipline to each, shaped around the regulations, users and systems you already have.</p>
+      </div>
+      <div class="ind-deck mt-12 md:mt-14" data-industries data-reveal style="--d:2">
+        <article class="ind-card on">
+          <img src="img/industries/health.webp" alt="Clinician at a laptop with a stethoscope on the desk" width="1100" height="900" loading="lazy" decoding="async">
+          <button type="button" class="ind-tab" data-ind="0" aria-expanded="true" aria-controls="ind-0"><i class="ph ph-heartbeat" aria-hidden="true"></i><span class="lbl"><span class="n">01</span>Healthcare</span></button>
+          <span class="ind-big" aria-hidden="true">01</span>
+          <div class="ind-body" id="ind-0">
+            <p class="ind-tag"><i class="ph ph-heartbeat" aria-hidden="true"></i>Patient-first systems</p>
+            <h3>Healthcare</h3>
+            <p class="ind-text">Secure, compliant platforms for patient care, medical records and clinical operations. We connect records, scheduling and telehealth so care teams spend their time with patients, not screens.</p>
+            <ul class="ind-caps" role="list"><li><i class="ph ph-check" aria-hidden="true"></i>Electronic health records and integrations</li><li><i class="ph ph-check" aria-hidden="true"></i>Telehealth and patient portals</li><li><i class="ph ph-check" aria-hidden="true"></i>Clinical analytics and reporting</li><li><i class="ph ph-check" aria-hidden="true"></i>AI-assisted triage and documentation</li></ul>
+            <a href="#contact" class="btn btn-primary w-fit">Discuss your project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
           </div>
-        </div>
-        <div data-spot class="ind-panel card relative mt-10 grid items-center gap-10 overflow-hidden p-8 md:p-12 lg:grid-cols-12" aria-live="polite">
-          <div class="lg:col-span-7">
-            <p class="num font-display text-lg font-medium text-soft"><span data-ind-num class="text-l-ai">01</span> / 06</p>
-            <h3 data-ind-title class="mt-6 text-4xl md:text-6xl">Healthcare</h3>
-            <p data-ind-text class="mt-5 max-w-[46ch] text-lg leading-relaxed text-soft">Secure, compliant platforms for patient care, medical records and clinical operations.</p>
-            <a href="#contact" class="btn btn-ghost mt-9">Discuss your project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <span class="ind-timer" aria-hidden="true"></span>
+        </article>
+        <article class="ind-card">
+          <img src="img/industries/finance.webp" alt="Person using a banking app on a phone in front of a laptop" width="1100" height="900" loading="lazy" decoding="async">
+          <button type="button" class="ind-tab" data-ind="1" aria-expanded="false" aria-controls="ind-1"><i class="ph ph-bank" aria-hidden="true"></i><span class="lbl"><span class="n">02</span>Finance</span></button>
+          <span class="ind-big" aria-hidden="true">02</span>
+          <div class="ind-body" id="ind-1">
+            <p class="ind-tag"><i class="ph ph-bank" aria-hidden="true"></i>Always-on money movement</p>
+            <h3>Finance</h3>
+            <p class="ind-text">High-availability systems for payments, risk analysis and regulatory reporting. Built to stay up at peak load and to leave auditors a clear trail.</p>
+            <ul class="ind-caps" role="list"><li><i class="ph ph-check" aria-hidden="true"></i>Payment and transaction platforms</li><li><i class="ph ph-check" aria-hidden="true"></i>Real-time fraud and risk models</li><li><i class="ph ph-check" aria-hidden="true"></i>Regulatory reporting automation</li><li><i class="ph ph-check" aria-hidden="true"></i>Customer-facing banking apps</li></ul>
+            <a href="#contact" class="btn btn-primary w-fit">Discuss your project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
           </div>
-          <div class="ind-orbit lg:col-span-5" aria-hidden="true"><i></i><i></i><i></i><i data-ind-icon class="ph ph-heartbeat"></i></div>
-        </div>
+          <span class="ind-timer" aria-hidden="true"></span>
+        </article>
+        <article class="ind-card">
+          <img src="img/industries/education.webp" alt="Student walking between tall library shelves" width="1100" height="900" loading="lazy" decoding="async">
+          <button type="button" class="ind-tab" data-ind="2" aria-expanded="false" aria-controls="ind-2"><i class="ph ph-graduation-cap" aria-hidden="true"></i><span class="lbl"><span class="n">03</span>Education</span></button>
+          <span class="ind-big" aria-hidden="true">03</span>
+          <div class="ind-body" id="ind-2">
+            <p class="ind-tag"><i class="ph ph-graduation-cap" aria-hidden="true"></i>Learning at every scale</p>
+            <h3>Education</h3>
+            <p class="ind-text">Learning platforms and analytics that scale from a single classroom to an entire campus. Tools that make teaching simpler and progress easy to see.</p>
+            <ul class="ind-caps" role="list"><li><i class="ph ph-check" aria-hidden="true"></i>Learning management systems</li><li><i class="ph ph-check" aria-hidden="true"></i>Student information and enrollment</li><li><i class="ph ph-check" aria-hidden="true"></i>Learning analytics dashboards</li><li><i class="ph ph-check" aria-hidden="true"></i>Virtual classrooms and content delivery</li></ul>
+            <a href="#contact" class="btn btn-primary w-fit">Discuss your project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <span class="ind-timer" aria-hidden="true"></span>
+        </article>
+        <article class="ind-card">
+          <img src="img/industries/retail.webp" alt="Modern clothing store with pendant lights over the shelves" width="1100" height="900" loading="lazy" decoding="async">
+          <button type="button" class="ind-tab" data-ind="3" aria-expanded="false" aria-controls="ind-3"><i class="ph ph-storefront" aria-hidden="true"></i><span class="lbl"><span class="n">04</span>Retail</span></button>
+          <span class="ind-big" aria-hidden="true">04</span>
+          <div class="ind-body" id="ind-3">
+            <p class="ind-tag"><i class="ph ph-storefront" aria-hidden="true"></i>Every channel, one view</p>
+            <h3>Retail</h3>
+            <p class="ind-text">Commerce, inventory and personalization engines that turn browsers into buyers. One picture of stock, orders and customers across every channel.</p>
+            <ul class="ind-caps" role="list"><li><i class="ph ph-check" aria-hidden="true"></i>Headless e-commerce storefronts</li><li><i class="ph ph-check" aria-hidden="true"></i>Inventory and order management</li><li><i class="ph ph-check" aria-hidden="true"></i>Personalized recommendations</li><li><i class="ph ph-check" aria-hidden="true"></i>Point-of-sale and loyalty integrations</li></ul>
+            <a href="#contact" class="btn btn-primary w-fit">Discuss your project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <span class="ind-timer" aria-hidden="true"></span>
+        </article>
+        <article class="ind-card">
+          <img src="img/industries/enterprise.webp" alt="Glass office towers seen from street level" width="1100" height="900" loading="lazy" decoding="async">
+          <button type="button" class="ind-tab" data-ind="4" aria-expanded="false" aria-controls="ind-4"><i class="ph ph-buildings" aria-hidden="true"></i><span class="lbl"><span class="n">05</span>Enterprise</span></button>
+          <span class="ind-big" aria-hidden="true">05</span>
+          <div class="ind-body" id="ind-4">
+            <p class="ind-tag"><i class="ph ph-buildings" aria-hidden="true"></i>Modern core, zero downtime</p>
+            <h3>Enterprise</h3>
+            <p class="ind-text">Modernization of legacy systems and integration across every department. We move critical workloads to modern stacks without stopping the business.</p>
+            <ul class="ind-caps" role="list"><li><i class="ph ph-check" aria-hidden="true"></i>Legacy migration and re-platforming</li><li><i class="ph ph-check" aria-hidden="true"></i>ERP, CRM and ServiceNow integrations</li><li><i class="ph ph-check" aria-hidden="true"></i>Workflow automation</li><li><i class="ph ph-check" aria-hidden="true"></i>Internal tools and data platforms</li></ul>
+            <a href="#contact" class="btn btn-primary w-fit">Discuss your project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <span class="ind-timer" aria-hidden="true"></span>
+        </article>
+        <article class="ind-card">
+          <img src="img/industries/startup.webp" alt="Small team working together on laptops at a shared table" width="1100" height="900" loading="lazy" decoding="async">
+          <button type="button" class="ind-tab" data-ind="5" aria-expanded="false" aria-controls="ind-5"><i class="ph ph-rocket-launch" aria-hidden="true"></i><span class="lbl"><span class="n">06</span>Tech Startups</span></button>
+          <span class="ind-big" aria-hidden="true">06</span>
+          <div class="ind-body" id="ind-5">
+            <p class="ind-tag"><i class="ph ph-rocket-launch" aria-hidden="true"></i>From MVP to scale-up</p>
+            <h3>Tech Startups</h3>
+            <p class="ind-text">From first MVP to scale-up, with the architecture to support rapid growth. A senior team that ships fast now without leaving debt for later.</p>
+            <ul class="ind-caps" role="list"><li><i class="ph ph-check" aria-hidden="true"></i>MVP design and build</li><li><i class="ph ph-check" aria-hidden="true"></i>Cloud architecture that scales</li><li><i class="ph ph-check" aria-hidden="true"></i>AI features and integrations</li><li><i class="ph ph-check" aria-hidden="true"></i>CI/CD, monitoring and DevOps</li></ul>
+            <a href="#contact" class="btn btn-primary w-fit">Discuss your project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <span class="ind-timer" aria-hidden="true"></span>
+        </article>
       </div>
     </section>
 
@@ -319,6 +408,7 @@
                 <label class="line-chip" style="--c:var(--l-data)"><input type="checkbox" name="services" value="Data &amp; Analytics">Data &amp; Analytics</label>
                 <label class="line-chip" style="--c:var(--l-ops)"><input type="checkbox" name="services" value="DevOps">DevOps</label>
                 <label class="line-chip" style="--c:var(--l-auto)"><input type="checkbox" name="services" value="Automation">Automation</label>
+                <label class="line-chip" style="--c:var(--l-snow)"><input type="checkbox" name="services" value="ServiceNow">ServiceNow</label>
               </div>
             </fieldset>
             <div class="field"><label for="f-name" class="mb-2 block font-medium">Name</label><input id="f-name" name="name" class="input" autocomplete="name" required maxlength="100" placeholder="Your full name"><p class="err">Please enter your name.</p></div>
@@ -348,7 +438,7 @@
       </div>
       <nav class="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7" aria-label="Footer">
         <div><h2 class="font-sans text-sm font-semibold">Company</h2><ul class="mt-4 grid gap-2.5 text-soft"><li><a class="hover:text-l-ai" href="about.html">About</a></li><li><a class="hover:text-l-ai" href="careers.html">Careers</a></li><li><a class="hover:text-l-ai" href="blog.html">Blog</a></li><li><a class="hover:text-l-ai" href="#contact">Contact</a></li></ul></div>
-        <div><h2 class="font-sans text-sm font-semibold">Services</h2><ul class="mt-4 grid gap-2.5 text-soft"><li><a class="hover:text-l-ai" href="#svc-ai">AI Solutions</a></li><li><a class="hover:text-l-ai" href="#svc-cloud">Cloud</a></li><li><a class="hover:text-l-ai" href="#svc-sw">Software</a></li><li><a class="hover:text-l-ai" href="#svc-auto">Automation</a></li></ul></div>
+        <div><h2 class="font-sans text-sm font-semibold">Services</h2><ul class="mt-4 grid gap-2.5 text-soft"><li><a class="hover:text-l-ai" href="#svc-ai">AI Solutions</a></li><li><a class="hover:text-l-ai" href="#svc-cloud">Cloud</a></li><li><a class="hover:text-l-ai" href="#svc-sw">Software</a></li><li><a class="hover:text-l-ai" href="#svc-auto">Automation</a></li><li><a class="hover:text-l-ai" href="#svc-snow">ServiceNow</a></li></ul></div>
         <div><h2 class="font-sans text-sm font-semibold">Solutions</h2><ul class="mt-4 grid gap-2.5 text-soft"><li><a class="hover:text-l-ai" href="#solutions" data-goto-ind="0">Healthcare</a></li><li><a class="hover:text-l-ai" href="#solutions" data-goto-ind="1">Finance</a></li><li><a class="hover:text-l-ai" href="#solutions" data-goto-ind="3">Retail</a></li><li><a class="hover:text-l-ai" href="#solutions" data-goto-ind="4">Enterprise</a></li></ul></div>
       </nav>
     </div>

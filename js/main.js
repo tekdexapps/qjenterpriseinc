@@ -125,20 +125,8 @@ $$("[data-split]").forEach((el) => {
 });
 $$("[data-reveal], [data-split]").forEach((el) => io.observe(el));
 
-// Network map: a copy rides along the services story, pulses travel every line
-const heroMap = $(".netmap.draw");
-const storyBox = $("[data-story-map]");
-let storyMap = null;
-if (heroMap && storyBox) {
-  storyMap = heroMap.cloneNode(true);
-  storyMap.classList.remove("draw");
-  storyMap.removeAttribute("role");
-  storyMap.removeAttribute("aria-label");
-  storyMap.setAttribute("aria-hidden", "true");
-  $$("[id]", storyMap).forEach((n) => n.removeAttribute("id"));
-  $$("a", storyMap).forEach((a) => a.setAttribute("tabindex", "-1"));
-  storyBox.append(storyMap);
-}
+// Network map in the services story; pulses travel every line
+const storyMap = $("[data-story-map] .netmap");
 if (!reduceMotion)
   setTimeout(() =>
     $$(".netmap").forEach((map) =>
@@ -150,6 +138,51 @@ if (!reduceMotion)
         p.after(q);
       })
     ), 2300 + introDelay);
+
+// Hero orbit: services circle the QJ hub on a tilted plane; the pointer tilts it, hovering a service slows it
+const orbit = $("[data-orbit]");
+if (orbit) {
+  const nodes = $$(".orbit-node", orbit), plane = $("[data-orbit-plane]", orbit);
+  const beams = nodes.map((n) => {
+    const l = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    l.style.setProperty("--c", n.style.getPropertyValue("--c"));
+    $("[data-orbit-beams]", orbit).append(l);
+    return l;
+  });
+  const t0 = performance.now() + introDelay + 250;
+  let ang = 0, speed = 1, hold = -1, mx = 0, my = 0, tx = 0, ty = 0, last = 0, on = false, running = false;
+  nodes.forEach((n, i) => {
+    ["mouseenter", "focus"].forEach((e) => n.addEventListener(e, () => { hold = i; reduceMotion && frame(t0); }));
+    ["mouseleave", "blur"].forEach((e) => n.addEventListener(e, () => { hold = -1; reduceMotion && frame(t0); }));
+  });
+  if (finePointer) $(".hero")?.addEventListener("pointermove", (e) => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
+  function frame(now) {
+    const dt = Math.min(now - (last || now), 50) / 1000;
+    last = now;
+    speed += ((hold < 0 ? 1 : 0.06) - speed) * 0.08;
+    ang += (dt * speed * Math.PI * 2) / 55;
+    tx += (mx - tx) * 0.05; ty += (my - ty) * 0.05;
+    const p = reduceMotion ? 1 : Math.min(Math.max((now - t0) / 1300, 0), 1), k = 1 - (1 - p) ** 4; // nodes burst out of the hub
+    const w = orbit.offsetWidth, R = 0.41 * w * k, ratio = (w < 480 ? 0.6 : 0.38) + ty * 0.14, deg = -12 + tx * 12, rot = (deg * Math.PI) / 180;
+    plane.setAttribute("transform", `rotate(${deg}) scale(1 ${ratio / 0.38})`);
+    nodes.forEach((n, i) => {
+      const t = ang + (i * Math.PI * 2) / nodes.length, d = Math.sin(t); // d: -1 back .. 1 front
+      const x = Math.cos(t) * R, y = d * R * ratio;
+      const X = x * Math.cos(rot) - y * Math.sin(rot), Y = x * Math.sin(rot) + y * Math.cos(rot);
+      const dim = hold < 0 || hold === i ? 1 : 0.45;
+      n.style.transform = `translate(${X}px, ${Y}px) scale(${0.88 + 0.12 * d})`;
+      n.style.opacity = k * dim * (0.7 + (0.3 * (d + 1)) / 2);
+      n.style.zIndex = d > 0 ? 60 : 40;
+      beams[i].setAttribute("x2", (X / w) * 100);
+      beams[i].setAttribute("y2", (Y / w) * 100);
+      beams[i].style.opacity = k * dim * (0.3 + (0.4 * (d + 1)) / 2);
+      beams[i].classList.toggle("on", hold === i);
+    });
+  }
+  const loop = (now) => { frame(now); if ((running = on)) requestAnimationFrame(loop); };
+  if (reduceMotion) { frame(t0); addEventListener("resize", () => frame(t0)); }
+  else new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on && !running) { running = true; last = 0; requestAnimationFrame(loop); } }).observe(orbit);
+}
 
 // Services console (desktop): the section pins, scroll progress picks the active service
 const svc = $("[data-svc]");
@@ -233,34 +266,19 @@ if (!reduceMotion) {
   $$("[data-count]").forEach((el) => cio.observe(el));
 }
 
-// Industries selector
-const INDUSTRIES = [
-  ["Healthcare", "ph-heartbeat", "Secure, compliant platforms for patient care, medical records and clinical operations."],
-  ["Finance", "ph-bank", "High-availability systems for payments, risk analysis and regulatory reporting."],
-  ["Education", "ph-graduation-cap", "Learning platforms and analytics that scale from a single classroom to an entire campus."],
-  ["Retail", "ph-storefront", "Commerce, inventory and personalization engines that turn browsers into buyers."],
-  ["Enterprise", "ph-buildings", "Modernization of legacy systems and integration across every department."],
-  ["Tech Startups", "ph-rocket-launch", "From first MVP to scale-up, with the architecture to support rapid growth."],
-];
+// Industries deck: the chosen card expands; a CSS timer bar advances to the next one
 const indRoot = $("[data-industries]");
+const indCards = $$(".ind-card", indRoot || document);
 function selectIndustry(i) {
-  if (!indRoot) return;
-  const [title, icon, text] = INDUSTRIES[i];
-  $$(".ind-btn", indRoot).forEach((b) => b.setAttribute("aria-pressed", b.dataset.ind == i));
-  indRoot.style.setProperty("--a", i);
-  const rail = $(".ind-rail", indRoot), btn = $(`.ind-btn[data-ind="${i}"]`, indRoot);
-  if (rail.scrollWidth > rail.clientWidth) rail.scrollTo({ left: btn.offsetLeft - (rail.clientWidth - btn.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
-  $(".ind-panel", indRoot).animate?.([{ opacity: 0, filter: "blur(6px)", transform: "translateY(12px)" }, { opacity: 1, filter: "none", transform: "none" }], { duration: reduceMotion ? 0 : 600, easing: "cubic-bezier(.16,1,.3,1)" });
-  $("[data-ind-num]").textContent = String(i + 1).padStart(2, "0");
-  $("[data-ind-title]").textContent = title;
-  $("[data-ind-text]").textContent = text;
-  $("[data-ind-icon]").className = `ph ${icon}`;
+  indCards.forEach((c, k) => {
+    c.classList.toggle("on", k === i);
+    $(".ind-tab", c).setAttribute("aria-expanded", k === i);
+  });
 }
 if (indRoot) {
-  $$(".ind-btn", indRoot).forEach((b) => b.addEventListener("click", () => selectIndustry(+b.dataset.ind)));
+  $$(".ind-tab", indRoot).forEach((b) => b.addEventListener("click", () => selectIndustry(+b.dataset.ind)));
   $$("[data-goto-ind]").forEach((a) => a.addEventListener("click", () => selectIndustry(+a.dataset.gotoInd)));
-  // auto-advance when the active station's timer bar finishes (CSS animation, paused on hover/focus)
-  indRoot.addEventListener("animationend", (e) => e.animationName === "ind-timer" && selectIndustry((+e.target.closest(".ind-btn").dataset.ind + 1) % INDUSTRIES.length));
+  indRoot.addEventListener("animationend", (e) => e.animationName === "ind-timer" && selectIndustry((indCards.indexOf(e.target.closest(".ind-card")) + 1) % indCards.length));
   new IntersectionObserver(([e]) => indRoot.classList.toggle("live", e.isIntersecting), { threshold: 0.3 }).observe(indRoot);
 }
 
