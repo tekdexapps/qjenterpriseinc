@@ -181,41 +181,19 @@ if (svc) {
   const activate = (i) => {
     if (i === cur) return;
     cur = i;
-    const id = panes[i].id;
     items.forEach((b, k) => b.setAttribute("aria-current", k === i));
     panes.forEach((p, k) => p.classList.toggle("on", k === i));
     card.dataset.num = String(i + 1).padStart(2, "0");
-    runTerm(panes[i]);
   };
-  // Console: types the active service's session; commands type out, results land after a beat
-  const term = $("[data-term]", svc);
-  let typing;
-  function runTerm(pane) {
-    if (!term) return;
-    clearTimeout(typing);
-    const out = $("[data-term-out]", term), lines = pane.dataset.term.split("|");
-    term.style.setProperty("--c", pane.style.getPropertyValue("--c"));
-    $("[data-term-title]", term).textContent = "~/qj/" + pane.id.slice(4);
-    out.textContent = "";
-    let li = 0, ci = 0, row = null;
-    const step = () => {
-      const l = lines[li];
-      if (l === undefined) return;
-      const cmd = l.startsWith("$ "), text = cmd ? l.slice(2) : l;
-      if (!row) { row = out.appendChild(document.createElement("span")); row.className = cmd ? "cmd" : "ok"; ci = 0; }
-      if (cmd && !reduceMotion && ci < text.length) { row.textContent = text.slice(0, ++ci); typing = setTimeout(step, 22 + Math.random() * 38); return; }
-      row.textContent = text; row = null; li++;
-      typing = setTimeout(step, reduceMotion ? 0 : cmd ? 380 : 520);
-    };
-    step();
-  }
-  if (term) new IntersectionObserver(([e], o) => { if (e.isIntersecting && cur >= 0) { runTerm(panes[cur]); o.disconnect(); } }, { threshold: 0.6 }).observe(term);
   const span = () => svc.offsetHeight - innerHeight;
   const onScroll = () => {
     if (!lg.matches) return;
     const p = Math.min(Math.max(-svc.getBoundingClientRect().top / span(), 0), 0.9999);
     const f = p * panes.length;
-    svc.style.setProperty("--seg", (f - Math.floor(f)).toFixed(3));
+    const seg = f - Math.floor(f), roll = Math.min(Math.max((seg - 0.72) / 0.28, 0), 1);
+    svc.style.setProperty("--seg", seg.toFixed(3));
+    // photo reel: holds on each service, rolls to the next over the last stretch of its scroll segment
+    svc.style.setProperty("--sp", Math.min(Math.floor(f) + roll * roll * (3 - 2 * roll), panes.length - 1).toFixed(4));
     activate(Math.floor(f));
   };
   addEventListener("scroll", onScroll, { passive: true });

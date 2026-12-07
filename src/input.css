@@ -209,24 +209,15 @@ body::after {
       font-family: var(--font-display); font-size: 10rem; font-weight: 600; line-height: 1; color: transparent;
       -webkit-text-stroke: 1.5px color-mix(in oklab, var(--ink) 12%, transparent);
     }
-    .svc-term {
-      --c: var(--l-ai); margin: .75rem -1rem 1.75rem; border-radius: 16px; overflow: hidden; color: #cfd8ea;
-      background: #070e20; box-shadow: inset 0 0 0 1px #1d2945, 0 24px 60px -30px color-mix(in oklab, var(--c) 70%, transparent);
-      transition: box-shadow .6s;
-    }
-    .svc-term-bar { display: flex; align-items: center; gap: .45rem; padding: .7rem 1rem; border-bottom: 1px solid #1d2945; font: 500 .78rem/1 ui-monospace, "Cascadia Code", Consolas, monospace; color: #7d8aa3; }
-    .svc-term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #26324f; }
-    .svc-term-bar span { margin-left: .6rem; }
-    .svc-term-bar b { margin-left: auto; display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; color: var(--c); text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; }
-    .svc-term-bar b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
-    .svc-term pre { height: 23vh; min-height: 9.5rem; margin: 0; padding: 1rem 1.25rem; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: .3rem; font: 500 clamp(.78rem, .95vw, .9rem)/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; white-space: pre-wrap; }
-    .svc-term pre span::before { display: inline-block; width: 1.6em; }
-    .svc-term .cmd { color: #eef3ff; }
-    .svc-term .cmd::before { content: "$"; color: var(--c); font-weight: 700; }
-    .svc-term .ok { color: #8f9bb3; }
-    .svc-term .ok::before { content: "\2713"; color: var(--c); }
-    .svc-term pre span:last-child::after { content: ""; display: inline-block; width: .55em; height: 1.1em; margin-left: .25em; vertical-align: -.2em; background: var(--c); animation: live-blink 1s steps(1) infinite; }
-    @keyframes live-blink { 50% { opacity: 0; } }
+    /* Scroll-scrubbed photo reel: --sp (0..6) comes from the pinned section's scroll progress */
+    .svc-reel { position: relative; height: 26vh; min-height: 11rem; margin: .75rem -1rem 1.75rem; border-radius: 16px; overflow: hidden; isolation: isolate; background: #070e20; box-shadow: inset 0 0 0 1px var(--rule); }
+    .svc-reel-track { height: 100%; translate: 0 calc(var(--sp, 0) * -100%); }
+    .svc-reel figure { position: relative; height: 100%; margin: 0; overflow: hidden; isolation: isolate; }
+    .svc-reel img { position: absolute; inset: -14% 0; z-index: -3; width: 100%; height: 128%; object-fit: cover; filter: grayscale(1) contrast(1.12) brightness(.7); translate: 0 calc((var(--sp, 0) - var(--k)) * 22%); }
+    .svc-reel figure::before { content: ""; position: absolute; inset: 0; z-index: -2; background: linear-gradient(150deg, #5b8cff, #1f4fd6 45%, #0a1a4a); mix-blend-mode: color; }
+    .svc-reel figure::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, rgb(6 14 40 / .85), rgb(6 14 40 / .2) 60%, transparent); }
+    .svc-reel figcaption { position: absolute; left: 1.5rem; bottom: 1.25rem; display: flex; align-items: baseline; gap: .7rem; color: #fff; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; }
+    .svc-reel figcaption span { font-family: var(--font-sans); font-size: .8rem; letter-spacing: .08em; color: #9db8ff; }
     .svc-item { padding-block: .8rem; }
     .svc-panes { gap: 0; position: relative; z-index: 1; }
     .svc-pane { grid-area: 1 / 1; padding-left: 0; }
