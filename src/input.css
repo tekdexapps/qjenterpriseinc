@@ -422,6 +422,7 @@ body::after {
     opacity: 0; transition: opacity .4s;
   }
   [data-spot]:hover::before { opacity: 1; }
+  .foot-mark::before { display: none; }
   .card { border-radius: 20px; background: color-mix(in oklab, var(--panel) 78%, transparent); box-shadow: inset 0 0 0 1px var(--rule); }
 
   /* ---------- Tech marquee ---------- */
@@ -462,10 +463,10 @@ body::after {
   .foot-cta i { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--l-ai); color: var(--on-brand, #fff); transition: rotate .35s cubic-bezier(.2,.8,.2,1); }
   .foot-cta:hover, .foot-cta:focus-visible { border-color: var(--l-ai); background: color-mix(in oklab, var(--l-ai) 8%, transparent); }
   .foot-cta:hover i, .foot-cta:focus-visible i { rotate: 45deg; }
-  .foot-mark { overflow: hidden; padding: 0 1.25rem; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+  .foot-mark { overflow: hidden; padding: 0 1.25rem; -webkit-mask-image: linear-gradient(#000 78%, transparent); mask-image: linear-gradient(#000 78%, transparent); }
   .footer-mark {
     font-family: var(--font-display); font-weight: 600; line-height: 1; padding-top: .06em; letter-spacing: -.035em; white-space: nowrap; text-align: center;
-    font-size: clamp(3rem, 13.4vw, 13.5rem); margin-bottom: -.08em; user-select: none; color: transparent;
+    font-size: clamp(3rem, 13.4vw, 13.5rem); padding-bottom: .1em; user-select: none; color: transparent;
     background:
       radial-gradient(22rem circle at var(--sx, 50%) var(--sy, -30%), color-mix(in oklab, var(--l-ai), var(--ink) 55%), transparent 70%),
       linear-gradient(var(--l-ai), color-mix(in oklab, var(--l-ai) 35%, transparent));
