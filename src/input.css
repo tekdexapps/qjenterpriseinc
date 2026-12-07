@@ -882,5 +882,20 @@ html.lenis { scroll-behavior: auto; }
   /* the orbit's ellipse is flat; trim the square box's empty top and bottom */
   .orbit { margin-block: -14%; }
   .layer-words { font-size: 1.7rem; }
+  /* advantages bento: compact tiles, visual always first, one visual per tile */
+  .why { margin-top: 2.5rem; gap: .75rem; }
+  .why-tile { gap: 1.25rem; padding: 1.4rem; border-radius: 18px; justify-content: flex-start; }
+  .why-row { display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 1.25rem; }
+  .why-tile h3 { font-size: 1.4rem; }
+  .why-tile p { font-size: .95rem; margin-top: .4rem; }
+  .why-hero h3 { font-size: 1.7rem; }
+  .why-flow li { font-size: 1.45rem; }
+  .why-team i { width: 2.6rem; height: 2.6rem; font-size: 1.1rem; margin-right: -.55rem; }
+  .why-bars { height: 3.6rem; gap: 4px; }
+  .why-bars i { width: 8px; }
+  .why-spark { width: auto; height: 4.5rem; align-self: flex-start; }
+  .why-locks { margin-top: 0; gap: .4rem; }
+  .why-locks li { padding: .32rem .7rem; font-size: .8rem; }
+  .why-layers { display: none; }
   .layer-words button { -webkit-text-stroke-width: 1px; }
 }
