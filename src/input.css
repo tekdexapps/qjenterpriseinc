@@ -218,7 +218,7 @@ body::after {
     .svc-term-bar i { width: 10px; height: 10px; border-radius: 50%; background: #26324f; }
     .svc-term-bar span { margin-left: .6rem; }
     .svc-term-bar b { margin-left: auto; display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; color: var(--c); text-transform: uppercase; letter-spacing: .12em; font-size: .68rem; }
-    .svc-term-bar b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; animation: live-blink 1.6s steps(1) infinite; }
+    .svc-term-bar b::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
     .svc-term pre { height: 23vh; min-height: 9.5rem; margin: 0; padding: 1rem 1.25rem; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: .3rem; font: 500 clamp(.78rem, .95vw, .9rem)/1.5 ui-monospace, "Cascadia Code", Consolas, monospace; white-space: pre-wrap; }
     .svc-term pre span::before { display: inline-block; width: 1.6em; }
     .svc-term .cmd { color: #eef3ff; }
@@ -510,8 +510,7 @@ body::after {
   .foot-tag span { color: var(--l-ai); }
   .foot-act { margin-top: 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.25rem; }
   .foot-live { display: inline-flex; align-items: center; gap: .55rem; font-size: .875rem; color: var(--soft); }
-  .foot-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--l-snow); box-shadow: 0 0 0 0 color-mix(in oklab, var(--l-snow) 60%, transparent); animation: live 2.2s infinite; }
-  @keyframes live { 70% { box-shadow: 0 0 0 7px transparent; } 100% { box-shadow: 0 0 0 0 transparent; } }
+  .foot-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--l-snow); }
   .foot-contact { margin-top: 2rem; display: grid; gap: .6rem; font-size: .9rem; color: var(--soft); }
   .foot-contact > * { display: inline-flex; align-items: center; gap: .7rem; width: fit-content; transition: color .25s; }
   .foot-contact i { display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; color: var(--l-ai); box-shadow: inset 0 0 0 1px var(--rule); transition: background-color .25s, color .25s; }
