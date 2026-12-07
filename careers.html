@@ -58,67 +58,103 @@
   </header>
 
   <main id="main">
-    <section class="relative mx-auto grid max-w-[1320px] items-end gap-12 px-5 pt-16 pb-20 md:px-8 md:pt-24 lg:grid-cols-12">
-      <div class="lg:col-span-7">
-        <h1 data-split class="text-5xl leading-[1.02] font-semibold tracking-[-0.01em] md:text-7xl">Build the future with QJ Enterprise</h1>
-        <p data-reveal style="--d:1" class="mt-6 max-w-[46ch] text-lg leading-relaxed text-soft">Join a team creating intelligent digital solutions using AI, cloud, and modern technologies.</p>
-        <a data-reveal style="--d:2" href="#positions" class="btn btn-primary mt-9">View Open Positions <i class="ph ph-arrow-down" aria-hidden="true"></i></a>
-      </div>
-      <svg class="hidden w-full lg:col-span-5 lg:block" viewBox="0 0 400 300" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M20 260H140L220 180V40" stroke="var(--ghost)" stroke-width="12"/>
-        <path class="stat-line" d="M20 220H180L260 140H370" stroke="var(--l-ai)" stroke-width="12"/>
-        <path d="M100 290V200L180 120H300" stroke="var(--l-sw)" stroke-width="12" opacity=".9"/>
-        <circle cx="370" cy="140" r="14" fill="var(--paper)" stroke="var(--ink)" stroke-width="5"/>
-        <circle cx="300" cy="120" r="14" fill="var(--paper)" stroke="var(--ink)" stroke-width="5"/>
-        <rect x="152" y="196" width="56" height="40" rx="20" fill="var(--paper)" stroke="var(--ink)" stroke-width="5"/>
+    <!-- Hero: copy left, duotone photo right -->
+    <section class="hero overflow-x-clip" data-hero>
+      <svg class="hero-lines" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-20 720H200L320 600H600"/><path d="M1460 740H1240L1120 620V360"/><path d="M-20 120H140L240 20H520"/>
+        <path class="run" pathLength="1" d="M-20 720H200L320 600H600"/><path class="run" pathLength="1" style="animation-delay:-5s;animation-duration:12s" d="M1460 740H1240L1120 620V360"/>
       </svg>
-    </section>
-
-    <section class="border-y border-rule bg-panel/60 py-20 md:py-28" aria-labelledby="why-h">
-      <div class="mx-auto max-w-[1320px] px-5 md:px-8">
-        <h2 id="why-h" data-split class="text-4xl font-semibold tracking-[-0.01em] md:text-5xl">Why work with us</h2>
-        <div class="mt-14 grid gap-x-16 gap-y-12 md:grid-cols-2">
-          <div data-reveal class="route" style="--c:var(--l-ai)"><h3 class="text-2xl font-semibold tracking-tight">Innovation driven culture</h3><p class="mt-3 max-w-[48ch] leading-relaxed text-soft">Space to experiment with new tools and ideas, and a team that ships them to production.</p></div>
-          <div data-reveal style="--d:1;--c:var(--l-sw)" class="route"><h3 class="text-2xl font-semibold tracking-tight">Learning &amp; growth</h3><p class="mt-3 max-w-[48ch] leading-relaxed text-soft">Learning stipends, conference passes, internal tech talks and a clear path into leadership.</p></div>
-          <div data-reveal class="route" style="--c:var(--l-cloud)"><h3 class="text-2xl font-semibold tracking-tight">Modern technology stack</h3><p class="mt-3 max-w-[48ch] leading-relaxed text-soft">Work with current frameworks, cloud platforms and AI tooling, not legacy leftovers.</p></div>
-          <div data-reveal style="--d:1;--c:var(--l-data)" class="route"><h3 class="text-2xl font-semibold tracking-tight">Challenging projects</h3><p class="mt-3 max-w-[48ch] leading-relaxed text-soft">Solve hard problems for enterprise clients across healthcare, finance, retail and more.</p></div>
+      <div class="mx-auto grid max-w-[1320px] items-center gap-12 px-5 pt-12 pb-20 md:px-8 lg:min-h-[calc(100dvh-80px)] lg:grid-cols-12 lg:py-10">
+        <div class="lg:col-span-6">
+          <h1 data-split class="text-[2.8rem] leading-[1.02] tracking-[-0.01em] sm:text-6xl lg:text-[4.5rem]">Build the future with <span class="text-l-ai">QJ Enterprise</span></h1>
+          <p data-reveal style="--d:2" class="mt-7 max-w-[44ch] text-lg leading-relaxed text-soft">Join a team creating intelligent digital solutions using AI, cloud, and modern technologies.</p>
+          <div data-reveal style="--d:3" class="mt-10 flex flex-wrap gap-3">
+            <a href="#positions" class="btn btn-primary">View Open Positions <i class="ph ph-arrow-down" aria-hidden="true"></i></a>
+            <a href="mailto:info@qjenterpriseinc.net?subject=General%20application" class="btn btn-ghost">Send Your Resume <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <figure data-reveal style="--d:2" class="ab-photo">
+            <img src="img/careers/hero.webp" alt="Engineer reviewing code on a laptop while teammates work in the background" width="1100" height="1300" decoding="async" fetchpriority="high">
+            <figcaption class="ab-chip"><span class="cr-ico" aria-hidden="true"><i class="ph ph-briefcase"></i></span><span><b class="num">4 open roles</b>remote and hybrid, full-time</span></figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
+    <!-- Why work with us: bento of four -->
+    <section class="border-y border-rule bg-panel/60 py-24 md:py-32" aria-labelledby="why-h">
+      <div class="mx-auto max-w-[1320px] px-5 md:px-8">
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <h2 id="why-h" data-split class="text-4xl tracking-[-0.01em] md:text-6xl lg:col-span-7">Why work with us</h2>
+          <p data-reveal style="--d:1" class="max-w-[46ch] text-lg leading-relaxed text-soft lg:col-span-5 lg:justify-self-end">The work is hard in the good way, the tools are current, and the people around you want you to grow.</p>
+        </div>
+        <div class="mt-14 grid gap-4 md:grid-cols-2">
+          <article data-reveal style="--d:0" class="why-tile cr-perk bg-brand text-on-brand">
+            <div class="flex items-start justify-between gap-4"><span class="why-n">01 / Culture</span><span class="cr-ico" aria-hidden="true"><i class="ph ph-lightbulb"></i></span></div>
+            <div><h3 class="text-2xl md:text-3xl">Innovation driven culture</h3><p class="mt-3 max-w-[44ch] leading-relaxed opacity-85">Space to experiment with new tools and ideas, and a team that ships them to production.</p></div>
+          </article>
+          <article data-reveal data-spot style="--d:1" class="why-tile cr-perk card">
+            <div class="flex items-start justify-between gap-4"><span class="why-n">02 / Growth</span><span class="cr-ico" aria-hidden="true"><i class="ph ph-plant"></i></span></div>
+            <div><h3 class="text-2xl md:text-3xl">Learning &amp; growth</h3><p class="mt-3 max-w-[44ch] leading-relaxed text-soft">Learning stipends, conference passes, internal tech talks and a clear path into leadership.</p></div>
+          </article>
+          <article data-reveal data-spot style="--d:0" class="why-tile cr-perk card">
+            <div class="flex items-start justify-between gap-4"><span class="why-n">03 / Stack</span><span class="cr-ico" aria-hidden="true"><i class="ph ph-stack"></i></span></div>
+            <div><h3 class="text-2xl md:text-3xl">Modern technology stack</h3><p class="mt-3 max-w-[44ch] leading-relaxed text-soft">Work with current frameworks, cloud platforms and AI tooling, not legacy leftovers.</p></div>
+          </article>
+          <article data-reveal data-spot style="--d:1" class="why-tile cr-perk card">
+            <div class="flex items-start justify-between gap-4"><span class="why-n">04 / Work</span><span class="cr-ico" aria-hidden="true"><i class="ph ph-puzzle-piece"></i></span></div>
+            <div><h3 class="text-2xl md:text-3xl">Challenging projects</h3><p class="mt-3 max-w-[44ch] leading-relaxed text-soft">Solve hard problems for enterprise clients across healthcare, finance, retail and more.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Open positions: index rows -->
     <section id="positions" class="mx-auto max-w-[1320px] px-5 py-24 md:px-8 md:py-32" aria-labelledby="pos-h">
-      <h2 id="pos-h" data-split class="text-4xl font-semibold tracking-[-0.01em] md:text-6xl">Open positions</h2>
-      <ul class="mt-12 grid gap-4">
-        <li data-reveal data-spot class="grid items-center gap-5 rounded-[20px] border border-rule bg-panel/60 p-6 transition-colors hover:border-l-ai md:grid-cols-12 md:p-8">
-          <div class="md:col-span-5"><h3 class="flex items-center gap-4 text-2xl font-semibold tracking-tight"><span class="bullet" style="--c:var(--l-sw)"></span>Frontend Developer</h3><p class="mt-2 pl-[42px] text-soft">Engineering <span aria-hidden="true">/</span> Remote (Global) <span aria-hidden="true">/</span> Full-time</p></div>
-          <div class="flex flex-wrap gap-2 md:col-span-5"><span class="chip">React</span><span class="chip">TypeScript</span><span class="chip">Next.js</span><span class="chip">Tailwind CSS</span></div>
-          <a class="btn btn-ghost justify-self-start md:col-span-2 md:justify-self-end" href="mailto:info@qjenterpriseinc.net?subject=Application%3A%20Frontend%20Developer">Apply Now</a>
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <h2 id="pos-h" data-split class="text-4xl tracking-[-0.01em] md:text-6xl lg:col-span-7">Open positions</h2>
+        <p data-reveal style="--d:1" class="text-soft lg:col-span-5 lg:justify-self-end"><b class="num text-ink">4</b> roles open now</p>
+      </div>
+      <ul class="cr-roles mt-12">
+        <li data-reveal style="--d:0" class="cr-role">
+          <span class="cr-ico" aria-hidden="true"><i class="ph ph-browser"></i></span>
+          <div><h3>Frontend Developer</h3><p class="cr-meta"><span><i class="ph ph-users-three" aria-hidden="true"></i>Engineering</span><span><i class="ph ph-map-pin" aria-hidden="true"></i>Remote (Global)</span><span><i class="ph ph-clock" aria-hidden="true"></i>Full-time</span></p></div>
+          <ul class="cr-stack" aria-label="Stack"><li>React</li><li>TypeScript</li><li>Next.js</li><li>Tailwind CSS</li></ul>
+          <a class="btn btn-ghost cr-apply" href="mailto:info@qjenterpriseinc.net?subject=Application%3A%20Frontend%20Developer" aria-label="Apply for Frontend Developer">Apply now <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
         </li>
-        <li data-reveal data-spot class="grid items-center gap-5 rounded-[20px] border border-rule bg-panel/60 p-6 transition-colors hover:border-l-ai md:grid-cols-12 md:p-8">
-          <div class="md:col-span-5"><h3 class="flex items-center gap-4 text-2xl font-semibold tracking-tight"><span class="bullet" style="--c:var(--l-ops)"></span>Backend Developer</h3><p class="mt-2 pl-[42px] text-soft">Engineering <span aria-hidden="true">/</span> Remote (US / EU) <span aria-hidden="true">/</span> Full-time</p></div>
-          <div class="flex flex-wrap gap-2 md:col-span-5"><span class="chip">Node.js</span><span class="chip">Python</span><span class="chip">PostgreSQL</span><span class="chip">REST &amp; GraphQL</span></div>
-          <a class="btn btn-ghost justify-self-start md:col-span-2 md:justify-self-end" href="mailto:info@qjenterpriseinc.net?subject=Application%3A%20Backend%20Developer">Apply Now</a>
+        <li data-reveal style="--d:1" class="cr-role">
+          <span class="cr-ico" aria-hidden="true"><i class="ph ph-database"></i></span>
+          <div><h3>Backend Developer</h3><p class="cr-meta"><span><i class="ph ph-users-three" aria-hidden="true"></i>Engineering</span><span><i class="ph ph-map-pin" aria-hidden="true"></i>Remote (US / EU)</span><span><i class="ph ph-clock" aria-hidden="true"></i>Full-time</span></p></div>
+          <ul class="cr-stack" aria-label="Stack"><li>Node.js</li><li>Python</li><li>PostgreSQL</li><li>REST &amp; GraphQL</li></ul>
+          <a class="btn btn-ghost cr-apply" href="mailto:info@qjenterpriseinc.net?subject=Application%3A%20Backend%20Developer" aria-label="Apply for Backend Developer">Apply now <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
         </li>
-        <li data-reveal data-spot class="grid items-center gap-5 rounded-[20px] border border-rule bg-panel/60 p-6 transition-colors hover:border-l-ai md:grid-cols-12 md:p-8">
-          <div class="md:col-span-5"><h3 class="flex items-center gap-4 text-2xl font-semibold tracking-tight"><span class="bullet" style="--c:var(--l-ai)"></span>AI Engineer</h3><p class="mt-2 pl-[42px] text-soft">AI &amp; ML <span aria-hidden="true">/</span> Hybrid (New York, NY) <span aria-hidden="true">/</span> Full-time</p></div>
-          <div class="flex flex-wrap gap-2 md:col-span-5"><span class="chip">Python</span><span class="chip">PyTorch</span><span class="chip">LangChain</span><span class="chip">LLMs</span></div>
-          <a class="btn btn-ghost justify-self-start md:col-span-2 md:justify-self-end" href="mailto:info@qjenterpriseinc.net?subject=Application%3A%20AI%20Engineer">Apply Now</a>
+        <li data-reveal style="--d:2" class="cr-role">
+          <span class="cr-ico" aria-hidden="true"><i class="ph ph-brain"></i></span>
+          <div><h3>AI Engineer</h3><p class="cr-meta"><span><i class="ph ph-users-three" aria-hidden="true"></i>AI &amp; ML</span><span><i class="ph ph-map-pin" aria-hidden="true"></i>Hybrid (New York, NY)</span><span><i class="ph ph-clock" aria-hidden="true"></i>Full-time</span></p></div>
+          <ul class="cr-stack" aria-label="Stack"><li>Python</li><li>PyTorch</li><li>LangChain</li><li>LLMs</li></ul>
+          <a class="btn btn-ghost cr-apply" href="mailto:info@qjenterpriseinc.net?subject=Application%3A%20AI%20Engineer" aria-label="Apply for AI Engineer">Apply now <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
         </li>
-        <li data-reveal data-spot class="grid items-center gap-5 rounded-[20px] border border-rule bg-panel/60 p-6 transition-colors hover:border-l-ai md:grid-cols-12 md:p-8">
-          <div class="md:col-span-5"><h3 class="flex items-center gap-4 text-2xl font-semibold tracking-tight"><span class="bullet" style="--c:var(--l-cloud)"></span>Cloud Engineer</h3><p class="mt-2 pl-[42px] text-soft">Infrastructure <span aria-hidden="true">/</span> Remote (Global) <span aria-hidden="true">/</span> Full-time</p></div>
-          <div class="flex flex-wrap gap-2 md:col-span-5"><span class="chip">AWS</span><span class="chip">Kubernetes</span><span class="chip">Terraform</span><span class="chip">CI/CD</span></div>
-          <a class="btn btn-ghost justify-self-start md:col-span-2 md:justify-self-end" href="mailto:info@qjenterpriseinc.net?subject=Application%3A%20Cloud%20Engineer">Apply Now</a>
+        <li data-reveal style="--d:3" class="cr-role">
+          <span class="cr-ico" aria-hidden="true"><i class="ph ph-cloud"></i></span>
+          <div><h3>Cloud Engineer</h3><p class="cr-meta"><span><i class="ph ph-users-three" aria-hidden="true"></i>Infrastructure</span><span><i class="ph ph-map-pin" aria-hidden="true"></i>Remote (Global)</span><span><i class="ph ph-clock" aria-hidden="true"></i>Full-time</span></p></div>
+          <ul class="cr-stack" aria-label="Stack"><li>AWS</li><li>Kubernetes</li><li>Terraform</li><li>CI/CD</li></ul>
+          <a class="btn btn-ghost cr-apply" href="mailto:info@qjenterpriseinc.net?subject=Application%3A%20Cloud%20Engineer" aria-label="Apply for Cloud Engineer">Apply now <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
         </li>
       </ul>
     </section>
 
-    <section class="border-t border-rule bg-panel/60">
-      <div class="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-8 px-5 py-20 md:flex-row md:items-center md:px-8">
-        <div>
-          <h2 data-split class="text-3xl font-semibold tracking-[-0.01em] md:text-5xl">Ready to build the future with us?</h2>
-          <p data-reveal style="--d:1" class="mt-4 max-w-[52ch] text-soft">Don't see your role? Send your resume and tell us what you'd like to work on.</p>
+    <!-- CTA: cobalt panel -->
+    <section class="mx-auto max-w-[1320px] px-5 pb-24 md:px-8 md:pb-32">
+      <div data-reveal class="ab-cta brand-band">
+        <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[.14]" viewBox="0 0 1200 400" preserveAspectRatio="none" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true"><path d="M0 300H260L340 220H720L800 300H1200"/><path d="M0 80H520L580 140H1200"/></svg>
+        <div class="relative">
+          <h2 data-split class="max-w-[18ch] text-4xl tracking-[-0.01em] md:text-6xl">Ready to build the future with us?</h2>
+          <p class="mt-4 max-w-[52ch] text-lg opacity-90">Don't see your role? Send your resume and tell us what you'd like to work on.</p>
         </div>
-        <a data-reveal style="--d:2" href="mailto:info@qjenterpriseinc.net?subject=General%20application" class="btn btn-primary">Send Your Resume <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        <div class="relative flex flex-wrap gap-3">
+          <a href="mailto:info@qjenterpriseinc.net?subject=General%20application" class="btn ab-btn-light">Send Your Resume <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+        </div>
       </div>
     </section>
   </main>
