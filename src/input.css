@@ -450,6 +450,7 @@ body::after {
   .why-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: 1.75rem; border-radius: 20px; overflow: hidden; }
   @media (min-width: 768px) { .why-tile { padding: 2.25rem; } }
   .why-n { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+  .bg-brand .why-n { opacity: .9; }
   .why-row { display: grid; gap: 1.75rem; align-items: end; }
   @media (min-width: 640px) { .why-row { grid-template-columns: minmax(0, 1fr) auto; } }
 
