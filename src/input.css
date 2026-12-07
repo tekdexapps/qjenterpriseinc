@@ -904,6 +904,13 @@ html.lenis { scroll-behavior: auto; }
   .why-locks { margin-top: 0; gap: .4rem; }
   .why-locks li { padding: .32rem .7rem; font-size: .8rem; }
   .why-layers { display: none; }
+  /* footer: three link columns in one row, full-width CTA */
+  .foot > div:first-child { gap: 2.25rem; padding-top: 3rem; }
+  .foot-act { gap: .9rem; }
+  .foot-cta { width: 100%; justify-content: space-between; }
+  .foot-contact { margin-top: 1.75rem; }
+  .foot-nav { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; padding-top: 2rem; border-top: 1px solid var(--rule); }
+  .foot-nav ul { margin-top: 1rem; gap: .7rem; font-size: .9rem; }
   /* contact brief: tighter sentence, one status (bar + line) instead of a repeated checklist */
   .brief { border-radius: 1.4rem; }
   .brief-main { gap: 1.2rem; }
