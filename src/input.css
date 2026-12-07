@@ -809,3 +809,13 @@ html.lenis { scroll-behavior: auto; }
   .intro, .hero-lines .run { display: none; }
   .menu-panel li { opacity: 1; translate: none; }
 }
+
+/* ---------- Phones ---------- */
+@media (max-width: 639px) {
+  /* paired CTAs share the row at equal width instead of stacking ragged */
+  :is(div, li):has(> .btn + .btn) > .btn { flex: 1 1 9.5rem; justify-content: center; }
+  /* the orbit's ellipse is flat; trim the square box's empty top and bottom */
+  .orbit { margin-block: -14%; }
+  .layer-words { font-size: 1.7rem; }
+  .layer-words button { -webkit-text-stroke-width: 1px; }
+}
