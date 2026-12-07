@@ -906,6 +906,9 @@ html.lenis { scroll-behavior: auto; }
   .why-layers { display: none; }
   /* footer: three link columns in one row, full-width CTA */
   .foot > div:first-child { gap: 2.25rem; padding-top: 3rem; }
+  /* back-to-top sits on the 1.25rem gutter; copyright row centres on it and leaves it room */
+  .to-top { right: 1.25rem; bottom: 1.25rem; }
+  .foot > div:last-child > div { padding-block: 2.25rem; padding-right: 5rem; }
   .foot-act { gap: .9rem; }
   .foot-cta { width: 100%; justify-content: space-between; }
   .foot-contact { margin-top: 1.75rem; }
