@@ -886,7 +886,7 @@ html.lenis { scroll-behavior: auto; }
 /* ---------- Phones ---------- */
 @media (max-width: 639px) {
   /* paired CTAs share the row at equal width instead of stacking ragged */
-  :is(div, li):has(> .btn + .btn) > .btn { flex: 1 1 9.5rem; justify-content: center; }
+  :is(div, li):has(> .btn + .btn) > .btn { flex: 1 1 auto; justify-content: center; padding-inline: 1.15rem; }
   /* the orbit's ellipse is flat; trim the square box's empty top and bottom */
   .orbit { margin-block: -14%; }
   /* advantages bento: compact tiles, visual always first, one visual per tile */
@@ -904,6 +904,17 @@ html.lenis { scroll-behavior: auto; }
   .why-locks { margin-top: 0; gap: .4rem; }
   .why-locks li { padding: .32rem .7rem; font-size: .8rem; }
   .why-layers { display: none; }
+  /* contact brief: tighter sentence, one status (bar + line) instead of a repeated checklist */
+  .brief { border-radius: 1.4rem; }
+  .brief-main { gap: 1.2rem; }
+  .brief-text { font-size: 1.3rem; line-height: 1.85; }
+  .brief-chips { gap: .4rem; }
+  .line-chip { padding: .45rem .8rem; font-size: .85rem; }
+  .brief .field-msg .input { min-height: 7rem; font-size: 1rem; }
+  .brief-side { gap: 1.4rem; }
+  .brief-needs { display: none; }
+  .brief-say { min-height: 0; font-size: 1.15rem; }
+  .brief-contact { gap: .85rem; }
   /* tech stack: outline words turn to mush this small; solid segmented pills instead */
   .stack-mid { padding: 2rem 1.25rem; }
   .layer-words { gap: .5rem; font-size: .95rem; letter-spacing: 0; line-height: 1; }
