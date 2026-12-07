@@ -488,13 +488,14 @@ body::after {
   .layer-words button[aria-pressed="true"] { color: var(--c); -webkit-text-stroke-color: var(--c); }
   .layer-words button:focus-visible { outline: 2px solid var(--c); outline-offset: 4px; border-radius: .5rem; }
   .layer-words .sep { font-weight: 500; color: var(--rule); }
+  .layer-words .lw { display: inline-flex; align-items: baseline; gap: .35em; } /* a separator rides with the word before it, so no line starts with "/" */
   .layer-cap { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: .4rem .85rem; margin-top: 1.75rem; font-size: 1.1rem; color: var(--soft); }
   .layer-cap b { font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--c); }
   [data-focus] .tech:not(:hover) { transition: opacity .4s, box-shadow .4s; }
   [data-focus="sw"] .tech:not([style*="l-sw"]), [data-focus="ops"] .tech:not([style*="l-ops"]), [data-focus="data"] .tech:not([style*="l-data"]),
-  [data-focus="cloud"] .tech:not([style*="l-cloud"]), [data-focus="ai"] .tech:not([style*="l-ai"]) { opacity: .32; }
+  [data-focus="cloud"] .tech:not([style*="l-cloud"]), [data-focus="ai"] .tech:not([style*="l-ai"]), [data-focus="snow"] .tech:not([style*="l-snow"]) { opacity: .32; }
   [data-focus="sw"] .tech[style*="l-sw"], [data-focus="ops"] .tech[style*="l-ops"], [data-focus="data"] .tech[style*="l-data"],
-  [data-focus="cloud"] .tech[style*="l-cloud"], [data-focus="ai"] .tech[style*="l-ai"] { box-shadow: inset 0 0 0 1px var(--c); }
+  [data-focus="cloud"] .tech[style*="l-cloud"], [data-focus="ai"] .tech[style*="l-ai"], [data-focus="snow"] .tech[style*="l-snow"] { box-shadow: inset 0 0 0 1px var(--c); }
   .tech i { width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
 
   /* Split headline words */
@@ -974,6 +975,7 @@ html.lenis { scroll-behavior: auto; }
   .stack-mid { padding: 2rem 1.25rem; }
   .layer-words { gap: .5rem; font-size: .95rem; letter-spacing: 0; line-height: 1; }
   .layer-words .sep { display: none; }
+  .layer-words .lw { display: contents; }
   .layer-words button { padding: .6rem 1rem; border-radius: 999px; color: var(--soft); -webkit-text-stroke: 0; box-shadow: inset 0 0 0 1px var(--rule); transition: color .3s, background-color .3s, box-shadow .3s; }
   .layer-words button:hover { color: var(--ink); }
   .layer-words button[aria-pressed="true"] { color: var(--ink); background: color-mix(in oklab, var(--c) 18%, transparent); box-shadow: inset 0 0 0 1.5px var(--c); }
