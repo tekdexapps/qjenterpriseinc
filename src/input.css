@@ -454,16 +454,41 @@ body::after {
   .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
   .w > span { display: inline-block; }
 
-  /* Giant outlined footer wordmark that fills with cobalt as it scrolls in */
-  .footer-mark {
-    font-family: var(--font-display); font-weight: 600; line-height: .8; letter-spacing: -.02em; white-space: nowrap;
-    font-size: clamp(3rem, 12.4vw, 12.5rem); color: transparent; -webkit-text-stroke: 1.5px color-mix(in oklab, var(--ink) 22%, transparent);
-    background: linear-gradient(var(--l-ai), var(--l-ai)) no-repeat 0 100% / 100% 0%; -webkit-background-clip: text; background-clip: text;
-    user-select: none;
+  /* Footer: CTA pill, giant cobalt wordmark that rises in and sinks into the base bar, cursor spotlight */
+  .foot-cta {
+    margin-top: 1.75rem; display: inline-flex; align-items: center; gap: .9rem; padding: .45rem .45rem .45rem 1.25rem;
+    border: 1px solid var(--rule); border-radius: 999px; font-weight: 600; transition: border-color .3s, background-color .3s;
   }
+  .foot-cta i { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; background: var(--l-ai); color: var(--on-brand, #fff); transition: rotate .35s cubic-bezier(.2,.8,.2,1); }
+  .foot-cta:hover, .foot-cta:focus-visible { border-color: var(--l-ai); background: color-mix(in oklab, var(--l-ai) 8%, transparent); }
+  .foot-cta:hover i, .foot-cta:focus-visible i { rotate: 45deg; }
+  .foot-mark { overflow: hidden; padding: 0 1.25rem; -webkit-mask-image: linear-gradient(#000 62%, transparent); mask-image: linear-gradient(#000 62%, transparent); }
+  .footer-mark {
+    font-family: var(--font-display); font-weight: 600; line-height: 1; padding-top: .06em; letter-spacing: -.035em; white-space: nowrap; text-align: center;
+    font-size: clamp(3rem, 13.4vw, 13.5rem); margin-bottom: -.08em; user-select: none; color: transparent;
+    background:
+      radial-gradient(22rem circle at var(--sx, 50%) var(--sy, -30%), color-mix(in oklab, var(--l-ai), var(--ink) 55%), transparent 70%),
+      linear-gradient(var(--l-ai), color-mix(in oklab, var(--l-ai) 35%, transparent));
+    -webkit-background-clip: text; background-clip: text;
+  }
+  /* Floating back-to-top: ring tracks scroll progress, arrow loops up on hover */
+  .to-top {
+    position: fixed; right: clamp(1rem, 2.5vw, 2rem); bottom: clamp(1rem, 2.5vw, 2rem); z-index: 45;
+    display: grid; place-items: center; width: 3.25rem; height: 3.25rem; border-radius: 50%; overflow: hidden;
+    color: var(--ink); background: color-mix(in oklab, var(--paper) 78%, transparent); backdrop-filter: blur(12px);
+    box-shadow: inset 0 0 0 1px var(--rule), 0 10px 30px -12px color-mix(in oklab, var(--l-ai) 45%, transparent);
+    opacity: 0; translate: 0 1.25rem; scale: .7; pointer-events: none;
+    transition: opacity .3s, translate .5s cubic-bezier(.2,.8,.2,1), scale .5s cubic-bezier(.2,.8,.2,1), background-color .25s, color .25s;
+  }
+  .to-top.show { opacity: 1; translate: 0; scale: 1; pointer-events: auto; }
+  .to-top svg { position: absolute; inset: 0; rotate: -90deg; fill: none; stroke: var(--l-ai); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p, 0) * 100); }
+  .to-top:hover, .to-top:focus-visible { background: var(--l-ai); color: var(--on-brand, #fff); }
+  .to-top:hover i, .to-top:focus-visible i { animation: up-loop .55s cubic-bezier(.5,0,.2,1); }
+  .to-top:active { scale: .92; }
+  @keyframes up-loop { 45% { translate: 0 -170%; } 46% { translate: 0 170%; } }
   @supports (animation-timeline: view()) {
-    .footer-mark { animation: fillup linear both; animation-timeline: view(); animation-range: entry 20% cover 55%; }
-    @keyframes fillup { to { background-size: 100% 100%; } }
+    .footer-mark { animation: rise linear both; animation-timeline: view(); animation-range: entry 0% cover 40%; }
+    @keyframes rise { from { translate: 0 55%; letter-spacing: .04em; opacity: .15; } }
   }
 }
 
@@ -532,5 +557,4 @@ html.lenis { scroll-behavior: auto; }
   .js [data-split] .w > span { translate: none; }
   .netmap .pulse, .netmap .hub-ring, .intro, .hero-lines .run { display: none; }
   .menu-panel li { opacity: 1; translate: none; }
-  .footer-mark { background-size: 100% 0%; }
 }

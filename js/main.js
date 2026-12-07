@@ -428,4 +428,16 @@ if (blog) {
   );
 }
 
+// Back-to-top: shows after one screen, ring = scroll progress
+const toTop = $("[data-to-top]");
+if (toTop) {
+  const sync = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    toTop.style.setProperty("--p", max > 0 ? (scrollY / max).toFixed(3) : 0);
+    toTop.classList.toggle("show", scrollY > innerHeight * 0.9);
+  };
+  addEventListener("scroll", sync, { passive: true });
+  sync();
+}
+
 $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));

@@ -17,7 +17,7 @@
   <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
-<body class="font-sans antialiased">
+<body id="top" class="font-sans antialiased">
   <div class="intro" aria-hidden="true"><div class="intro-mark"><svg viewBox="0 0 48 48"><g fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><circle class="d" pathLength="1" cx="16.5" cy="20" r="10" stroke="#4d82ff"/><path class="d" pathLength="1" d="M23.6 27.1 30 33.5" stroke="#4d82ff"/><path class="d d2" pathLength="1" d="M39 5.5V27a8 8 0 0 1-8 8" stroke="#e8edf7"/></g><circle class="d3" cx="31" cy="34.5" r="4.6" fill="#0a1122" stroke="#e8edf7" stroke-width="3"/></svg><span class="word">QJ Enterprise</span></div></div>
   <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn btn-primary">Skip to content</a>
@@ -138,14 +138,15 @@
     </section>
   </main>
 
-  <footer class="border-t border-rule">
-    <div class="mx-auto grid max-w-[1320px] gap-12 px-5 py-16 md:grid-cols-12 md:px-8">
+  <footer class="foot border-t border-rule">
+    <div class="mx-auto grid max-w-[1320px] gap-12 px-5 pt-16 pb-6 md:grid-cols-12 md:px-8">
       <div class="md:col-span-5">
         <a href="index.html" class="flex items-center gap-2.5" aria-label="QJ Enterprise Inc, home">
           <svg class="size-9" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="16.5" cy="20" r="10" stroke="var(--l-ai)"/><path d="M23.6 27.1 30 33.5" stroke="var(--l-ai)"/><path d="M39 5.5V27a8 8 0 0 1-8 8" stroke="var(--ink)"/></g><circle cx="31" cy="34.5" r="4.6" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/></svg>
           <span class="font-display text-[1.2rem] leading-none font-semibold">QJ Enterprise<span class="ml-1 align-top font-sans text-[.7rem] font-bold tracking-[.18em] text-l-ai uppercase">Inc</span></span>
         </a>
         <p class="mt-5 text-soft">Smarter technology. Stronger tomorrow.</p>
+        <a class="foot-cta" href="index.html#contact"><span>Start a project</span><i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
         <address class="mt-6 text-sm leading-relaxed text-soft not-italic">6575 Concerto Dr, Eastvale, CA 92880<br><a class="hover:text-ink" href="tel:+12092871835">+1 209 287 1835</a> &nbsp;/&nbsp; <a class="hover:text-ink" href="mailto:info@qjenterpriseinc.net">info@qjenterpriseinc.net</a></address>
       </div>
       <nav class="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7" aria-label="Footer">
@@ -154,8 +155,9 @@
         <div><h2 class="font-sans text-sm font-semibold">Solutions</h2><ul class="mt-4 grid gap-2.5 text-soft"><li><a class="hover:text-l-ai" href="index.html#solutions" data-goto-ind="0">Healthcare</a></li><li><a class="hover:text-l-ai" href="index.html#solutions" data-goto-ind="1">Finance</a></li><li><a class="hover:text-l-ai" href="index.html#solutions" data-goto-ind="3">Retail</a></li><li><a class="hover:text-l-ai" href="index.html#solutions" data-goto-ind="4">Enterprise</a></li></ul></div>
       </nav>
     </div>
-    <div class="overflow-hidden px-3 pt-4" aria-hidden="true"><p class="footer-mark text-center">QJ Enterprise</p></div>
-    <div class="border-t border-rule"><p class="mx-auto max-w-[1320px] px-5 py-6 text-sm text-soft md:px-8">&copy; <span data-year>2026</span> QJ Enterprise Inc. All rights reserved.</p></div>
+    <div class="foot-mark" data-spot aria-hidden="true"><p class="footer-mark">QJ Enterprise</p></div>
+    <div class="border-t border-rule"><div class="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 px-5 py-6 text-sm text-soft md:px-8"><p>&copy; <span data-year>2026</span> QJ Enterprise Inc. All rights reserved.</p></div></div>
   </footer>
+  <a class="to-top" href="#top" aria-label="Back to top" data-to-top><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="24.5" pathLength="100"/></svg><i class="ph-bold ph-arrow-up" aria-hidden="true"></i></a>
 </body>
 </html>
