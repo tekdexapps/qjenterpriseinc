@@ -964,3 +964,8 @@ html.lenis { scroll-behavior: auto; }
   .tech { padding: .55rem .95rem; font-size: .95rem; gap: .5rem; }
   .marquee-track ul { gap: .5rem; padding-right: .5rem; }
 }
+
+/* Dark theme: navbar CTA flips to white with blue text */
+.dark .nav-shell .btn-primary { background: #fff; color: #2558e8; box-shadow: 0 10px 30px -12px rgb(255 255 255 / .35); }
+.dark .nav-shell .btn-primary::before { background: linear-gradient(105deg, transparent 30%, rgb(37 88 232 / .14) 50%, transparent 70%); }
+.dark .nav-shell .btn-primary:hover { box-shadow: 0 14px 40px -10px rgb(255 255 255 / .45); }
