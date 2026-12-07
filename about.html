@@ -58,60 +58,133 @@
   </header>
 
   <main id="main">
-    <section class="mx-auto grid max-w-[1320px] gap-12 px-5 pt-16 pb-20 md:px-8 md:pt-24 lg:grid-cols-12">
-      <div class="lg:col-span-7">
-        <h1 data-split class="text-5xl leading-[1.02] font-semibold tracking-[-0.01em] md:text-7xl">About QJ Enterprise</h1>
-        <p data-reveal style="--d:1" class="mt-6 max-w-[30ch] text-2xl leading-snug tracking-tight text-soft md:text-3xl">A technology partner built for what's next.</p>
-      </div>
-      <div class="lg:col-span-5 lg:pt-4">
-        <p data-reveal style="--d:2" class="text-lg leading-relaxed text-soft">QJ Enterprise Inc helps organizations design, build and run intelligent software. We pair product thinking with engineering discipline to deliver systems that keep performing long after launch.</p>
-        <ul class="mt-8 grid gap-4">
-          <li data-reveal style="--d:3" class="flex items-center gap-4 font-medium"><span class="bullet" style="--c:var(--l-ai)"></span>Product-minded engineering culture</li>
-          <li data-reveal style="--d:4" class="flex items-center gap-4 font-medium"><span class="bullet" style="--c:var(--l-sw)"></span>Enterprise-grade delivery process</li>
-          <li data-reveal style="--d:5" class="flex items-center gap-4 font-medium"><span class="bullet" style="--c:var(--l-cloud)"></span>Long-term strategic partnerships</li>
-          <li data-reveal style="--d:6" class="flex items-center gap-4 font-medium"><span class="bullet" style="--c:var(--l-data)"></span>Compliance &amp; security by design</li>
-        </ul>
+    <!-- Hero: copy left, duotone team photo right -->
+    <section class="hero overflow-x-clip" data-hero>
+      <svg class="hero-lines" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-20 600H220L380 440H700"/><path d="M1460 700H1220L1100 580V300"/><path d="M-20 140H160L260 40H560"/>
+        <path class="run" pathLength="1" d="M-20 600H220L380 440H700"/><path class="run" pathLength="1" style="animation-delay:-5s;animation-duration:12s" d="M1460 700H1220L1100 580V300"/>
+      </svg>
+      <div class="mx-auto grid max-w-[1320px] items-center gap-12 px-5 pt-12 pb-20 md:px-8 lg:min-h-[calc(100dvh-80px)] lg:grid-cols-12 lg:py-10">
+        <div class="lg:col-span-6">
+          <p data-reveal class="eyebrow">About QJ Enterprise</p>
+          <h1 data-split class="mt-6 text-[2.8rem] leading-[1.02] tracking-[-0.01em] sm:text-6xl lg:text-[4.5rem]">A technology partner built for <span class="text-l-ai">what's next</span></h1>
+          <p data-reveal style="--d:2" class="mt-7 max-w-[44ch] text-lg leading-relaxed text-soft">QJ Enterprise Inc helps organizations design, build and run intelligent software. We pair product thinking with engineering discipline to deliver systems that keep performing long after launch.</p>
+          <div data-reveal style="--d:3" class="mt-10 flex flex-wrap gap-3">
+            <a href="#teams" class="btn btn-primary">Meet the teams <i class="ph ph-arrow-down" aria-hidden="true"></i></a>
+            <a href="index.html#contact" class="btn btn-ghost">Start a project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="lg:col-span-6">
+          <figure data-reveal style="--d:2" class="ab-photo">
+            <img src="img/about/team.webp" alt="Engineers writing code together at a shared table" width="1100" height="1300" decoding="async" fetchpriority="high">
+            <figcaption class="ab-chip"><span class="why-team" aria-hidden="true"><i class="ph ph-code" style="--n:0;--c:#38b2ff"></i><i class="ph ph-cloud" style="--n:1;--c:#8cc8ff"></i><i class="ph ph-brain" style="--n:2;--c:#4d82ff"></i><i class="ph ph-device-mobile" style="--n:3;--c:#22c3d6"></i><i class="ph ph-pen-nib" style="--n:4;--c:#2a54c9"></i></span><span><b class="num">48 specialists</b>across six delivery teams</span></figcaption>
+          </figure>
+        </div>
       </div>
     </section>
 
-    <!-- Capabilities: one line, four stations -->
-    <section class="border-y border-rule bg-panel/60 py-20 md:py-24" aria-labelledby="cap-h">
+    <!-- Figures: the drenched cobalt band, as on Home -->
+    <section aria-label="Key figures" class="brand-band relative overflow-hidden">
+      <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[.12]" viewBox="0 0 1440 200" preserveAspectRatio="none" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true"><path d="M0 40H400L460 100H900L960 40H1440"/><path d="M0 170H300L340 130H1100L1140 170H1440"/></svg>
+      <div class="relative mx-auto max-w-[1320px] px-5 py-14 md:px-8 md:py-16">
+        <div class="stat-line absolute top-1/2 right-8 left-8 hidden h-[4px] -translate-y-1/2 rounded bg-[#ffffff] md:block" aria-hidden="true"></div>
+        <dl class="relative grid grid-cols-2 gap-y-10 md:grid-cols-4">
+          <div class="flex flex-col items-center text-center"><dt class="order-3 mt-3 text-sm font-semibold text-[#ffffff]">Specialists</dt><dd class="num order-1 mb-3 font-display text-5xl font-semibold md:text-6xl" data-count="48" data-suffix="">48</dd><span class="order-2 size-5 rounded-full bg-l-ai shadow-[inset_0_0_0_4px_#ffffff]" aria-hidden="true"></span></div>
+          <div class="flex flex-col items-center text-center"><dt class="order-3 mt-3 text-sm font-semibold text-[#ffffff]">Delivery teams</dt><dd class="num order-1 mb-3 font-display text-5xl font-semibold md:text-6xl" data-count="6" data-suffix="">6</dd><span class="order-2 size-5 rounded-full bg-l-ai shadow-[inset_0_0_0_4px_#ffffff]" aria-hidden="true"></span></div>
+          <div class="flex flex-col items-center text-center"><dt class="order-3 mt-3 text-sm font-semibold text-[#ffffff]">Enterprise Clients</dt><dd class="num order-1 mb-3 font-display text-5xl font-semibold md:text-6xl" data-count="120" data-suffix="+">120+</dd><span class="order-2 size-5 rounded-full bg-l-ai shadow-[inset_0_0_0_4px_#ffffff]" aria-hidden="true"></span></div>
+          <div class="flex flex-col items-center text-center"><dt class="order-3 mt-3 text-sm font-semibold text-[#ffffff]">Global Support</dt><dd class="num order-1 mb-3 font-display text-5xl font-semibold md:text-6xl">24/7</dd><span class="order-2 size-5 rounded-full bg-l-ai shadow-[inset_0_0_0_4px_#ffffff]" aria-hidden="true"></span></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- How we work: four commitments as an editorial index -->
+    <section class="mx-auto max-w-[1320px] px-5 py-24 md:px-8 md:py-32" aria-labelledby="how-h">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <h2 id="how-h" data-split class="text-4xl tracking-[-0.01em] md:text-6xl lg:col-span-7">How we work, from the first call on</h2>
+        <p data-reveal style="--d:1" class="max-w-[46ch] text-lg leading-relaxed text-soft lg:col-span-5 lg:justify-self-end">Four commitments shape every engagement, whatever the size of the team or the stack.</p>
+      </div>
+      <ol class="ab-ways mt-14">
+        <li data-reveal style="--d:0"><span class="ab-way-n">01</span><h3>Product-minded engineering</h3><p>Engineers who ask what a feature is for before deciding how to build it.</p><i class="ph ph-lightbulb" aria-hidden="true"></i></li>
+        <li data-reveal style="--d:1"><span class="ab-way-n">02</span><h3>Enterprise-grade delivery</h3><p>Clear milestones, code review and testing on every release, so progress stays visible.</p><i class="ph ph-path" aria-hidden="true"></i></li>
+        <li data-reveal style="--d:2"><span class="ab-way-n">03</span><h3>Long-term partnerships</h3><p>We stay after launch to support, measure and improve what we built together.</p><i class="ph ph-handshake" aria-hidden="true"></i></li>
+        <li data-reveal style="--d:3"><span class="ab-way-n">04</span><h3>Compliance &amp; security by design</h3><p>Access, data and infrastructure are secured from the first commit, not patched in at the end.</p><i class="ph ph-shield-check" aria-hidden="true"></i></li>
+      </ol>
+    </section>
+
+    <!-- Capabilities: duotone photo cards, staggered -->
+    <section class="border-y border-rule bg-panel/60 py-24 md:py-32" aria-labelledby="cap-h">
       <div class="mx-auto max-w-[1320px] px-5 md:px-8">
-        <h2 id="cap-h" data-split class="text-3xl font-semibold tracking-[-0.01em] md:text-5xl">Deep, hands-on capability</h2>
-        <div class="relative mt-14">
-          <div class="stat-line absolute top-[9px] right-0 left-0 hidden h-[5px] rounded bg-l-ai md:block" aria-hidden="true"></div>
-          <ol class="relative grid gap-10 md:grid-cols-4 md:gap-8">
-            <li data-reveal class="flex gap-5 md:block"><span class="mt-1 block size-[23px] flex-none rounded-full bg-panel/60 shadow-[inset_0_0_0_5px_var(--ink)] md:mt-0"></span><div><h3 class="text-xl font-semibold tracking-tight md:mt-6">AI Expertise</h3><p class="mt-2 text-soft">Applied machine learning, LLMs and intelligent automation.</p></div></li>
-            <li data-reveal style="--d:1" class="flex gap-5 md:block"><span class="mt-1 block size-[23px] flex-none rounded-full bg-panel/60 shadow-[inset_0_0_0_5px_var(--ink)] md:mt-0"></span><div><h3 class="text-xl font-semibold tracking-tight md:mt-6">Software Engineering</h3><p class="mt-2 text-soft">Web, mobile and backend systems built to last.</p></div></li>
-            <li data-reveal style="--d:2" class="flex gap-5 md:block"><span class="mt-1 block size-[23px] flex-none rounded-full bg-panel/60 shadow-[inset_0_0_0_5px_var(--ink)] md:mt-0"></span><div><h3 class="text-xl font-semibold tracking-tight md:mt-6">Cloud Technologies</h3><p class="mt-2 text-soft">Architecture, migration and operations on AWS, Azure and GCP.</p></div></li>
-            <li data-reveal style="--d:3" class="flex gap-5 md:block"><span class="mt-1 block size-[23px] flex-none rounded-full bg-panel/60 shadow-[inset_0_0_0_5px_var(--ink)] md:mt-0"></span><div><h3 class="text-xl font-semibold tracking-tight md:mt-6">Digital Transformation</h3><p class="mt-2 text-soft">Modernizing processes, platforms and teams end to end.</p></div></li>
-          </ol>
+        <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <h2 id="cap-h" data-split class="text-4xl tracking-[-0.01em] md:text-6xl lg:col-span-7">Deep, hands-on capability</h2>
+          <p data-reveal style="--d:1" class="max-w-[46ch] text-lg leading-relaxed text-soft lg:col-span-5 lg:justify-self-end">The same people who scope your project build it, across four disciplines that work as one team.</p>
+        </div>
+        <div class="ab-caps mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <article data-reveal style="--d:0" class="ab-cap"><img src="img/services/ai.webp" alt="" loading="lazy" decoding="async"><span class="ab-cap-n">01</span><div class="ab-cap-body"><i class="ph ph-brain" aria-hidden="true"></i><h3>AI Expertise</h3><p>Applied machine learning, LLMs and intelligent automation.</p></div></article>
+          <article data-reveal style="--d:1" class="ab-cap"><img src="img/services/sw.webp" alt="" loading="lazy" decoding="async"><span class="ab-cap-n">02</span><div class="ab-cap-body"><i class="ph ph-code" aria-hidden="true"></i><h3>Software Engineering</h3><p>Web, mobile and backend systems built to last.</p></div></article>
+          <article data-reveal style="--d:2" class="ab-cap"><img src="img/services/cloud.webp" alt="" loading="lazy" decoding="async"><span class="ab-cap-n">03</span><div class="ab-cap-body"><i class="ph ph-cloud" aria-hidden="true"></i><h3>Cloud Technologies</h3><p>Architecture, migration and operations on AWS, Azure and GCP.</p></div></article>
+          <article data-reveal style="--d:3" class="ab-cap"><img src="img/industries/enterprise.webp" alt="" loading="lazy" decoding="async"><span class="ab-cap-n">04</span><div class="ab-cap-body"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i><h3>Digital Transformation</h3><p>Modernizing processes, platforms and teams end to end.</p></div></article>
         </div>
       </div>
     </section>
 
-    <!-- Teams as a departure board -->
-    <section class="mx-auto max-w-[1320px] px-5 py-24 md:px-8 md:py-32" aria-labelledby="teams-h">
-      <h2 id="teams-h" data-split class="max-w-[20ch] text-4xl font-semibold tracking-[-0.01em] md:text-6xl">Meet the teams behind QJ Enterprise</h2>
-      <div data-reveal data-spot class="mt-14 overflow-hidden board rounded-[20px]">
-        <div class="hidden grid-cols-12 gap-6 border-b border-white/10 px-8 py-4 text-sm opacity-70 md:grid" aria-hidden="true">
-          <span class="col-span-4">Team</span><span class="col-span-2">Size</span><span class="col-span-2">Delivered</span><span class="col-span-4">Stack</span>
-        </div>
-        <ul class="divide-y divide-white/10">
-          <li class="grid gap-2 px-6 py-6 md:grid-cols-12 md:items-center md:gap-6 md:px-8"><span class="flex items-center gap-4 text-lg font-semibold md:col-span-4"><span class="bullet" style="--c:var(--l-auto)"></span>Python Engineering</span><span class="num md:col-span-2">12 Engineers</span><span class="num md:col-span-2">48+ Projects</span><span class="opacity-70 md:col-span-4">Python, Django, FastAPI, Celery</span></li>
-          <li class="grid gap-2 px-6 py-6 md:grid-cols-12 md:items-center md:gap-6 md:px-8"><span class="flex items-center gap-4 text-lg font-semibold md:col-span-4"><span class="bullet" style="--c:var(--l-sw)"></span>Frontend Engineering</span><span class="num md:col-span-2">10 Engineers</span><span class="num md:col-span-2">65+ Projects</span><span class="opacity-70 md:col-span-4">React, Next.js, TypeScript, Tailwind CSS</span></li>
-          <li class="grid gap-2 px-6 py-6 md:grid-cols-12 md:items-center md:gap-6 md:px-8"><span class="flex items-center gap-4 text-lg font-semibold md:col-span-4"><span class="bullet" style="--c:var(--l-data)"></span>Mobile Development</span><span class="num md:col-span-2">8 Engineers</span><span class="num md:col-span-2">32+ Projects</span><span class="opacity-70 md:col-span-4">React Native, Flutter, Swift, Kotlin</span></li>
-          <li class="grid gap-2 px-6 py-6 md:grid-cols-12 md:items-center md:gap-6 md:px-8"><span class="flex items-center gap-4 text-lg font-semibold md:col-span-4"><span class="bullet" style="--c:var(--l-ai)"></span>AI &amp; Machine Learning</span><span class="num md:col-span-2">7 Engineers</span><span class="num md:col-span-2">26+ AI Solutions</span><span class="opacity-70 md:col-span-4">PyTorch, TensorFlow, LangChain, OpenAI</span></li>
-          <li class="grid gap-2 px-6 py-6 md:grid-cols-12 md:items-center md:gap-6 md:px-8"><span class="flex items-center gap-4 text-lg font-semibold md:col-span-4"><span class="bullet" style="--c:var(--l-cloud)"></span>Cloud &amp; DevOps</span><span class="num md:col-span-2">6 Engineers</span><span class="num md:col-span-2">40+ Deployments</span><span class="opacity-70 md:col-span-4">AWS, Azure, Kubernetes, Terraform</span></li>
-          <li class="grid gap-2 px-6 py-6 md:grid-cols-12 md:items-center md:gap-6 md:px-8"><span class="flex items-center gap-4 text-lg font-semibold md:col-span-4"><span class="bullet" style="--c:var(--l-ops)"></span>UI/UX Design</span><span class="num md:col-span-2">5 Designers</span><span class="num md:col-span-2">80+ Product Designs</span><span class="opacity-70 md:col-span-4">Figma, Design Systems, Prototyping, Research</span></li>
+    <!-- Teams: departure board, one dot per person -->
+    <section id="teams" class="mx-auto max-w-[1320px] px-5 py-24 md:px-8 md:py-32" aria-labelledby="teams-h">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <h2 id="teams-h" data-split class="text-4xl tracking-[-0.01em] md:text-6xl lg:col-span-7">Meet the teams behind QJ Enterprise</h2>
+        <p data-reveal style="--d:1" class="max-w-[46ch] text-lg leading-relaxed text-soft lg:col-span-5 lg:justify-self-end">Six teams, forty-eight specialists. Every dot below is a person you could be working with.</p>
+      </div>
+      <div data-reveal data-spot class="ab-board board mt-14 overflow-hidden rounded-[20px]">
+        <div class="ab-team ab-head" aria-hidden="true"><span>Team</span><span>People</span><span>Delivered</span><span>Stack</span></div>
+        <ul>
+          <li class="ab-team" style="--c:#6f9bff">
+            <h3 class="ab-team-name"><i class="ph ph-file-py" aria-hidden="true"></i>Python Engineering</h3>
+            <div class="ab-crew"><span class="ab-dots" aria-hidden="true"><i style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i><i style="--j:4"></i><i style="--j:5"></i><i style="--j:6"></i><i style="--j:7"></i><i style="--j:8"></i><i style="--j:9"></i><i style="--j:10"></i><i style="--j:11"></i></span><span class="num">12 Engineers</span></div>
+            <p class="ab-done"><b class="num">48+</b> Projects</p>
+            <ul class="ab-stack" aria-label="Stack"><li>Python</li><li>Django</li><li>FastAPI</li><li>Celery</li></ul>
+          </li>
+          <li class="ab-team" style="--c:#38b2ff">
+            <h3 class="ab-team-name"><i class="ph ph-browser" aria-hidden="true"></i>Frontend Engineering</h3>
+            <div class="ab-crew"><span class="ab-dots" aria-hidden="true"><i style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i><i style="--j:4"></i><i style="--j:5"></i><i style="--j:6"></i><i style="--j:7"></i><i style="--j:8"></i><i style="--j:9"></i></span><span class="num">10 Engineers</span></div>
+            <p class="ab-done"><b class="num">65+</b> Projects</p>
+            <ul class="ab-stack" aria-label="Stack"><li>React</li><li>Next.js</li><li>TypeScript</li><li>Tailwind CSS</li></ul>
+          </li>
+          <li class="ab-team" style="--c:#22c3d6">
+            <h3 class="ab-team-name"><i class="ph ph-device-mobile" aria-hidden="true"></i>Mobile Development</h3>
+            <div class="ab-crew"><span class="ab-dots" aria-hidden="true"><i style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i><i style="--j:4"></i><i style="--j:5"></i><i style="--j:6"></i><i style="--j:7"></i></span><span class="num">8 Engineers</span></div>
+            <p class="ab-done"><b class="num">32+</b> Projects</p>
+            <ul class="ab-stack" aria-label="Stack"><li>React Native</li><li>Flutter</li><li>Swift</li><li>Kotlin</li></ul>
+          </li>
+          <li class="ab-team" style="--c:#9db8ff">
+            <h3 class="ab-team-name"><i class="ph ph-brain" aria-hidden="true"></i>AI &amp; Machine Learning</h3>
+            <div class="ab-crew"><span class="ab-dots" aria-hidden="true"><i style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i><i style="--j:4"></i><i style="--j:5"></i><i style="--j:6"></i></span><span class="num">7 Engineers</span></div>
+            <p class="ab-done"><b class="num">26+</b> AI Solutions</p>
+            <ul class="ab-stack" aria-label="Stack"><li>PyTorch</li><li>TensorFlow</li><li>LangChain</li><li>OpenAI</li></ul>
+          </li>
+          <li class="ab-team" style="--c:#8cc8ff">
+            <h3 class="ab-team-name"><i class="ph ph-cloud" aria-hidden="true"></i>Cloud &amp; DevOps</h3>
+            <div class="ab-crew"><span class="ab-dots" aria-hidden="true"><i style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i><i style="--j:4"></i><i style="--j:5"></i></span><span class="num">6 Engineers</span></div>
+            <p class="ab-done"><b class="num">40+</b> Deployments</p>
+            <ul class="ab-stack" aria-label="Stack"><li>AWS</li><li>Azure</li><li>Kubernetes</li><li>Terraform</li></ul>
+          </li>
+          <li class="ab-team" style="--c:#c3cee3">
+            <h3 class="ab-team-name"><i class="ph ph-pen-nib" aria-hidden="true"></i>UI/UX Design</h3>
+            <div class="ab-crew"><span class="ab-dots" aria-hidden="true"><i style="--j:0"></i><i style="--j:1"></i><i style="--j:2"></i><i style="--j:3"></i><i style="--j:4"></i></span><span class="num">5 Designers</span></div>
+            <p class="ab-done"><b class="num">80+</b> Product Designs</p>
+            <ul class="ab-stack" aria-label="Stack"><li>Figma</li><li>Design Systems</li><li>Prototyping</li><li>Research</li></ul>
+          </li>
         </ul>
       </div>
     </section>
 
-    <section class="border-t border-rule bg-panel/60">
-      <div class="mx-auto flex max-w-[1320px] flex-col items-start justify-between gap-8 px-5 py-20 md:flex-row md:items-center md:px-8">
-        <h2 data-split class="max-w-[22ch] text-3xl font-semibold tracking-[-0.01em] md:text-5xl">Have a project in mind? Let's talk it through.</h2>
-        <a data-reveal style="--d:1" href="index.html#contact" class="btn btn-primary">Contact Us <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+    <!-- CTA: cobalt panel -->
+    <section class="mx-auto max-w-[1320px] px-5 pb-24 md:px-8 md:pb-32">
+      <div data-reveal class="ab-cta brand-band">
+        <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[.14]" viewBox="0 0 1200 400" preserveAspectRatio="none" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true"><path d="M0 300H260L340 220H720L800 300H1200"/><path d="M0 80H520L580 140H1200"/></svg>
+        <h2 data-split class="relative max-w-[18ch] text-4xl tracking-[-0.01em] md:text-6xl">Have a project in mind? Let's talk it through.</h2>
+        <div class="relative flex flex-wrap gap-3">
+          <a href="index.html#contact" class="btn ab-btn-light">Contact Us <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <a href="careers.html" class="btn ab-btn-line">Join the team <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
       </div>
     </section>
   </main>
