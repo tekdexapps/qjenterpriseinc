@@ -695,7 +695,26 @@ body::after {
 
 /* filters: one rail */
 .bl-filters { display: flex; flex-wrap: wrap; gap: .5rem; }
-.bl-filters .chip { padding: .55rem 1.05rem; font-size: .9rem; font-weight: 500; }
+.bl-filters .chip { gap: .55rem; padding: .5rem .55rem .5rem 1.05rem; font-size: .9rem; font-weight: 500; white-space: nowrap; }
+.bl-filters .chip .n { display: grid; place-items: center; min-width: 1.5rem; height: 1.5rem; padding: 0 .35rem; border-radius: 999px; font-size: .72rem; font-weight: 700; color: var(--soft); background: color-mix(in oklab, var(--ink) 8%, transparent); transition: background-color .25s, color .25s; }
+.bl-filters .chip[aria-pressed="true"] .n { color: var(--on-brand); background: color-mix(in oklab, var(--on-brand) 16%, transparent); }
+@media (max-width: 767px) {
+  /* filters: one swipeable row that bleeds to the screen edge */
+  .bl-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -1.25rem; padding: .15rem 1.25rem; scroll-padding-inline: 1.25rem; scroll-snap-type: x proximity; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 2.5rem), transparent); }
+  .bl-filters::-webkit-scrollbar { display: none; }
+  .bl-filters .chip { flex: none; scroll-snap-align: start; }
+  /* articles: snap carousel, same rail as services */
+  .bl-rail { grid-auto-flow: column; grid-auto-columns: min(84%, 22rem); gap: 1rem; margin-top: 2rem; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: -1.25rem; padding: 0 1.25rem .25rem; scroll-padding-inline: 1.25rem; }
+  .bl-rail::-webkit-scrollbar { display: none; }
+  .bl-rail .bl-card { scroll-snap-align: start; padding-bottom: 1.4rem; border-radius: 20px; overflow: hidden; background: color-mix(in oklab, var(--panel) 82%, transparent); box-shadow: inset 0 0 0 1px var(--rule); }
+  .bl-rail .bl-card { transition: opacity .4s, box-shadow .4s; }
+  .bl-rail .bl-card:not(.on) { opacity: .5; }
+  .bl-rail .bl-card.on { box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--l-ai) 45%, transparent); }
+  .bl-rail .bl-card > :not(.bl-thumb) { margin-inline: 1.25rem; }
+  .bl-rail .bl-thumb { border-radius: 0; }
+  .bl-rail .bl-card .bl-meta { margin-top: 1.1rem; }
+  .bl-card h3 { font-size: 1.25rem; }
+}
 
 /* article cards */
 .bl-card { display: flex; flex-direction: column; }
@@ -876,8 +895,17 @@ html.lenis { scroll-behavior: auto; }
   .svc-ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(150deg, var(--c), #0a1a4a); mix-blend-mode: color; }
   .svc-meter { display: flex; align-items: center; gap: .9rem; margin-top: 1.4rem; font-size: .8rem; font-weight: 600; letter-spacing: .06em; color: var(--soft); }
   .svc-meter [data-svc-count] { color: var(--ink); }
-  .svc-meter i { position: relative; flex: 1; height: 2px; border-radius: 2px; background: var(--rule); overflow: hidden; }
-  .svc-meter b { position: absolute; inset: 0 auto 0 0; width: calc(100% / 7); border-radius: 2px; background: var(--color-brand); translate: calc(var(--mp, 0) * 600%) 0; }
+  .svc-meter > i { position: relative; flex: 1; height: 2px; border-radius: 2px; background: var(--rule); overflow: hidden; }
+  .svc-meter b { position: absolute; inset: 0 auto 0 0; width: calc(100% / var(--n, 7)); border-radius: 2px; background: var(--color-brand); translate: calc(var(--mp, 0) * (var(--n, 7) - 1) * 100%) 0; transition: width .3s; }
+  .svc-meter [data-total] { margin-right: .35rem; }
+  .rail-btn { display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; color: var(--ink); font-size: 1rem; box-shadow: inset 0 0 0 1px var(--rule); transition: box-shadow .25s, background-color .25s, color .25s, opacity .25s; }
+  .rail-btn + .rail-btn { margin-left: -.35rem; }
+  .rail-btn:hover { box-shadow: inset 0 0 0 1px var(--l-ai); color: var(--l-ai); }
+  .rail-btn:active { scale: .94; }
+  .rail-btn:disabled { opacity: .35; pointer-events: none; }
+  /* the card in view leads; neighbours step back */
+  .svc-pane { transition: opacity .4s, box-shadow .4s; }
+  .svc-pane:not(.on) { opacity: .5; }
   /* service number sits above the title instead of wrapping inline with it */
   .svc-pane h3 > span { display: block; margin: 0 0 .5rem; color: var(--c); letter-spacing: .08em; }
   .svc-pane h3 { line-height: 1.15; }

@@ -12,6 +12,23 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = matchMedia("(pointer: fine)").matches && !reduceMotion;
+// Swipe rails (services, blog on small screens): prev/next step one card; ends disable their button
+const railArrows = (rail, box) => {
+  const prev = $("[data-rail-prev]", box), next = $("[data-rail-next]", box);
+  const step = (d) => {
+    const card = $$(":scope > :not([hidden])", rail)[0];
+    rail.scrollBy({ left: d * (card.offsetWidth + parseFloat(getComputedStyle(rail).columnGap)), behavior: reduceMotion ? "auto" : "smooth" });
+  };
+  prev.addEventListener("click", () => step(-1));
+  next.addEventListener("click", () => step(1));
+  const sync = () => {
+    prev.disabled = rail.scrollLeft < 4;
+    next.disabled = rail.scrollLeft > rail.scrollWidth - rail.clientWidth - 4;
+  };
+  rail.addEventListener("scroll", sync, { passive: true });
+  sync();
+  return sync;
+};
 const root = document.documentElement;
 const introDelay = root.classList.contains("intro-on") ? 1550 : 0;
 
@@ -216,6 +233,7 @@ if (svc) {
     activate(i);
     count.textContent = String(i + 1).padStart(2, "0");
   }, { passive: true });
+  railArrows(rail, $(".svc-meter", svc));
   if (lg.matches && paneIndex(location.hash) >= 0) addEventListener("load", () => goTo(paneIndex(location.hash)));
 }
 
@@ -399,6 +417,28 @@ const blog = $("[data-blog]");
 if (blog) {
   const cards = $$("[data-cat]", blog);
   const count = $("[data-blog-count]");
+  // per-category count badge in each filter pill
+  $$(".filter").forEach((f) => {
+    const k = cards.filter((c) => f.dataset.filter === "all" || c.dataset.cat === f.dataset.filter).length;
+    f.insertAdjacentHTML("beforeend", `<span class="n" aria-hidden="true">${k}</span>`);
+  });
+  // phones: articles are a swipe rail; meter tracks position across the visible cards
+  const rail = $(".bl-rail", blog), meter = $("[data-bl-meter]", blog);
+  const pad = (n) => String(n).padStart(2, "0");
+  const syncArrows = railArrows(rail, meter);
+  const syncRail = () => {
+    const shown = cards.filter((c) => !c.hidden), n = shown.length;
+    const p = rail.scrollLeft / (rail.scrollWidth - rail.clientWidth || 1);
+    const i = Math.round(p * (n - 1));
+    meter.style.setProperty("--n", n);
+    meter.style.setProperty("--mp", p.toFixed(3));
+    $("[data-svc-count]", meter).textContent = pad(i + 1);
+    $("[data-total]", meter).textContent = pad(n);
+    meter.hidden = n < 2;
+    shown.forEach((c, k) => c.classList.toggle("on", k === i));
+  };
+  rail.addEventListener("scroll", syncRail, { passive: true });
+  syncRail();
   $$(".filter").forEach((f) =>
     f.addEventListener("click", () => {
       $$(".filter").forEach((x) => x.setAttribute("aria-pressed", x === f));
@@ -413,6 +453,10 @@ if (blog) {
       });
       count.textContent = `Showing ${n} article${n === 1 ? "" : "s"}`;
       $("[data-blog-empty]").hidden = n > 0;
+      rail.scrollLeft = 0;
+      syncRail();
+      syncArrows();
+      f.scrollIntoView({ block: "nearest", inline: "center", behavior: reduceMotion ? "auto" : "smooth" });
     })
   );
 }
