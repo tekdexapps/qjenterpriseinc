@@ -128,96 +128,42 @@
           <li><button type="button" class="svc-item" style="--c:var(--l-snow)" aria-controls="svc-snow" aria-current="false"><span class="n">07</span>ServiceNow<span class="bar" aria-hidden="true"></span></button></li>
           </ol>
           <div data-reveal data-spot style="--d:1" class="svc-card lg:col-span-7" data-num="01">
-            <div class="svc-map hidden lg:block" data-story-map>
-              <svg class="netmap" viewBox="0 0 660 520" aria-hidden="true">
-            <defs><filter id="qj-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="660" height="520"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-            <g aria-hidden="true">
-              <path class="ghost" d="M40 110H200L260 50H420"/>
-              <path class="ghost" d="M470 500V420L620 270"/>
-              <path class="ghost" d="M30 260H120L170 210"/>
-            </g>
-
-            <a tabindex="-1" href="#svc-ai" aria-label="Artificial Intelligence Solutions"><g class="line" style="--i:0">
-              <path class="rt" pathLength="1" stroke="var(--l-ai)" d="M322 250V150L392 80H600"/>
-              <g class="pop" style="--i:0"><line class="tick" x1="322" y1="190" x2="322" y2="196"/><circle class="st" cx="600" cy="80" r="9"/>
-                <text x="600" y="56" text-anchor="end">Artificial Intelligence</text><text class="sm" x="470" y="104">LLMs</text></g>
-            </g></a>
-
-            <a tabindex="-1" href="#svc-sw" aria-label="Custom Software Development"><g class="line" style="--i:1">
-              <path class="rt" pathLength="1" stroke="var(--l-sw)" d="M312 258H200L120 178V70"/>
-              <g class="pop" style="--i:1"><circle class="st" cx="120" cy="70" r="9"/>
-                <text x="140" y="75">Custom Software</text><text class="sm" x="176" y="282">Web &amp; mobile</text></g>
-            </g></a>
-
-            <a tabindex="-1" href="#svc-cloud" aria-label="Cloud Solutions"><g class="line" style="--i:2">
-              <path class="rt" pathLength="1" stroke="var(--l-cloud)" d="M338 266H470L540 336V450"/>
-              <g class="pop" style="--i:2"><circle class="st" cx="540" cy="450" r="9"/>
-                <text x="560" y="455">Cloud</text><text class="sm" x="430" y="252">AWS / Azure / GCP</text></g>
-            </g></a>
-
-            <a tabindex="-1" href="#svc-data" aria-label="Data Engineering and Analytics"><g class="line" style="--i:3">
-              <path class="rt" pathLength="1" stroke="var(--l-data)" d="M326 274V390L270 446H90"/>
-              <g class="pop" style="--i:3"><circle class="st" cx="90" cy="446" r="9"/>
-                <text x="90" y="478">Data &amp; Analytics</text><text class="sm" x="340" y="380">Pipelines</text></g>
-            </g></a>
-
-            <a tabindex="-1" href="#svc-ops" aria-label="DevOps and Infrastructure"><g class="line" style="--i:4">
-              <path class="rt" pathLength="1" stroke="var(--l-ops)" d="M336 250L436 150H620"/>
-              <g class="pop" style="--i:4"><circle class="st" cx="620" cy="150" r="9"/>
-                <text x="620" y="182" text-anchor="end">DevOps</text></g>
-            </g></a>
-
-            <a tabindex="-1" href="#svc-auto" aria-label="Automation Solutions"><g class="line" style="--i:5">
-              <path class="rt" pathLength="1" stroke="var(--l-auto)" d="M312 272L210 374H60"/>
-              <g class="pop" style="--i:5"><circle class="st" cx="60" cy="374" r="9"/>
-                <text x="60" y="350">Automation</text></g>
-            </g></a>
-
-            <a tabindex="-1" href="#svc-snow" aria-label="ServiceNow Solutions"><g class="line" style="--i:6">
-              <path class="rt" pathLength="1" stroke="var(--l-snow)" d="M334 272L396 334V480"/>
-              <g class="pop" style="--i:6"><circle class="st" cx="396" cy="480" r="9"/>
-                <text x="414" y="486">ServiceNow</text></g>
-            </g></a>
-
-            <g class="pop" style="--i:6" aria-hidden="true">
-              <circle class="hub-ring" cx="324" cy="261" r="34"/>
-              <rect x="296" y="236" width="56" height="50" rx="25" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
-              <text x="324" y="268" text-anchor="middle" style="font-size:17px;font-weight:600">QJ</text>
-            </g>
-          </svg>
+            <div class="svc-term hidden lg:block" data-term aria-hidden="true">
+              <div class="svc-term-bar"><i></i><i></i><i></i><span data-term-title>~/qj/ai</span><b>live</b></div>
+              <pre data-term-out></pre>
             </div>
             <div class="svc-panes">
-            <article id="svc-ai" class="svc-pane route on" style="--c:var(--l-ai)">
+            <article id="svc-ai" class="svc-pane route on" data-term="$ qj ai connect --source warehouse|data connected, access scoped|$ qj ai build --task support-triage|model evaluated against your benchmarks|$ qj ai ship --guardrails on|agent live in production" style="--c:var(--l-ai)">
               <h3 class="text-2xl md:text-3xl lg:text-4xl"><span class="mr-3 align-middle font-sans text-sm font-semibold text-l-ai lg:hidden">01</span>Artificial Intelligence Solutions</h3>
               <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-soft">Machine learning models, LLM integrations and intelligent agents that turn your data into decisions.</p>
               <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2"><span class="stop">Machine Learning</span><span class="stop">Generative AI</span><span class="stop">Computer Vision</span></div>
             </article>
-            <article id="svc-sw" class="svc-pane route" style="--c:var(--l-sw)">
+            <article id="svc-sw" class="svc-pane route" data-term="$ qj new app --web --mobile|workflows mapped, design system linked|$ qj test --all|unit, integration and e2e passing|$ qj release --stores|shipped to web, iOS and Android" style="--c:var(--l-sw)">
               <h3 class="text-2xl md:text-3xl lg:text-4xl"><span class="mr-3 align-middle font-sans text-sm font-semibold text-l-ai lg:hidden">02</span>Custom Software Development</h3>
               <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-soft">Web, mobile and enterprise applications built around your workflows and designed to grow with your business.</p>
               <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2"><span class="stop">Web Apps</span><span class="stop">Mobile Apps</span><span class="stop">Enterprise Systems</span></div>
             </article>
-            <article id="svc-cloud" class="svc-pane route" style="--c:var(--l-cloud)">
+            <article id="svc-cloud" class="svc-pane route" data-term="$ qj cloud plan --aws --azure --gcp|landing zone provisioned|$ qj cloud migrate --zero-downtime|traffic switched, rollback ready|$ qj cloud tune --cost|autoscaling and budgets in place" style="--c:var(--l-cloud)">
               <h3 class="text-2xl md:text-3xl lg:text-4xl"><span class="mr-3 align-middle font-sans text-sm font-semibold text-l-ai lg:hidden">03</span>Cloud Solutions</h3>
               <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-soft">Architecture, migration and management across AWS, Azure and GCP, tuned for cost, security and resilience.</p>
               <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2"><span class="stop">AWS</span><span class="stop">Azure</span><span class="stop">GCP</span></div>
             </article>
-            <article id="svc-data" class="svc-pane route" style="--c:var(--l-data)">
+            <article id="svc-data" class="svc-pane route" data-term="$ qj data ingest --sources crm,erp,web|pipelines scheduled and monitored|$ qj data model --warehouse|clean, governed tables|$ qj data publish --dashboards|insights live for every team" style="--c:var(--l-data)">
               <h3 class="text-2xl md:text-3xl lg:text-4xl"><span class="mr-3 align-middle font-sans text-sm font-semibold text-l-ai lg:hidden">04</span>Data Engineering &amp; Analytics</h3>
               <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-soft">Pipelines, warehouses and dashboards that make your data reliable, accessible and ready to act on.</p>
               <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2"><span class="stop">Data Pipelines</span><span class="stop">Warehousing</span><span class="stop">BI &amp; Reporting</span></div>
             </article>
-            <article id="svc-ops" class="svc-pane route" style="--c:var(--l-ops)">
+            <article id="svc-ops" class="svc-pane route" data-term="$ git push origin main|build, test and security scan passed|$ qj deploy --canary|canary healthy, promoting|$ qj observe|alerts, logs and traces wired up" style="--c:var(--l-ops)">
               <h3 class="text-2xl md:text-3xl lg:text-4xl"><span class="mr-3 align-middle font-sans text-sm font-semibold text-l-ai lg:hidden">05</span>DevOps &amp; Infrastructure</h3>
               <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-soft">CI/CD, infrastructure as code and observability that let your teams ship faster and sleep better.</p>
               <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2"><span class="stop">CI/CD</span><span class="stop">Infrastructure as Code</span><span class="stop">Monitoring</span></div>
             </article>
-            <article id="svc-auto" class="svc-pane route" style="--c:var(--l-auto)">
+            <article id="svc-auto" class="svc-pane route" data-term="$ qj flow map --process invoicing|manual steps identified|$ qj flow automate --approvals|bots and rules running|$ qj flow report|hours handed back to your team" style="--c:var(--l-auto)">
               <h3 class="text-2xl md:text-3xl lg:text-4xl"><span class="mr-3 align-middle font-sans text-sm font-semibold text-l-ai lg:hidden">06</span>Automation Solutions</h3>
               <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-soft">Workflow and process automation that removes manual work and connects your systems end to end.</p>
               <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2"><span class="stop">Workflow Automation</span><span class="stop">RPA</span><span class="stop">Integrations</span></div>
             </article>
-            <article id="svc-snow" class="svc-pane route" style="--c:var(--l-snow)">
+            <article id="svc-snow" class="svc-pane route" data-term="$ qj now configure --itsm --csm|workflows and catalog set up|$ qj now integrate --hr --ops|systems connected to ServiceNow|$ qj now launch --portal|self-service live for employees" style="--c:var(--l-snow)">
               <h3 class="text-2xl md:text-3xl lg:text-4xl"><span class="mr-3 align-middle font-sans text-sm font-semibold text-l-ai lg:hidden">07</span>ServiceNow Solutions</h3>
               <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-soft">Implementation, integration and custom development on the ServiceNow platform to streamline IT, HR and customer service workflows.</p>
               <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2"><span class="stop">ITSM</span><span class="stop">Custom Apps</span><span class="stop">Integrations</span></div>

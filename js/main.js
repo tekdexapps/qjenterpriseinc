@@ -125,20 +125,6 @@ $$("[data-split]").forEach((el) => {
 });
 $$("[data-reveal], [data-split]").forEach((el) => io.observe(el));
 
-// Network map in the services story; pulses travel every line
-const storyMap = $("[data-story-map] .netmap");
-if (!reduceMotion)
-  setTimeout(() =>
-    $$(".netmap").forEach((map) =>
-      $$(".rt", map).forEach((p, i) => {
-        const q = p.cloneNode();
-        q.setAttribute("class", "pulse");
-        q.removeAttribute("stroke");
-        q.style.cssText = `--i:${i};--t:${3 + (i % 3) * 0.9}s`;
-        p.after(q);
-      })
-    ), 2300 + introDelay);
-
 // Hero orbit: services circle the QJ hub on a tilted plane; the pointer tilts it, hovering a service slows it
 const orbit = $("[data-orbit]");
 if (orbit) {
@@ -199,10 +185,31 @@ if (svc) {
     items.forEach((b, k) => b.setAttribute("aria-current", k === i));
     panes.forEach((p, k) => p.classList.toggle("on", k === i));
     card.dataset.num = String(i + 1).padStart(2, "0");
-    if (!storyMap) return;
-    storyMap.dataset.active = id;
-    $$("g.line", storyMap).forEach((g) => g.classList.toggle("on", g.parentNode.getAttribute("href") === "#" + id));
+    runTerm(panes[i]);
   };
+  // Console: types the active service's session; commands type out, results land after a beat
+  const term = $("[data-term]", svc);
+  let typing;
+  function runTerm(pane) {
+    if (!term) return;
+    clearTimeout(typing);
+    const out = $("[data-term-out]", term), lines = pane.dataset.term.split("|");
+    term.style.setProperty("--c", pane.style.getPropertyValue("--c"));
+    $("[data-term-title]", term).textContent = "~/qj/" + pane.id.slice(4);
+    out.textContent = "";
+    let li = 0, ci = 0, row = null;
+    const step = () => {
+      const l = lines[li];
+      if (l === undefined) return;
+      const cmd = l.startsWith("$ "), text = cmd ? l.slice(2) : l;
+      if (!row) { row = out.appendChild(document.createElement("span")); row.className = cmd ? "cmd" : "ok"; ci = 0; }
+      if (cmd && !reduceMotion && ci < text.length) { row.textContent = text.slice(0, ++ci); typing = setTimeout(step, 22 + Math.random() * 38); return; }
+      row.textContent = text; row = null; li++;
+      typing = setTimeout(step, reduceMotion ? 0 : cmd ? 380 : 520);
+    };
+    step();
+  }
+  if (term) new IntersectionObserver(([e], o) => { if (e.isIntersecting && cur >= 0) { runTerm(panes[cur]); o.disconnect(); } }, { threshold: 0.6 }).observe(term);
   const span = () => svc.offsetHeight - innerHeight;
   const onScroll = () => {
     if (!lg.matches) return;
