@@ -7,7 +7,8 @@
     "test": "node tests/site.test.mjs . .impeccable/review/shots",
     "shots": "node tests/site.test.mjs . .impeccable/review/shots shots",
     "dist": "npm run build && node scripts/dist.mjs",
-    "test:email": "npm run dist && node tests/email-live.mjs"
+    "test:email": "npm run dist && node tests/email-live.mjs",
+    "preview": "npm run dist && node scripts/preview.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
