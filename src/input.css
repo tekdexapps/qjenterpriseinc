@@ -455,6 +455,56 @@ body::after {
   .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
   .w > span { display: inline-block; }
 
+  /* Why QJ bento: each tile carries a small live visual of its claim; motion starts once revealed */
+  .why-tile { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: 1.75rem; border-radius: 20px; overflow: hidden; }
+  @media (min-width: 768px) { .why-tile { padding: 2.25rem; } }
+  .why-n { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; opacity: .6; }
+  .why-row { display: grid; gap: 1.75rem; align-items: end; }
+  @media (min-width: 640px) { .why-row { grid-template-columns: minmax(0, 1fr) auto; } }
+
+  .why-flow { position: relative; display: grid; gap: .35rem; padding-left: 2.25rem; list-style: none; }
+  .why-flow::before { content: ""; position: absolute; left: .55rem; top: 16.6%; bottom: 16.6%; width: 2px; background: currentColor; opacity: .22; }
+  .why-flow::after { content: ""; position: absolute; left: calc(.55rem - 6px); top: calc(16.6% - 7px); width: 14px; height: 14px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 5px color-mix(in oklab, currentColor 25%, transparent); }
+  .why-flow li { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.7rem, 3.4vw, 2.9rem); line-height: 1.15; opacity: .38; display: flex; align-items: center; gap: .6rem; }
+  .why-flow li i { font-size: .55em; opacity: 0; }
+  .why-hero.in .why-flow::after { animation: flow-dot 4.2s cubic-bezier(.65,0,.25,1) infinite; }
+  .why-hero.in .why-flow li { animation: flow-lit 4.2s infinite; animation-delay: calc(var(--k) * 1.4s - 4.2s); }
+  .why-hero.in .why-flow li i { animation: flow-lit 4.2s infinite; animation-delay: -1.4s; }
+  @keyframes flow-dot { 0%, 26% { top: calc(16.6% - 7px); } 33%, 59% { top: calc(50% - 7px); } 66%, 93% { top: calc(83.4% - 7px); opacity: 1; } 97% { top: calc(83.4% - 7px); opacity: 0; } 98% { top: calc(16.6% - 7px); opacity: 0; } 100% { opacity: 1; } }
+  @keyframes flow-lit { 0% { opacity: .38; } 3%, 27% { opacity: 1; } 33%, 100% { opacity: .38; } }
+
+  .why-team { display: flex; padding-right: .5rem; }
+  .why-team i { display: grid; place-items: center; width: 3.25rem; height: 3.25rem; margin-right: -.7rem; border-radius: 50%; font-size: 1.35rem; color: var(--c); background: var(--panel); box-shadow: 0 0 0 3px var(--paper), inset 0 0 0 1px color-mix(in oklab, var(--c) 45%, transparent); transition: margin .45s cubic-bezier(.2,.8,.2,1), translate .45s cubic-bezier(.2,.8,.2,1); }
+  .why-tile:hover .why-team i { margin-right: .25rem; }
+  .why-tile:hover .why-team i:nth-child(odd) { translate: 0 -4px; }
+
+  .why-bars { display: flex; align-items: end; gap: 5px; height: 5.5rem; }
+  .why-bars i { width: 10px; height: var(--h); border-radius: 3px; background: linear-gradient(var(--l-ai), color-mix(in oklab, var(--l-ai) 30%, transparent)); transform-origin: bottom; scale: 1 .08; transition: scale .7s cubic-bezier(.2,.8,.2,1) calc(var(--i) * 60ms + .2s); }
+  .why-tile.in .why-bars i { scale: 1 1; }
+  .why-tile.in:hover .why-bars i { animation: bar-breathe 1.4s ease-in-out infinite alternate; animation-delay: calc(var(--i) * -.15s); }
+  @keyframes bar-breathe { to { scale: 1 .72; } }
+
+  .why-spark { width: 100%; height: auto; overflow: visible; }
+  .why-spark .grid { stroke: var(--rule); stroke-dasharray: 3 5; fill: none; }
+  .why-spark .ln { fill: none; stroke: var(--l-ai); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.65,0,.25,1) .3s; }
+  .why-spark circle { fill: var(--l-ai); opacity: 0; transition: opacity .3s 1.8s; }
+  .why-spark .ring { fill: none; stroke: var(--l-ai); stroke-width: 2; transform-box: fill-box; transform-origin: center; }
+  .why-tile.in .why-spark .ln { stroke-dashoffset: 0; }
+  .why-tile.in .why-spark circle { opacity: 1; }
+  .why-tile.in .why-spark .ring { animation: spark-ring 2s ease-out 2s infinite; }
+  @keyframes spark-ring { from { scale: 1; opacity: .9; } to { scale: 4; opacity: 0; } }
+
+  .why-locks { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin-top: -.75rem; }
+  .why-locks li { display: inline-flex; align-items: center; gap: .45rem; padding: .4rem .8rem; border-radius: 999px; font-size: .85rem; font-weight: 600; box-shadow: inset 0 0 0 1px var(--rule); opacity: .7; }
+  .why-locks i { color: var(--l-ai); }
+  .why-tile.in .why-locks li { animation: lock-on 4s ease-in-out infinite; animation-delay: calc(var(--k) * .5s); }
+  @keyframes lock-on { 0%, 45%, 100% { opacity: .7; box-shadow: inset 0 0 0 1px var(--rule); } 12%, 30% { opacity: 1; box-shadow: inset 0 0 0 1px var(--l-ai); background: color-mix(in oklab, var(--l-ai) 14%, transparent); } }
+  .why-layers { position: relative; width: 9rem; height: 9rem; display: grid; place-items: center; }
+  .why-layers i { position: absolute; inset: calc(var(--k) * 1.15rem); border-radius: calc(1.9rem - var(--k) * .35rem); border: 1.5px solid color-mix(in oklab, var(--l-ai) calc(30% + var(--k) * 15%), transparent); }
+  .why-tile.in .why-layers i { animation: layer-scan 3s ease-in-out infinite; animation-delay: calc(var(--k) * .25s); }
+  .why-layers b { position: relative; font-size: 2.2rem; color: var(--l-ai); }
+  @keyframes layer-scan { 0%, 100% { border-color: color-mix(in oklab, var(--l-ai) 25%, transparent); } 30% { border-color: var(--l-ai); box-shadow: 0 0 18px -4px color-mix(in oklab, var(--l-ai) 70%, transparent); } }
+
   /* Footer: CTA pill, giant cobalt wordmark that rises in and sinks into the base bar, cursor spotlight */
   .foot-cta {
     margin-top: 1.75rem; display: inline-flex; align-items: center; gap: .9rem; padding: .45rem .45rem .45rem 1.25rem;
