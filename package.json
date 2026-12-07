@@ -6,7 +6,8 @@
     "dev": "tailwindcss -i src/input.css -o css/styles.css --watch",
     "test": "node tests/site.test.mjs . .impeccable/review/shots",
     "shots": "node tests/site.test.mjs . .impeccable/review/shots shots",
-    "dist": "npm run build && node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});for(const f of ['index.html','about.html','blog.html','careers.html','css','js','img','fonts'])fs.cpSync(f,'dist/'+f,{recursive:true})\""
+    "dist": "npm run build && node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});for(const f of ['index.html','about.html','blog.html','careers.html','css','js','img','fonts'])fs.cpSync(f,'dist/'+f,{recursive:true})\"",
+    "test:email": "node tests/email-live.mjs"
   },
   "devDependencies": {
     "@tailwindcss/cli": "^4.3.5",
