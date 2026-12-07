@@ -4,7 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # PUBLIC_KEY, SERVICE_ID and TEMPLATE_ID are set as Netlify env vars and written into dist/js/main.js
+  # PUBLIC_KEY, SERVICE_ID, TEMPLATE_ID and EMAIL are set as Netlify env vars and written into dist/
   # at build time (scripts/dist.mjs). EmailJS requires them in the browser, so the scanner must allow them
   # in the output. PRIVATE_KEY is never used by the build and must not be added to Netlify.
-  SECRETS_SCAN_OMIT_KEYS = "PUBLIC_KEY,SERVICE_ID,TEMPLATE_ID"
+  # EMAIL is the public contact address printed on every page, so it is expected in the output too.
+  SECRETS_SCAN_OMIT_KEYS = "PUBLIC_KEY,SERVICE_ID,TEMPLATE_ID,EMAIL"

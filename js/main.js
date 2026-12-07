@@ -382,7 +382,7 @@ if (form) {
     if (form.elements.website.value) return; // honeypot: silently drop bots
 
     if (!window.emailjs || Object.values(EMAILJS).some((v) => v.startsWith("YOUR_"))) {
-      setStatus("Email is not configured yet. Please email info@qjenterpriseinc.net directly.", "error");
+      setStatus("Email is not configured yet. Please email __EMAIL__ directly.", "error");
       return;
     }
 
@@ -404,7 +404,7 @@ if (form) {
       setStatus("Thanks. Your message is on its way, we'll reply within one business day.", "ok");
     } catch (err) {
       console.error("EmailJS error", err);
-      setStatus("Message could not be sent. Please try again or email info@qjenterpriseinc.net.", "error");
+      setStatus("Message could not be sent. Please try again or email __EMAIL__.", "error");
     } finally {
       btn.disabled = false;
       label.textContent = "Send message";

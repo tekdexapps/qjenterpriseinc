@@ -33,7 +33,7 @@ Full-stack technology partner: AI, custom software, cloud (AWS/Azure/GCP), data 
 - Name: QJ Enterprise Inc
 - Address: Offices in LA, California
 - Phone: +1 209 287 1835
-- Email: info@qjenterpriseinc.net
+- Email: set by EMAIL (.env locally, Netlify env var in production), filled in at build time
 - Needs a wordmark logo and favicon (created in this build).
 
 ## Evidence on Hand
