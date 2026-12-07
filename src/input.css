@@ -841,6 +841,15 @@ html.lenis { scroll-behavior: auto; }
 @media (max-width: 1023px) {
   .hero :is(h1, h1 ~ p) { text-align: center; margin-inline: auto; }
   .hero :is(div, p):has(> .btn) { justify-content: center; }
+  /* section headings + their intro line */
+  main h2[data-split], main h2[data-split] + p { text-align: center; margin-inline: auto; justify-self: center; }
+  main .flex:has(> h2[data-split]) { justify-content: center; }
+  .ab-cta { align-items: center; text-align: center; }
+  .ab-cta p { margin-inline: auto; }
+  .ab-cta .flex { justify-content: center; }
+  /* service number sits above the title instead of wrapping inline with it */
+  .svc-pane h3 > span { display: block; margin: 0 0 .5rem; color: var(--c); letter-spacing: .08em; }
+  .svc-pane h3 { line-height: 1.15; }
 }
 
 /* ---------- Phones ---------- */
