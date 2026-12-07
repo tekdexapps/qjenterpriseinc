@@ -5,7 +5,7 @@
 const EMAILJS = {
   publicKey: "YRJGHWTbqORvuXpm3",
   serviceId: "service_j33fy9k",
-  templateId: "YOUR_TEMPLATE_ID",
+  templateId: "template_gaq2hpv",
 };
 
 const $ = (s, r = document) => r.querySelector(s);

@@ -105,13 +105,15 @@ await p.locator("#f-email").blur();
 assert.ok(await p.locator("#f-email").evaluate((i) => i.closest(".field").classList.contains("bad")));
 ok("form validation flags empty/invalid fields");
 
-// Placeholder keys -> friendly config message, no request
+// EmailJS library unavailable (blocked/failed CDN) -> friendly fallback message, no request
 await p.fill("#f-name", "Test User");
 await p.fill("#f-email", "test@example.com");
 await p.fill("#f-message", "Hello, this is an automated test message.");
+const realEmailjs = await p.evaluateHandle(() => { const e = window.emailjs; window.emailjs = undefined; return e; });
 await p.click("#contact-form button[type=submit]");
 assert.match(await p.textContent("[data-status]"), /not configured/);
-ok("unconfigured EmailJS shows fallback message");
+await p.evaluate((e) => (window.emailjs = e), realEmailjs);
+ok("missing EmailJS shows fallback message");
 
 // Configured keys, EmailJS API mocked as success: verify exact payload
 let sent;
