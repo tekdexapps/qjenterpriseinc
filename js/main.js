@@ -206,6 +206,16 @@ if (svc) {
     e.stopImmediatePropagation();
     goTo(paneIndex(a.getAttribute("href")));
   }, true);
+  // below desktop the panes are a swipe rail: track position for the meter + active card
+  const rail = $(".svc-panes", svc), count = $("[data-svc-count]", svc);
+  rail.addEventListener("scroll", () => {
+    if (lg.matches) return;
+    const p = rail.scrollLeft / (rail.scrollWidth - rail.clientWidth || 1);
+    const i = Math.round(p * (panes.length - 1));
+    svc.style.setProperty("--mp", p.toFixed(3));
+    activate(i);
+    count.textContent = String(i + 1).padStart(2, "0");
+  }, { passive: true });
   if (lg.matches && paneIndex(location.hash) >= 0) addEventListener("load", () => goTo(paneIndex(location.hash)));
 }
 
