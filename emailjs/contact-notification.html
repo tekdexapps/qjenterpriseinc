@@ -7,29 +7,61 @@
     Reply To:  {{email}}
   Variables sent by js/main.js: {{name}} {{email}} {{company}} {{services}} {{message}}
   Paste everything below this comment into the template's HTML editor (Edit Content > Code).
+  Matches the site: navy #0a1122, accent #2558e8 (#4d82ff on dark), ink #0b1530,
+  soft #4a5672, rule #d6ddea, numbered blue labels, pill button.
 -->
-<div style="margin:0;padding:32px 16px;background:#eef2f8;font-family:Arial,Helvetica,sans-serif;color:#0b1530">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden">
+<div style="margin:0;padding:40px 16px;background:#eef2f8;font-family:'Satoshi','Segoe UI',Helvetica,Arial,sans-serif;color:#0b1530;-webkit-font-smoothing:antialiased">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0">{{name}} from {{company}} sent a project brief: {{services}}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;margin:0 auto;border-collapse:separate">
+    <!-- Header: dark navy band, like the site's dark theme -->
     <tr>
-      <td style="background:#1f4fd6;padding:28px 32px;color:#ffffff">
-        <div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;opacity:.85">New project brief</div>
-        <div style="font-size:24px;font-weight:bold;margin-top:6px">{{name}} wants to talk</div>
-      </td>
-    </tr>
-    <tr>
-      <td style="padding:28px 32px">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.5">
-          <tr><td style="padding:8px 0;color:#5a6478;width:110px">Name</td><td style="padding:8px 0;font-weight:bold">{{name}}</td></tr>
-          <tr><td style="padding:8px 0;color:#5a6478">Email</td><td style="padding:8px 0"><a href="mailto:{{email}}" style="color:#1f4fd6">{{email}}</a></td></tr>
-          <tr><td style="padding:8px 0;color:#5a6478">Company</td><td style="padding:8px 0">{{company}}</td></tr>
-          <tr><td style="padding:8px 0;color:#5a6478;vertical-align:top">Interested in</td><td style="padding:8px 0">{{services}}</td></tr>
+      <td style="background:#0a1122;background-image:radial-gradient(circle at 85% 0%,rgba(77,130,255,.35),rgba(10,17,34,0) 60%);border-radius:20px 20px 0 0;padding:28px 36px 36px">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+          <tr>
+            <td style="font-size:17px;font-weight:700;letter-spacing:-.2px;color:#e8edf7">QJ Enterprise<sup style="font-size:9px;font-weight:700;letter-spacing:1.5px;color:#4d82ff;margin-left:3px">INC</sup></td>
+            <td align="right"><span style="display:inline-block;padding:5px 12px;border:1px solid #1f2a44;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#9aa6bf"><span style="color:#4d82ff">&#9679;</span>&nbsp; Website lead</span></td>
+          </tr>
         </table>
-        <div style="margin-top:20px;padding:18px 20px;background:#f4f6fb;border-radius:8px;font-size:15px;line-height:1.6;white-space:pre-wrap">{{message}}</div>
-        <a href="mailto:{{email}}?subject=Re:%20your%20project%20brief" style="display:inline-block;margin-top:24px;padding:12px 22px;background:#1f4fd6;color:#ffffff;text-decoration:none;border-radius:999px;font-weight:bold;font-size:14px">Reply to {{name}}</a>
+        <div style="margin-top:40px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#4d82ff">New project brief</div>
+        <div style="margin-top:10px;font-size:30px;line-height:1.15;font-weight:700;letter-spacing:-.6px;color:#e8edf7">{{name}} wants to talk.</div>
+        <div style="margin-top:12px;font-size:15px;line-height:1.55;color:#9aa6bf">Interested in <span style="color:#e8edf7">{{services}}</span></div>
       </td>
     </tr>
+    <!-- Details -->
     <tr>
-      <td style="padding:18px 32px;border-top:1px solid #e3e8f2;font-size:12px;color:#5a6478">Sent from the contact form on the QJ Enterprise Inc website.</td>
+      <td style="background:#ffffff;padding:12px 36px 8px;border-left:1px solid #d6ddea;border-right:1px solid #d6ddea">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:15px;line-height:1.5">
+          <tr>
+            <td style="padding:18px 0;border-bottom:1px solid #e2e8f2;width:132px;vertical-align:baseline;font-size:13px;color:#4a5672"><span style="color:#2558e8;font-size:11px;font-weight:600">01</span>&nbsp; Name</td>
+            <td style="padding:18px 0;border-bottom:1px solid #e2e8f2;vertical-align:baseline;font-weight:700">{{name}}</td>
+          </tr>
+          <tr>
+            <td style="padding:18px 0;border-bottom:1px solid #e2e8f2;vertical-align:baseline;font-size:13px;color:#4a5672"><span style="color:#2558e8;font-size:11px;font-weight:600">02</span>&nbsp; Email</td>
+            <td style="padding:18px 0;border-bottom:1px solid #e2e8f2;vertical-align:baseline"><a href="mailto:{{email}}" style="color:#2558e8;text-decoration:none;font-weight:600">{{email}}</a></td>
+          </tr>
+          <tr>
+            <td style="padding:18px 0;border-bottom:1px solid #e2e8f2;vertical-align:baseline;font-size:13px;color:#4a5672"><span style="color:#2558e8;font-size:11px;font-weight:600">03</span>&nbsp; Company</td>
+            <td style="padding:18px 0;border-bottom:1px solid #e2e8f2;vertical-align:baseline">{{company}}</td>
+          </tr>
+          <tr>
+            <td style="padding:18px 0;vertical-align:baseline;font-size:13px;color:#4a5672"><span style="color:#2558e8;font-size:11px;font-weight:600">04</span>&nbsp; Services</td>
+            <td style="padding:18px 0;vertical-align:baseline">{{services}}</td>
+          </tr>
+        </table>
+        <div style="margin-top:8px;font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:#4a5672">The brief</div>
+        <div style="margin-top:10px;padding:20px 22px;background:#f8fafd;border:1px solid #e2e8f2;border-left:3px solid #2558e8;border-radius:4px 14px 14px 4px;font-size:15px;line-height:1.65;color:#0b1530;white-space:pre-wrap">{{message}}</div>
+        <table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0">
+          <tr>
+            <td style="border-radius:999px;background:#2558e8"><a href="mailto:{{email}}?subject=Re:%20your%20project%20brief" style="display:inline-block;padding:13px 24px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none">Reply to {{name}} &nbsp;&#8599;</a></td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+    <!-- Footer -->
+    <tr>
+      <td style="background:#f8fafd;border:1px solid #d6ddea;border-radius:0 0 20px 20px;padding:18px 36px;font-size:12px;line-height:1.6;color:#4a5672">
+        Sent from the contact form on the QJ Enterprise Inc website. Hit reply to answer {{name}} directly.
+      </td>
     </tr>
   </table>
 </div>
