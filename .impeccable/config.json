@@ -47,6 +47,15 @@
         ],
         "createdAt": "2026-12-07T15:20:11.694Z",
         "reason": "assistant: footer wordmark is a single-color scroll fill wipe via background-clip, not a gradient"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-07T17:08:19.321Z",
+        "reason": "svc-card frame is desktop-only (>=1024px) and svc-pane cards are mobile-only (<1024px); never nested on screen"
       }
     ]
   }
