@@ -474,3 +474,9 @@ if (toTop) {
 }
 
 $$("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));
+
+// Clean URLs: anchor links still scroll to their section, but the #fragment is dropped from the
+// address bar. "load" runs after the #svc-* landing handler above has read location.hash.
+const dropHash = () => location.hash && history.replaceState(history.state, "", location.pathname + location.search);
+addEventListener("hashchange", dropHash);
+addEventListener("load", () => setTimeout(dropHash, 50));
