@@ -1,0 +1,15 @@
+{
+    "name":  "qj-enterprise-site",
+    "private":  true,
+    "scripts":  {
+                    "build":  "tailwindcss -i src/input.css -o css/styles.css --minify",
+                    "dev":  "tailwindcss -i src/input.css -o css/styles.css --watch",
+                    "test":  "node tests/site.test.mjs . .impeccable/review/shots",
+                    "shots":  "node tests/site.test.mjs . .impeccable/review/shots shots"
+                },
+    "devDependencies":  {
+                            "@tailwindcss/cli":  "^4.3.5",
+                            "playwright-core":  "^1.65.2",
+                            "tailwindcss":  "^4.3.5"
+                        }
+}

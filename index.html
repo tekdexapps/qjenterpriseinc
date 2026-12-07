@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>QJ Enterprise Inc | Intelligent Digital Solutions</title>
+  <meta name="description" content="QJ Enterprise Inc builds AI, cloud, automation and scalable software engineered for enterprise-grade performance.">
+  <meta name="theme-color" content="#0a1122">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+  <link rel="preload" href="fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/clash-display-600.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/styles.css">
+  <script>(function(){var d=document.documentElement,t=localStorage.getItem('theme'),m=function(q){return matchMedia(q).matches};if(t==='dark'||(!t&&m('(prefers-color-scheme: dark)')))d.classList.add('dark');d.classList.add('js');try{if(!sessionStorage.qjIntro&&!m('(prefers-reduced-motion: reduce)')){d.classList.add('intro-on');sessionStorage.qjIntro=1}}catch(e){}})()</script>
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1" defer></script>
+  <script src="https://unpkg.com/lenis@1/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body class="font-sans antialiased">
+  <div class="intro" aria-hidden="true"><div class="intro-mark"><svg viewBox="0 0 48 48"><g fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><circle class="d" pathLength="1" cx="16.5" cy="20" r="10" stroke="#4d82ff"/><path class="d" pathLength="1" d="M23.6 27.1 30 33.5" stroke="#4d82ff"/><path class="d d2" pathLength="1" d="M39 5.5V27a8 8 0 0 1-8 8" stroke="#e8edf7"/></g><circle class="d3" cx="31" cy="34.5" r="4.6" fill="#0a1122" stroke="#e8edf7" stroke-width="3"/></svg><span class="word">QJ Enterprise</span></div></div>
+  <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn btn-primary">Skip to content</a>
+
+  <header class="site" data-header>
+    <nav class="nav-shell mx-auto flex h-[62px] max-w-[1240px] items-center gap-4 pr-2 pl-4 md:pl-5" aria-label="Main">
+      <a href="index.html" class="flex shrink-0 items-center gap-2.5" aria-label="QJ Enterprise Inc, home">
+        <svg class="size-9" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="16.5" cy="20" r="10" stroke="var(--l-ai)"/><path d="M23.6 27.1 30 33.5" stroke="var(--l-ai)"/><path d="M39 5.5V27a8 8 0 0 1-8 8" stroke="var(--ink)"/></g><circle cx="31" cy="34.5" r="4.6" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/></svg>
+        <span class="font-display text-[1.2rem] leading-none font-semibold">QJ Enterprise<span class="ml-1 align-top font-sans text-[.7rem] font-bold tracking-[.18em] text-l-ai uppercase">Inc</span></span>
+      </a>
+      <div class="nav-links ml-auto hidden lg:block" data-navlinks>
+        <span class="nav-pill" aria-hidden="true"></span>
+        <ul class="flex items-center text-[.95rem]">
+          <li><a class="nav-link" href="index.html" aria-current="page">Home</a></li>
+          <li><a class="nav-link" href="#services">Services</a></li>
+          <li><a class="nav-link" href="about.html">About</a></li>
+          <li><a class="nav-link" href="blog.html">Blog</a></li>
+          <li><a class="nav-link" href="careers.html">Careers</a></li>
+        </ul>
+      </div>
+      <div class="ml-auto flex items-center gap-1 lg:ml-2">
+        <button type="button" data-theme-toggle class="icon-btn" aria-label="Switch color theme"><i class="ph ph-moon text-xl dark:hidden" aria-hidden="true"></i><i class="ph ph-sun hidden text-xl dark:block" aria-hidden="true"></i></button>
+        <a href="#contact" class="btn btn-primary hidden px-5 py-2.5 sm:inline-flex">Contact Us <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        <button type="button" data-menu-toggle class="icon-btn text-ink lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><i class="ph ph-list text-2xl" aria-hidden="true"></i></button>
+      </div>
+      <span class="nav-progress" aria-hidden="true"></span>
+    </nav>
+    <div id="mobile-menu" class="menu-panel lg:hidden" hidden>
+      <ul class="mx-auto max-w-[640px]">
+        <li style="--i:0"><a class="m-link" href="index.html"><small aria-hidden="true">01</small>Home</a></li>
+        <li style="--i:1"><a class="m-link" href="#services"><small aria-hidden="true">02</small>Services</a></li>
+        <li style="--i:2"><a class="m-link" href="about.html"><small aria-hidden="true">03</small>About</a></li>
+        <li style="--i:3"><a class="m-link" href="blog.html"><small aria-hidden="true">04</small>Blog</a></li>
+        <li style="--i:4"><a class="m-link" href="careers.html"><small aria-hidden="true">05</small>Careers</a></li>
+        <li style="--i:5" class="mt-8 flex flex-wrap gap-3"><a class="btn btn-primary" href="#contact">Contact Us <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a><a class="btn btn-ghost" href="tel:+12092871835">+1 209 287 1835</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: copy left, living network map right -->
+    <section id="home" class="hero overflow-x-clip" data-hero>
+      <svg class="hero-lines" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-20 640H260L420 480H760"/><path d="M1460 120H1180L1060 240V520"/><path d="M-20 180H120L220 80H520"/><path d="M900 820V700L1040 560H1460"/>
+        <path class="run" pathLength="1" d="M-20 640H260L420 480H760"/><path class="run" pathLength="1" style="animation-delay:-4s" d="M1460 120H1180L1060 240V520"/><path class="run" pathLength="1" style="animation-delay:-6s;animation-duration:12s" d="M900 820V700L1040 560H1460"/>
+      </svg>
+      <div class="mx-auto grid max-w-[1320px] items-center gap-10 px-5 pt-10 pb-16 md:px-8 lg:min-h-[calc(100dvh-80px)] lg:grid-cols-12 lg:pt-0 lg:pb-10">
+        <div class="lg:col-span-6">
+          <h1 data-split class="text-[2.8rem] leading-[1.02] tracking-[-0.01em] sm:text-6xl lg:text-[4.5rem]">Building intelligent digital solutions for the future</h1>
+          <p data-reveal style="--d:2" class="mt-7 max-w-[44ch] text-lg leading-relaxed text-soft">AI, cloud computing, automation and scalable software, engineered for enterprise-grade performance.</p>
+          <div data-reveal style="--d:3" class="mt-10 flex flex-wrap gap-3">
+            <a href="#contact" class="btn btn-primary">Contact Us <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+            <a href="#services" class="btn btn-ghost">Explore Solutions <i class="ph ph-arrow-down" aria-hidden="true"></i></a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <svg class="netmap draw h-auto w-full" viewBox="0 0 660 520" role="group" aria-label="QJ service network: six service lines meeting at one hub">
+            <defs><filter id="qj-glow" filterUnits="userSpaceOnUse" x="0" y="0" width="660" height="520"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <g aria-hidden="true">
+              <path class="ghost" d="M40 110H200L260 50H420"/>
+              <path class="ghost" d="M470 500V420L620 270"/>
+              <path class="ghost" d="M30 260H120L170 210"/>
+            </g>
+
+            <a href="#svc-ai" aria-label="Artificial Intelligence Solutions"><g class="line" style="--i:0">
+              <path class="rt" pathLength="1" stroke="var(--l-ai)" d="M322 250V150L392 80H600"/>
+              <g class="pop" style="--i:0"><line class="tick" x1="322" y1="190" x2="322" y2="196"/><circle class="st" cx="600" cy="80" r="9"/>
+                <text x="600" y="56" text-anchor="end">Artificial Intelligence</text><text class="sm" x="470" y="104">LLMs</text></g>
+            </g></a>
+
+            <a href="#svc-sw" aria-label="Custom Software Development"><g class="line" style="--i:1">
+              <path class="rt" pathLength="1" stroke="var(--l-sw)" d="M312 258H200L120 178V70"/>
+              <g class="pop" style="--i:1"><circle class="st" cx="120" cy="70" r="9"/>
+                <text x="140" y="75">Custom Software</text><text class="sm" x="176" y="282">Web &amp; mobile</text></g>
+            </g></a>
+
+            <a href="#svc-cloud" aria-label="Cloud Solutions"><g class="line" style="--i:2">
+              <path class="rt" pathLength="1" stroke="var(--l-cloud)" d="M338 266H470L540 336V450"/>
+              <g class="pop" style="--i:2"><circle class="st" cx="540" cy="450" r="9"/>
+                <text x="560" y="455">Cloud</text><text class="sm" x="430" y="252">AWS / Azure / GCP</text></g>
+            </g></a>
+
+            <a href="#svc-data" aria-label="Data Engineering and Analytics"><g class="line" style="--i:3">
+              <path class="rt" pathLength="1" stroke="var(--l-data)" d="M326 274V390L270 446H90"/>
+              <g class="pop" style="--i:3"><circle class="st" cx="90" cy="446" r="9"/>
+                <text x="90" y="478">Data &amp; Analytics</text><text class="sm" x="340" y="380">Pipelines</text></g>
+            </g></a>
+
+            <a href="#svc-ops" aria-label="DevOps and Infrastructure"><g class="line" style="--i:4">
+              <path class="rt" pathLength="1" stroke="var(--l-ops)" d="M336 250L436 150H620"/>
+              <g class="pop" style="--i:4"><circle class="st" cx="620" cy="150" r="9"/>
+                <text x="620" y="182" text-anchor="end">DevOps</text></g>
+            </g></a>
+
+            <a href="#svc-auto" aria-label="Automation Solutions"><g class="line" style="--i:5">
+              <path class="rt" pathLength="1" stroke="var(--l-auto)" d="M312 272L210 374H60"/>
+              <g class="pop" style="--i:5"><circle class="st" cx="60" cy="374" r="9"/>
+                <text x="60" y="350">Automation</text></g>
+            </g></a>
+
+            <g class="pop" style="--i:6" aria-hidden="true">
+              <circle class="hub-ring" cx="324" cy="261" r="34"/>
+              <rect x="296" y="236" width="56" height="50" rx="25" fill="var(--paper)" stroke="var(--ink)" stroke-width="4"/>
+              <text x="324" y="268" text-anchor="middle" style="font-size:17px;font-weight:600">QJ</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats: the one drenched cobalt band -->
+    <section aria-label="Key figures" class="brand-band relative overflow-hidden">
+      <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[.12]" viewBox="0 0 1440 200" preserveAspectRatio="none" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true"><path d="M0 40H400L460 100H900L960 40H1440"/><path d="M0 170H300L340 130H1100L1140 170H1440"/></svg>
+      <div class="relative mx-auto max-w-[1320px] px-5 py-14 md:px-8 md:py-16">
+        <div class="stat-line absolute top-1/2 right-8 left-8 hidden h-[4px] -translate-y-1/2 rounded bg-[#ffffff] md:block" aria-hidden="true"></div>
+        <dl class="relative grid grid-cols-2 gap-y-10 md:grid-cols-4">
+          <div class="flex flex-col items-center text-center"><dt class="order-3 mt-3 text-sm font-semibold text-[#ffffff]">Enterprise Clients</dt><dd class="num order-1 mb-3 font-display text-5xl font-semibold md:text-6xl" data-count="120" data-suffix="+">120+</dd><span class="order-2 size-5 rounded-full bg-l-ai shadow-[inset_0_0_0_4px_#ffffff]" aria-hidden="true"></span></div>
+          <div class="flex flex-col items-center text-center"><dt class="order-3 mt-3 text-sm font-semibold text-[#ffffff]">API Calls / day</dt><dd class="num order-1 mb-3 font-display text-5xl font-semibold md:text-6xl" data-count="50" data-suffix="M+">50M+</dd><span class="order-2 size-5 rounded-full bg-l-ai shadow-[inset_0_0_0_4px_#ffffff]" aria-hidden="true"></span></div>
+          <div class="flex flex-col items-center text-center"><dt class="order-3 mt-3 text-sm font-semibold text-[#ffffff]">Uptime SLA</dt><dd class="num order-1 mb-3 font-display text-5xl font-semibold md:text-6xl" data-count="99.99" data-suffix="%">99.99%</dd><span class="order-2 size-5 rounded-full bg-l-ai shadow-[inset_0_0_0_4px_#ffffff]" aria-hidden="true"></span></div>
+          <div class="flex flex-col items-center text-center"><dt class="order-3 mt-3 text-sm font-semibold text-[#ffffff]">Global Support</dt><dd class="num order-1 mb-3 font-display text-5xl font-semibold md:text-6xl">24/7</dd><span class="order-2 size-5 rounded-full bg-l-ai shadow-[inset_0_0_0_4px_#ffffff]" aria-hidden="true"></span></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- Services: pinned console. Scrolling steps through the six lines and the map lights the active one -->
+    <section id="services" class="svc" data-svc style="--n:6">
+      <div class="svc-stage mx-auto max-w-[1320px] px-5 py-24 md:px-8 md:py-32">
+        <div class="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
+          <h2 data-split class="max-w-[18ch] text-4xl tracking-[-0.01em] md:text-6xl lg:max-w-none lg:text-[3.1rem]">Services engineered for scale</h2>
+          <p data-reveal style="--d:1" class="max-w-[40ch] leading-relaxed text-soft">A full-stack partner across the entire product lifecycle, from strategy and architecture to delivery and long-term support.</p>
+        </div>
+        <div class="mt-12 grid gap-10 lg:mt-8 lg:grid-cols-12">
+          <ol data-reveal class="svc-index hidden content-center lg:col-span-5 lg:grid" aria-label="Services">
+          <li><button type="button" class="svc-item" style="--c:var(--l-ai)" aria-controls="svc-ai" aria-current="true"><span class="n">01</span>Artificial Intelligence<span class="bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="svc-item" style="--c:var(--l-sw)" aria-controls="svc-sw" aria-current="false"><span class="n">02</span>Custom Software<span class="bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="svc-item" style="--c:var(--l-cloud)" aria-controls="svc-cloud" aria-current="false"><span class="n">03</span>Cloud<span class="bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="svc-item" style="--c:var(--l-data)" aria-controls="svc-data" aria-current="false"><span class="n">04</span>Data &amp; Analytics<span class="bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="svc-item" style="--c:var(--l-ops)" aria-controls="svc-ops" aria-current="false"><span class="n">05</span>DevOps<span class="bar" aria-hidden="true"></span></button></li>
+          <li><button type="button" class="svc-item" style="--c:var(--l-auto)" aria-controls="svc-auto" aria-current="false"><span class="n">06</span>Automation<span class="bar" aria-hidden="true"></span></button></li>
+          </ol>
+          <div data-reveal data-spot style="--d:1" class="svc-card lg:col-span-7" data-num="01">
+            <div class="svc-map hidden lg:block" data-story-map></div>
+            <div class="svc-panes">
+            <article id="svc-ai" class="svc-pane route on" style="--c:var(--l-ai)">
+              <h3 class="text-2xl md:text-3xl lg:text-4xl"><span class="mr-3 align-middle font-sans text-sm font-semibold text-l-ai lg:hidden">01</span>Artificial Intelligence Solutions</h3>
+              <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-soft">Machine learning models, LLM integrations and intelligent agents that turn your data into decisions.</p>
+              <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2"><span class="stop">Machine Learning</span><span class="stop">Generative AI</span><span class="stop">Computer Vision</span></div>
+            </article>
+            <article id="svc-sw" class="svc-pane route" style="--c:var(--l-sw)">
+              <h3 class="text-2xl md:text-3xl lg:text-4xl"><span class="mr-3 align-middle font-sans text-sm font-semibold text-l-ai lg:hidden">02</span>Custom Software Development</h3>
+              <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-soft">Web, mobile and enterprise applications built around your workflows and designed to grow with your business.</p>
+              <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2"><span class="stop">Web Apps</span><span class="stop">Mobile Apps</span><span class="stop">Enterprise Systems</span></div>
+            </article>
+            <article id="svc-cloud" class="svc-pane route" style="--c:var(--l-cloud)">
+              <h3 class="text-2xl md:text-3xl lg:text-4xl"><span class="mr-3 align-middle font-sans text-sm font-semibold text-l-ai lg:hidden">03</span>Cloud Solutions</h3>
+              <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-soft">Architecture, migration and management across AWS, Azure and GCP, tuned for cost, security and resilience.</p>
+              <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2"><span class="stop">AWS</span><span class="stop">Azure</span><span class="stop">GCP</span></div>
+            </article>
+            <article id="svc-data" class="svc-pane route" style="--c:var(--l-data)">
+              <h3 class="text-2xl md:text-3xl lg:text-4xl"><span class="mr-3 align-middle font-sans text-sm font-semibold text-l-ai lg:hidden">04</span>Data Engineering &amp; Analytics</h3>
+              <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-soft">Pipelines, warehouses and dashboards that make your data reliable, accessible and ready to act on.</p>
+              <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2"><span class="stop">Data Pipelines</span><span class="stop">Warehousing</span><span class="stop">BI &amp; Reporting</span></div>
+            </article>
+            <article id="svc-ops" class="svc-pane route" style="--c:var(--l-ops)">
+              <h3 class="text-2xl md:text-3xl lg:text-4xl"><span class="mr-3 align-middle font-sans text-sm font-semibold text-l-ai lg:hidden">05</span>DevOps &amp; Infrastructure</h3>
+              <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-soft">CI/CD, infrastructure as code and observability that let your teams ship faster and sleep better.</p>
+              <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2"><span class="stop">CI/CD</span><span class="stop">Infrastructure as Code</span><span class="stop">Monitoring</span></div>
+            </article>
+            <article id="svc-auto" class="svc-pane route" style="--c:var(--l-auto)">
+              <h3 class="text-2xl md:text-3xl lg:text-4xl"><span class="mr-3 align-middle font-sans text-sm font-semibold text-l-ai lg:hidden">06</span>Automation Solutions</h3>
+              <p class="mt-3 max-w-[52ch] text-lg leading-relaxed text-soft">Workflow and process automation that removes manual work and connects your systems end to end.</p>
+              <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2"><span class="stop">Workflow Automation</span><span class="stop">RPA</span><span class="stop">Integrations</span></div>
+            </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why QJ: bento -->
+    <section id="why" class="py-24 md:py-32">
+      <div class="mx-auto max-w-[1320px] px-5 md:px-8">
+        <h2 data-split class="max-w-[22ch] text-4xl tracking-[-0.01em] md:text-6xl">The advantages of a partner built for the future</h2>
+        <div class="mt-14 grid gap-4 md:grid-cols-6">
+          <div data-reveal class="relative overflow-hidden rounded-[20px] bg-brand p-8 text-on-brand md:col-span-3 md:row-span-2 md:p-10">
+            <svg class="pointer-events-none absolute -right-10 -bottom-10 w-[75%] opacity-25" viewBox="0 0 300 300" fill="none" stroke="currentColor" stroke-width="10" stroke-linecap="round" aria-hidden="true"><path d="M20 280V180L120 80H290"/><path d="M80 290V220L170 130H290"/><path d="M140 300V260L200 200H290"/></svg>
+            <i class="ph ph-lightbulb-filament text-4xl" aria-hidden="true"></i>
+            <h3 class="mt-16 text-3xl md:mt-28 md:text-4xl">Innovative Technology</h3>
+            <p class="mt-3 max-w-[38ch] text-lg leading-relaxed opacity-85">Modern tools and current research, applied to real business problems rather than demos.</p>
+          </div>
+          <div data-reveal data-spot style="--d:1" class="card p-8 md:col-span-3">
+            <i class="ph ph-users-three text-3xl text-l-ai" aria-hidden="true"></i>
+            <h3 class="mt-6 text-xl">Experienced Engineers</h3>
+            <p class="mt-2 leading-relaxed text-soft">Senior specialists who have shipped at enterprise scale.</p>
+          </div>
+          <div data-reveal data-spot style="--d:2" class="card p-8 md:col-span-3">
+            <i class="ph ph-arrows-out text-3xl text-l-ai" aria-hidden="true"></i>
+            <h3 class="mt-6 text-xl">Scalable Solutions</h3>
+            <p class="mt-2 leading-relaxed text-soft">Architecture that grows with your users, your data and your ambitions.</p>
+          </div>
+          <div data-reveal data-spot class="card p-8 md:col-span-2">
+            <i class="ph ph-chart-line-up text-3xl text-l-ai" aria-hidden="true"></i>
+            <h3 class="mt-6 text-xl">Business Focused</h3>
+            <p class="mt-2 leading-relaxed text-soft">Every technical decision is tied to a measurable outcome.</p>
+          </div>
+          <div data-reveal data-spot style="--d:1" class="board relative overflow-hidden rounded-[20px] p-8 md:col-span-4">
+            <svg class="pointer-events-none absolute top-1/2 right-6 hidden h-24 -translate-y-1/2 opacity-30 sm:block" viewBox="0 0 220 80" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" aria-hidden="true"><path d="M5 40H215"/><circle cx="60" cy="40" r="12" fill="var(--paper)"/><circle cx="160" cy="40" r="12" fill="var(--paper)"/></svg>
+            <i class="ph ph-shield-check text-3xl text-l-ai" aria-hidden="true"></i>
+            <h3 class="mt-6 text-xl">Security First</h3>
+            <p class="mt-2 max-w-[40ch] leading-relaxed opacity-80">Compliance and protection designed into every layer, not added at the end.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries: sector transit line -->
+    <section id="solutions" class="mx-auto max-w-[1320px] px-5 py-24 md:px-8 md:py-32">
+      <h2 data-split class="text-4xl tracking-[-0.01em] md:text-6xl">Solutions across every sector</h2>
+      <div class="mt-14" data-industries style="--a:0">
+        <div class="ind-rail -mx-5 overflow-x-auto px-5 pb-2 md:mx-0 md:px-0">
+          <div class="relative min-w-[640px]">
+            <div class="ind-line" aria-hidden="true"><span class="ind-fill"></span></div>
+            <ul class="relative grid grid-cols-6" role="list">
+              <li><button type="button" class="ind-btn" aria-pressed="true" data-ind="0"><span class="dot"></span><span class="lbl"><span class="n">01</span>Healthcare</span><span class="t" aria-hidden="true"></span></button></li>
+              <li><button type="button" class="ind-btn" aria-pressed="false" data-ind="1"><span class="dot"></span><span class="lbl"><span class="n">02</span>Finance</span><span class="t" aria-hidden="true"></span></button></li>
+              <li><button type="button" class="ind-btn" aria-pressed="false" data-ind="2"><span class="dot"></span><span class="lbl"><span class="n">03</span>Education</span><span class="t" aria-hidden="true"></span></button></li>
+              <li><button type="button" class="ind-btn" aria-pressed="false" data-ind="3"><span class="dot"></span><span class="lbl"><span class="n">04</span>Retail</span><span class="t" aria-hidden="true"></span></button></li>
+              <li><button type="button" class="ind-btn" aria-pressed="false" data-ind="4"><span class="dot"></span><span class="lbl"><span class="n">05</span>Enterprise</span><span class="t" aria-hidden="true"></span></button></li>
+              <li><button type="button" class="ind-btn" aria-pressed="false" data-ind="5"><span class="dot"></span><span class="lbl"><span class="n">06</span>Tech Startups</span><span class="t" aria-hidden="true"></span></button></li>
+            </ul>
+          </div>
+        </div>
+        <div data-spot class="ind-panel card relative mt-10 grid items-center gap-10 overflow-hidden p-8 md:p-12 lg:grid-cols-12" aria-live="polite">
+          <div class="lg:col-span-7">
+            <p class="num font-display text-lg font-medium text-soft"><span data-ind-num class="text-l-ai">01</span> / 06</p>
+            <h3 data-ind-title class="mt-6 text-4xl md:text-6xl">Healthcare</h3>
+            <p data-ind-text class="mt-5 max-w-[46ch] text-lg leading-relaxed text-soft">Secure, compliant platforms for patient care, medical records and clinical operations.</p>
+            <a href="#contact" class="btn btn-ghost mt-9">Discuss your project <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          </div>
+          <div class="ind-orbit lg:col-span-5" aria-hidden="true"><i></i><i></i><i></i><i data-ind-icon class="ph ph-heartbeat"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stack: two counter-running marquees -->
+    <section id="stack" class="py-24 md:py-28">
+      <div class="mx-auto max-w-[1320px] px-5 md:px-8">
+        <h2 data-split class="text-4xl tracking-[-0.01em] md:text-5xl">Technology we build with</h2>
+        <ul data-reveal style="--d:1" class="mt-7 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-soft">
+          <li class="flex items-center gap-2"><span class="size-2 rounded-full bg-l-sw"></span>Frontend</li>
+          <li class="flex items-center gap-2"><span class="size-2 rounded-full bg-l-ops"></span>Backend</li>
+          <li class="flex items-center gap-2"><span class="size-2 rounded-full bg-l-data"></span>Databases</li>
+          <li class="flex items-center gap-2"><span class="size-2 rounded-full bg-l-cloud"></span>Cloud &amp; DevOps</li>
+          <li class="flex items-center gap-2"><span class="size-2 rounded-full bg-l-ai"></span>AI &amp; Automation</li>
+        </ul>
+      </div>
+      <div class="mt-12 grid gap-3">
+        <div class="marquee" style="--dur:48s"><div class="marquee-track">
+          <ul aria-label="Frontend, backend and database technologies"><li class="tech" style="--c:var(--l-sw)"><i></i>React</li><li class="tech" style="--c:var(--l-sw)"><i></i>Next.js</li><li class="tech" style="--c:var(--l-sw)"><i></i>Vue</li><li class="tech" style="--c:var(--l-sw)"><i></i>TypeScript</li><li class="tech" style="--c:var(--l-sw)"><i></i>Tailwind CSS</li><li class="tech" style="--c:var(--l-ops)"><i></i>Node.js</li><li class="tech" style="--c:var(--l-ops)"><i></i>Python</li><li class="tech" style="--c:var(--l-ops)"><i></i>Django</li><li class="tech" style="--c:var(--l-ops)"><i></i>FastAPI</li><li class="tech" style="--c:var(--l-ops)"><i></i>Go</li><li class="tech" style="--c:var(--l-ops)"><i></i>Java</li><li class="tech" style="--c:var(--l-data)"><i></i>PostgreSQL</li><li class="tech" style="--c:var(--l-data)"><i></i>MongoDB</li><li class="tech" style="--c:var(--l-data)"><i></i>MySQL</li><li class="tech" style="--c:var(--l-data)"><i></i>Redis</li></ul>
+          <ul aria-hidden="true"><li class="tech" style="--c:var(--l-sw)"><i></i>React</li><li class="tech" style="--c:var(--l-sw)"><i></i>Next.js</li><li class="tech" style="--c:var(--l-sw)"><i></i>Vue</li><li class="tech" style="--c:var(--l-sw)"><i></i>TypeScript</li><li class="tech" style="--c:var(--l-sw)"><i></i>Tailwind CSS</li><li class="tech" style="--c:var(--l-ops)"><i></i>Node.js</li><li class="tech" style="--c:var(--l-ops)"><i></i>Python</li><li class="tech" style="--c:var(--l-ops)"><i></i>Django</li><li class="tech" style="--c:var(--l-ops)"><i></i>FastAPI</li><li class="tech" style="--c:var(--l-ops)"><i></i>Go</li><li class="tech" style="--c:var(--l-ops)"><i></i>Java</li><li class="tech" style="--c:var(--l-data)"><i></i>PostgreSQL</li><li class="tech" style="--c:var(--l-data)"><i></i>MongoDB</li><li class="tech" style="--c:var(--l-data)"><i></i>MySQL</li><li class="tech" style="--c:var(--l-data)"><i></i>Redis</li></ul>
+        </div></div>
+        <div class="marquee rev" style="--dur:42s"><div class="marquee-track">
+          <ul aria-label="Cloud, DevOps, AI and automation technologies"><li class="tech" style="--c:var(--l-cloud)"><i></i>AWS</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Azure</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Google Cloud</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Docker</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Kubernetes</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Terraform</li><li class="tech" style="--c:var(--l-ai)"><i></i>PyTorch</li><li class="tech" style="--c:var(--l-ai)"><i></i>TensorFlow</li><li class="tech" style="--c:var(--l-ai)"><i></i>OpenAI</li><li class="tech" style="--c:var(--l-ai)"><i></i>LangChain</li><li class="tech" style="--c:var(--l-ai)"><i></i>Hugging Face</li><li class="tech" style="--c:var(--l-ai)"><i></i>ServiceNow</li></ul>
+          <ul aria-hidden="true"><li class="tech" style="--c:var(--l-cloud)"><i></i>AWS</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Azure</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Google Cloud</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Docker</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Kubernetes</li><li class="tech" style="--c:var(--l-cloud)"><i></i>Terraform</li><li class="tech" style="--c:var(--l-ai)"><i></i>PyTorch</li><li class="tech" style="--c:var(--l-ai)"><i></i>TensorFlow</li><li class="tech" style="--c:var(--l-ai)"><i></i>OpenAI</li><li class="tech" style="--c:var(--l-ai)"><i></i>LangChain</li><li class="tech" style="--c:var(--l-ai)"><i></i>Hugging Face</li><li class="tech" style="--c:var(--l-ai)"><i></i>ServiceNow</li></ul>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- Contact: the terminus -->
+    <section id="contact" class="relative overflow-x-clip">
+      <div class="heat top-1/3 right-[10%] h-[460px] w-[620px]" aria-hidden="true"></div>
+      <div class="mx-auto grid max-w-[1320px] gap-14 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-12">
+        <div class="lg:col-span-5">
+          <h2 data-split class="text-4xl tracking-[-0.01em] md:text-6xl">Let's build what's next</h2>
+          <p data-reveal style="--d:1" class="mt-5 max-w-[42ch] text-lg leading-relaxed text-soft">Tell us about your project. We respond within one business day.</p>
+          <dl data-reveal style="--d:2" class="mt-12 grid gap-7">
+            <div class="flex gap-4"><i class="ph ph-envelope-simple mt-0.5 text-2xl text-l-ai" aria-hidden="true"></i><div><dt class="text-sm text-soft">Email</dt><dd><a class="text-lg font-medium underline-offset-4 hover:underline" href="mailto:info@qjenterpriseinc.net">info@qjenterpriseinc.net</a></dd></div></div>
+            <div class="flex gap-4"><i class="ph ph-phone mt-0.5 text-2xl text-l-ai" aria-hidden="true"></i><div><dt class="text-sm text-soft">Phone</dt><dd><a class="num text-lg font-medium underline-offset-4 hover:underline" href="tel:+12092871835">+1 209 287 1835</a></dd></div></div>
+            <div class="flex gap-4"><i class="ph ph-map-pin mt-0.5 text-2xl text-l-ai" aria-hidden="true"></i><div><dt class="text-sm text-soft">Headquarters</dt><dd class="text-lg font-medium">6575 Concerto Dr<br>Eastvale, CA 92880</dd></div></div>
+          </dl>
+          <p data-reveal class="mt-10 max-w-[44ch] border-t border-rule pt-6 text-soft"><span class="font-semibold text-ink">Enterprise inquiries.</span> Custom SLAs, dedicated teams and long-term engagements are available on request.</p>
+        </div>
+
+        <div class="lg:col-span-7">
+          <form id="contact-form" data-reveal data-spot novalidate class="ticket card rounded-[24px] p-6 shadow-[0_30px_80px_-40px_color-mix(in_oklab,var(--l-ai)_45%,transparent)] backdrop-blur-xl md:p-10" style="--p:0">
+            <div class="ticket-route" aria-hidden="true">
+              <div><span class="block text-xs font-semibold tracking-[.08em] text-soft uppercase">From</span><span class="font-display text-xl font-medium">Your idea</span></div>
+              <div class="ticket-rail"><span class="ticket-dot"></span></div>
+              <div class="text-right"><span class="block text-xs font-semibold tracking-[.08em] text-soft uppercase">To</span><span class="font-display text-xl font-medium">QJ Enterprise</span></div>
+            </div>
+            <div class="ticket-tear" aria-hidden="true"></div>
+            <fieldset class="min-w-0 border-0 pb-7 pl-9">
+              <legend class="mb-3 font-medium">What are you building? <span class="font-normal text-soft">(optional)</span></legend>
+              <div class="flex flex-wrap gap-2">
+                <label class="line-chip" style="--c:var(--l-ai)"><input type="checkbox" name="services" value="Artificial Intelligence">Artificial Intelligence</label>
+                <label class="line-chip" style="--c:var(--l-sw)"><input type="checkbox" name="services" value="Custom Software">Custom Software</label>
+                <label class="line-chip" style="--c:var(--l-cloud)"><input type="checkbox" name="services" value="Cloud">Cloud</label>
+                <label class="line-chip" style="--c:var(--l-data)"><input type="checkbox" name="services" value="Data &amp; Analytics">Data &amp; Analytics</label>
+                <label class="line-chip" style="--c:var(--l-ops)"><input type="checkbox" name="services" value="DevOps">DevOps</label>
+                <label class="line-chip" style="--c:var(--l-auto)"><input type="checkbox" name="services" value="Automation">Automation</label>
+              </div>
+            </fieldset>
+            <div class="field"><label for="f-name" class="mb-2 block font-medium">Name</label><input id="f-name" name="name" class="input" autocomplete="name" required maxlength="100" placeholder="Your full name"><p class="err">Please enter your name.</p></div>
+            <div class="field"><label for="f-email" class="mb-2 block font-medium">Email</label><input id="f-email" name="email" type="email" class="input" autocomplete="email" required maxlength="150" placeholder="you@company.com"><p class="err">Please enter a valid email address.</p></div>
+            <div class="field"><label for="f-company" class="mb-2 block font-medium">Company <span class="font-normal text-soft">(optional)</span></label><input id="f-company" name="company" class="input" autocomplete="organization" maxlength="120" placeholder="Company name"></div>
+            <div class="field"><label for="f-message" class="mb-2 block font-medium">Message</label><textarea id="f-message" name="message" rows="5" class="input resize-y" required minlength="10" maxlength="3000" placeholder="What are you looking to build?"></textarea><p class="err">Please write at least 10 characters.</p></div>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+            <div class="flex flex-wrap items-center gap-4 pl-9">
+              <button type="submit" class="btn btn-primary disabled:opacity-70"><span data-label>Send message</span> <i class="ph ph-paper-plane-tilt" aria-hidden="true"></i></button>
+              <p data-status role="status" class="text-sm"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-rule">
+    <div class="mx-auto grid max-w-[1320px] gap-12 px-5 py-16 md:grid-cols-12 md:px-8">
+      <div class="md:col-span-5">
+        <a href="index.html" class="flex items-center gap-2.5" aria-label="QJ Enterprise Inc, home">
+          <svg class="size-9" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="16.5" cy="20" r="10" stroke="var(--l-ai)"/><path d="M23.6 27.1 30 33.5" stroke="var(--l-ai)"/><path d="M39 5.5V27a8 8 0 0 1-8 8" stroke="var(--ink)"/></g><circle cx="31" cy="34.5" r="4.6" fill="var(--paper)" stroke="var(--ink)" stroke-width="3"/></svg>
+          <span class="font-display text-[1.2rem] leading-none font-semibold">QJ Enterprise<span class="ml-1 align-top font-sans text-[.7rem] font-bold tracking-[.18em] text-l-ai uppercase">Inc</span></span>
+        </a>
+        <p class="mt-5 text-soft">Smarter technology. Stronger tomorrow.</p>
+        <address class="mt-6 text-sm leading-relaxed text-soft not-italic">6575 Concerto Dr, Eastvale, CA 92880<br><a class="hover:text-ink" href="tel:+12092871835">+1 209 287 1835</a> &nbsp;/&nbsp; <a class="hover:text-ink" href="mailto:info@qjenterpriseinc.net">info@qjenterpriseinc.net</a></address>
+      </div>
+      <nav class="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-7" aria-label="Footer">
+        <div><h2 class="font-sans text-sm font-semibold">Company</h2><ul class="mt-4 grid gap-2.5 text-soft"><li><a class="hover:text-l-ai" href="about.html">About</a></li><li><a class="hover:text-l-ai" href="careers.html">Careers</a></li><li><a class="hover:text-l-ai" href="blog.html">Blog</a></li><li><a class="hover:text-l-ai" href="#contact">Contact</a></li></ul></div>
+        <div><h2 class="font-sans text-sm font-semibold">Services</h2><ul class="mt-4 grid gap-2.5 text-soft"><li><a class="hover:text-l-ai" href="#svc-ai">AI Solutions</a></li><li><a class="hover:text-l-ai" href="#svc-cloud">Cloud</a></li><li><a class="hover:text-l-ai" href="#svc-sw">Software</a></li><li><a class="hover:text-l-ai" href="#svc-auto">Automation</a></li></ul></div>
+        <div><h2 class="font-sans text-sm font-semibold">Solutions</h2><ul class="mt-4 grid gap-2.5 text-soft"><li><a class="hover:text-l-ai" href="#solutions" data-goto-ind="0">Healthcare</a></li><li><a class="hover:text-l-ai" href="#solutions" data-goto-ind="1">Finance</a></li><li><a class="hover:text-l-ai" href="#solutions" data-goto-ind="3">Retail</a></li><li><a class="hover:text-l-ai" href="#solutions" data-goto-ind="4">Enterprise</a></li></ul></div>
+      </nav>
+    </div>
+    <div class="overflow-hidden px-3 pt-4" aria-hidden="true"><p class="footer-mark text-center">QJ Enterprise</p></div>
+    <div class="border-t border-rule"><p class="mx-auto max-w-[1320px] px-5 py-6 text-sm text-soft md:px-8">&copy; <span data-year>2026</span> QJ Enterprise Inc. All rights reserved.</p></div>
+  </footer>
+</body>
+</html>

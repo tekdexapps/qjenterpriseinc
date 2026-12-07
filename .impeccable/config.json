@@ -1,0 +1,53 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/input.css"
+        ],
+        "createdAt": "2026-12-07T15:13:22.981Z",
+        "reason": "assistant: footer wordmark uses single-color background-clip fill wipe tied to scroll, not a decorative gradient"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-07T15:20:11.398Z",
+        "reason": "assistant: footer wordmark is a single-color scroll fill wipe via background-clip, not a gradient"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-07T15:20:11.488Z",
+        "reason": "assistant: footer wordmark is a single-color scroll fill wipe via background-clip, not a gradient"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "blog.html"
+        ],
+        "createdAt": "2026-12-07T15:20:11.596Z",
+        "reason": "assistant: footer wordmark is a single-color scroll fill wipe via background-clip, not a gradient"
+      },
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "careers.html"
+        ],
+        "createdAt": "2026-12-07T15:20:11.694Z",
+        "reason": "assistant: footer wordmark is a single-color scroll fill wipe via background-clip, not a gradient"
+      }
+    ]
+  }
+}
