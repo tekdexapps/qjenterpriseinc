@@ -608,7 +608,6 @@ body::after {
 .ab-dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--c); }
 .js .ab-board .ab-dots i { scale: 0; }
 .js .ab-board.in .ab-dots i { scale: 1; transition: scale .5s cubic-bezier(.3,1.6,.5,1) calc(var(--j) * 45ms + .3s); }
-.ab-team:hover .ab-dots i { box-shadow: 0 0 10px var(--c); }
 .ab-done { font-size: .9rem; opacity: .85; }
 .ab-done b { display: block; font-family: var(--font-display); font-size: 1.75rem; font-weight: 600; line-height: 1.1; color: var(--c); }
 .ab-stack { display: flex; flex-wrap: wrap; gap: .4rem; }
@@ -621,7 +620,6 @@ body::after {
 
 /* closing CTA: cobalt panel */
 .ab-cta { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; padding: clamp(2rem, 5vw, 4rem); border-radius: 28px; overflow: hidden; isolation: isolate; }
-.ab-cta::before { content: ""; position: absolute; z-index: -1; right: -10%; top: -40%; width: 60%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, #5b8cff, transparent); opacity: .55; }
 @media (min-width: 1024px) { .ab-cta { flex-direction: row; align-items: flex-end; } }
 .ab-btn-light { background: #fff; color: #1f4fd6; box-shadow: 0 12px 30px -12px rgb(6 14 40 / .6); }
 .ab-btn-light:hover { background: #e8eeff; }
