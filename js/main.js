@@ -56,15 +56,17 @@ if (navLinks) {
 const menuBtn = $("[data-menu-toggle]");
 if (menuBtn && menu) {
   const setOpen = (open) => {
-    menu.hidden = !open;
+    menu.classList.toggle("open", open);
+    menu.inert = !open;
     root.style.overflow = open ? "hidden" : "";
     open ? lenis?.stop() : lenis?.start();
     menuBtn.setAttribute("aria-expanded", open);
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
   };
-  menuBtn.addEventListener("click", () => setOpen(menu.hidden));
+  menuBtn.addEventListener("click", () => setOpen(!menu.classList.contains("open")));
   menu.addEventListener("click", (e) => e.target.closest("a") && setOpen(false));
-  addEventListener("keydown", (e) => e.key === "Escape" && !menu.hidden && setOpen(false));
+  matchMedia("(min-width: 1024px)").addEventListener("change", (e) => e.matches && setOpen(false));
+  addEventListener("keydown", (e) => e.key === "Escape" && menu.classList.contains("open") && setOpen(false));
 }
 
 // Count-up for stats, runs once when visible

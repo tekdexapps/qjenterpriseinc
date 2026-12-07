@@ -39,20 +39,21 @@
         </ul>
       </div>
       <div class="ml-auto flex items-center gap-1">
-        <button type="button" data-theme-toggle class="icon-btn" aria-label="Switch color theme"><svg class="tgl" viewBox="0 0 24 24" aria-hidden="true"><mask id="tgl-cut"><rect width="24" height="24" fill="#fff"/><circle class="tgl-shade" r="6" fill="#000"/></mask><circle class="tgl-core" cx="12" cy="12" mask="url(#tgl-cut)"/><g class="tgl-rays"><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(0 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(45 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(90 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(135 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(180 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(225 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(270 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(315 12 12)"/></g></svg></button>
+        <button type="button" data-theme-toggle class="icon-btn hidden lg:grid" aria-label="Switch color theme"><svg class="tgl" viewBox="0 0 24 24" aria-hidden="true"><mask id="tgl-cut"><rect width="24" height="24" fill="#fff"/><circle class="tgl-shade" r="6" fill="#000"/></mask><circle class="tgl-core" cx="12" cy="12" mask="url(#tgl-cut)"/><g class="tgl-rays"><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(0 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(45 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(90 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(135 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(180 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(225 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(270 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(315 12 12)"/></g></svg></button>
         <a href="index.html#contact" class="btn btn-primary hidden px-5 py-2.5 sm:inline-flex">Contact Us <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
         <button type="button" data-menu-toggle class="icon-btn text-ink lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
       </div>
       <span class="nav-progress" aria-hidden="true"></span>
     </nav>
-    <div id="mobile-menu" class="menu-panel lg:hidden" hidden>
+    <div id="mobile-menu" class="menu-panel lg:hidden" inert>
       <ul class="mx-auto max-w-[640px]">
         <li style="--i:0"><a class="m-link" href="index.html"><small aria-hidden="true">01</small>Home</a></li>
         <li style="--i:1"><a class="m-link" href="index.html#services"><small aria-hidden="true">02</small>Services</a></li>
         <li style="--i:2"><a class="m-link" href="about.html"><small aria-hidden="true">03</small>About</a></li>
         <li style="--i:3"><a class="m-link" href="blog.html" aria-current="page"><small aria-hidden="true">04</small>Blog</a></li>
         <li style="--i:4"><a class="m-link" href="careers.html"><small aria-hidden="true">05</small>Careers</a></li>
-        <li style="--i:5" class="mt-8 flex flex-wrap gap-3"><a class="btn btn-primary" href="index.html#contact">Contact Us <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a><a class="btn btn-ghost" href="tel:+12092871835">+1 209 287 1835</a></li>
+        <li style="--i:5"><button type="button" data-theme-toggle class="m-theme" aria-label="Switch color theme"><span>Theme <b class="dark:hidden">Light</b><b class="hidden dark:inline">Dark</b></span><svg class="tgl" viewBox="0 0 24 24" aria-hidden="true"><mask id="tgl-cut-m"><rect width="24" height="24" fill="#fff"/><circle class="tgl-shade" r="6" fill="#000"/></mask><circle class="tgl-core" cx="12" cy="12" mask="url(#tgl-cut-m)"/><g class="tgl-rays"><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(0 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(45 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(90 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(135 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(180 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(225 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(270 12 12)"/><line x1="12" y1="2.2" x2="12" y2="4.4" transform="rotate(315 12 12)"/></g></svg></button></li>
+        <li style="--i:6" class="mt-8 flex flex-wrap gap-3"><a class="btn btn-primary" href="index.html#contact">Contact Us <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a><a class="btn btn-ghost" href="tel:+12092871835">+1 209 287 1835</a></li>
       </ul>
     </div>
   </header>
