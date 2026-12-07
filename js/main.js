@@ -31,32 +31,25 @@ $$("[data-theme-toggle]").forEach((btn) =>
   })
 );
 
-// Header: condense after scrolling, tuck away on scroll down, return on scroll up
+// Header: always visible; frosts over once the page scrolls
 const header = $("[data-header]");
 const menu = $("#mobile-menu");
 if (header) {
-  let lastY = scrollY;
-  addEventListener("scroll", () => {
-    const y = scrollY;
-    header.toggleAttribute("data-scrolled", y > 24);
-    header.toggleAttribute("data-hide", y > 320 && y > lastY + 2 && (!menu || menu.hidden) && !header.contains(document.activeElement));
-    if (Math.abs(y - lastY) > 2) lastY = y;
-  }, { passive: true });
+  const onScroll = () => header.toggleAttribute("data-scrolled", scrollY > 24);
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
 }
 
-// Nav: a pill glides to the hovered link and rests on the current page
+// Nav: a pill glides to the hovered link (the current page has its own CSS highlight)
 const navLinks = $("[data-navlinks]");
 if (navLinks) {
-  const cur = $('[aria-current="page"]', navLinks);
   const set = (a) => {
     navLinks.style.setProperty("--px", a.offsetLeft + "px");
     navLinks.style.setProperty("--pw", a.offsetWidth + "px");
     navLinks.style.setProperty("--po", 1);
   };
-  const rest = () => (cur ? set(cur) : navLinks.style.setProperty("--po", 0));
   $$(".nav-link", navLinks).forEach((a) => a.addEventListener("pointerenter", () => set(a)));
-  navLinks.addEventListener("pointerleave", rest);
-  document.fonts.ready.then(rest);
+  navLinks.addEventListener("pointerleave", () => navLinks.style.setProperty("--po", 0));
 }
 
 // Mobile menu (full screen)
@@ -68,7 +61,6 @@ if (menuBtn && menu) {
     open ? lenis?.stop() : lenis?.start();
     menuBtn.setAttribute("aria-expanded", open);
     menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    menuBtn.firstElementChild.className = `ph ${open ? "ph-x" : "ph-list"} text-2xl`;
   };
   menuBtn.addEventListener("click", () => setOpen(menu.hidden));
   menu.addEventListener("click", (e) => e.target.closest("a") && setOpen(false));
@@ -98,7 +90,7 @@ const io = new IntersectionObserver(
       e.target.classList.add("in");
       io.unobserve(e.target);
     }),
-  { rootMargin: "0px 0px -8% 0px" }
+  { rootMargin: "0px 0px -12% 0px" }
 );
 // Split headline words so they rise line by line
 $$("[data-split]").forEach((el) => {

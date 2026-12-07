@@ -23,7 +23,7 @@
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn btn-primary">Skip to content</a>
 
   <header class="site" data-header>
-    <nav class="nav-shell mx-auto flex h-[62px] max-w-[1240px] items-center gap-4 pr-2 pl-4 md:pl-5" aria-label="Main">
+    <nav class="nav-shell mx-auto flex h-16 max-w-[1320px] items-center gap-4 px-5 md:px-8" aria-label="Main">
       <a href="index.html" class="flex shrink-0 items-center gap-2.5" aria-label="QJ Enterprise Inc, home">
         <svg class="size-9" viewBox="0 0 48 48" aria-hidden="true"><g fill="none" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="16.5" cy="20" r="10" stroke="var(--l-ai)"/><path d="M23.6 27.1 30 33.5" stroke="var(--l-ai)"/><path d="M39 5.5V27a8 8 0 0 1-8 8" stroke="var(--ink)"/></g><circle cx="31" cy="34.5" r="4.6" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/></svg>
         <span class="font-display text-[1.2rem] leading-none font-semibold">QJ Enterprise<span class="ml-1 align-top font-sans text-[.7rem] font-bold tracking-[.18em] text-l-ai uppercase">Inc</span></span>
@@ -34,14 +34,14 @@
           <li><a class="nav-link" href="index.html">Home</a></li>
           <li><a class="nav-link" href="index.html#services">Services</a></li>
           <li><a class="nav-link" href="about.html">About</a></li>
-          <li><a class="nav-link" href="blog.html" aria-current="page">Blog</a></li>
+          <li><a class="nav-link" href="blog.html" aria-current="page">Blog<span class="nav-cur" aria-hidden="true"></span></a></li>
           <li><a class="nav-link" href="careers.html">Careers</a></li>
         </ul>
       </div>
-      <div class="ml-auto flex items-center gap-1 lg:ml-2">
+      <div class="ml-auto flex items-center gap-1">
         <button type="button" data-theme-toggle class="icon-btn" aria-label="Switch color theme"><i class="ph ph-moon text-xl dark:hidden" aria-hidden="true"></i><i class="ph ph-sun hidden text-xl dark:block" aria-hidden="true"></i></button>
         <a href="index.html#contact" class="btn btn-primary hidden px-5 py-2.5 sm:inline-flex">Contact Us <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
-        <button type="button" data-menu-toggle class="icon-btn text-ink lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><i class="ph ph-list text-2xl" aria-hidden="true"></i></button>
+        <button type="button" data-menu-toggle class="icon-btn text-ink lg:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
       </div>
       <span class="nav-progress" aria-hidden="true"></span>
     </nav>
@@ -50,7 +50,7 @@
         <li style="--i:0"><a class="m-link" href="index.html"><small aria-hidden="true">01</small>Home</a></li>
         <li style="--i:1"><a class="m-link" href="index.html#services"><small aria-hidden="true">02</small>Services</a></li>
         <li style="--i:2"><a class="m-link" href="about.html"><small aria-hidden="true">03</small>About</a></li>
-        <li style="--i:3"><a class="m-link" href="blog.html"><small aria-hidden="true">04</small>Blog</a></li>
+        <li style="--i:3"><a class="m-link" href="blog.html" aria-current="page"><small aria-hidden="true">04</small>Blog</a></li>
         <li style="--i:4"><a class="m-link" href="careers.html"><small aria-hidden="true">05</small>Careers</a></li>
         <li style="--i:5" class="mt-8 flex flex-wrap gap-3"><a class="btn btn-primary" href="index.html#contact">Contact Us <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a><a class="btn btn-ghost" href="tel:+12092871835">+1 209 287 1835</a></li>
       </ul>

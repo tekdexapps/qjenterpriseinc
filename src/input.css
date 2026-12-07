@@ -109,42 +109,53 @@ body::after {
 }
 
 @layer components {
-  /* ---------- Floating capsule navbar ---------- */
-  header.site { position: sticky; top: 0; z-index: 40; padding: .75rem .75rem 0; transition: translate .5s var(--ease-out-expo); view-transition-name: site-header; }
-  header.site[data-hide] { translate: 0 -120%; }
-  .nav-shell {
-    position: relative; border-radius: 999px;
-    background: color-mix(in oklab, var(--panel) 62%, transparent);
-    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--ink) 9%, transparent), 0 10px 40px -18px color-mix(in oklab, #000 50%, transparent);
-    backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4);
-    transition: background-color .4s, box-shadow .4s, max-width .6s var(--ease-out-expo);
+  /* ---------- Navbar: flush bar, transparent over the hero, frosted once scrolled; never hides ---------- */
+  header.site { position: sticky; top: 0; z-index: 40; view-transition-name: site-header; }
+  header.site::before { /* the frost lives on a pseudo so the fixed mobile menu isn't trapped by backdrop-filter */
+    content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0;
+    background: color-mix(in oklab, var(--paper) 95%, transparent); box-shadow: inset 0 -1px 0 var(--rule);
+    backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    transition: opacity .4s;
   }
-  header.site[data-scrolled] .nav-shell { background: color-mix(in oklab, var(--panel) 82%, transparent); max-width: 1120px; }
-  .nav-progress { position: absolute; left: 1.5rem; right: 1.5rem; bottom: 0; height: 2px; border-radius: 2px; background: linear-gradient(90deg, transparent, var(--l-ai), var(--l-sw)); transform-origin: left; scale: 0 1; }
+  header.site[data-scrolled]::before, header.site:has(.menu-panel:not([hidden]))::before { opacity: 1; }
+  .nav-shell { position: relative; }
+  .nav-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--l-ai), var(--l-sw)); transform-origin: left; scale: 0 1; }
   @supports (animation-timeline: scroll()) {
     .nav-progress { animation: progress linear both; animation-timeline: scroll(root); }
     @keyframes progress { to { scale: 1 1; } }
   }
-  .nav-links { position: relative; padding: .3rem; border-radius: 999px; }
-  .nav-pill { /* sliding "train car" under the hovered or current link */
-    position: absolute; top: .3rem; bottom: .3rem; left: var(--px, 0); width: var(--pw, 0); border-radius: 999px;
-    background: color-mix(in oklab, var(--ink) 8%, transparent); opacity: var(--po, 0);
+  @media (min-width: 1024px) { .nav-links { position: absolute; left: 50%; translate: -50% 0; } }
+  .nav-links ul { counter-reset: nav; }
+  .nav-pill { /* hover underline that slides between links */
+    position: absolute; bottom: .15rem; height: 2px; left: calc(var(--px, 0px) + 1rem); width: calc(var(--pw, 0px) - 2rem); border-radius: 2px;
+    background: color-mix(in oklab, var(--ink) 35%, transparent); opacity: var(--po, 0);
     transition: left .45s var(--ease-out-expo), width .45s var(--ease-out-expo), opacity .3s;
   }
-  .nav-link { position: relative; z-index: 1; display: block; padding: .5rem 1rem; border-radius: 999px; color: var(--soft); font-weight: 500; transition: color .25s; }
+  .nav-link { position: relative; display: block; padding: .6rem 1rem; color: var(--soft); font-weight: 500; transition: color .25s; }
+  .nav-link::before { counter-increment: nav; content: "0" counter(nav); margin-right: .4rem; font-size: .66rem; font-weight: 600; letter-spacing: .06em; vertical-align: .35em; color: var(--l-ai); opacity: .75; }
   .nav-link:hover, .nav-link[aria-current="page"] { color: var(--ink); }
-  .nav-link[aria-current="page"]::after { content: ""; position: absolute; left: 50%; bottom: 3px; width: 5px; height: 5px; margin-left: -2.5px; border-radius: 50%; background: var(--l-ai); box-shadow: 0 0 10px var(--l-ai); }
+  /* current page underline: real element so it can carry a view-transition-name and glide to the next page's link */
+  .nav-cur { position: absolute; left: 1rem; right: 1rem; bottom: .15rem; height: 2px; border-radius: 2px; background: var(--l-ai); view-transition-name: nav-cur; }
   .icon-btn { display: grid; place-items: center; width: 2.6rem; height: 2.6rem; border-radius: 999px; color: var(--soft); transition: color .2s, background-color .2s, rotate .6s var(--ease-out-expo); }
   .icon-btn:hover { color: var(--ink); background: color-mix(in oklab, var(--ink) 8%, transparent); }
   [data-theme-toggle]:hover { rotate: 25deg; }
 
+  /* Hamburger: two bars slide together, then rotate into an X (and back) */
+  .burger { position: relative; width: 1.3rem; height: .8rem; }
+  .burger i { position: absolute; left: 0; right: 0; height: 2px; border-radius: 2px; background: currentColor; transition: translate .3s var(--ease-out-expo) .25s, rotate .3s var(--ease-out-expo), width .3s; }
+  .burger i:first-child { top: 0; } .burger i:last-child { bottom: 0; left: .4rem; }
+  [aria-expanded="true"] .burger i { transition: translate .3s var(--ease-out-expo), rotate .4s var(--ease-out-expo) .2s, left .3s; }
+  [aria-expanded="true"] .burger i:first-child { translate: 0 calc(.4rem - 1px); rotate: 45deg; }
+  [aria-expanded="true"] .burger i:last-child { translate: 0 calc(-.4rem + 1px); rotate: -45deg; left: 0; }
   /* Full-screen mobile menu: big display links that cascade in */
-  .menu-panel { position: fixed; inset: 0; z-index: -1; padding: 6.5rem 1.5rem 2rem; background: var(--paper); clip-path: circle(150% at calc(100% - 2.4rem) 2.4rem); transition: clip-path .7s var(--ease-out-expo), visibility 0s; }
+  .menu-panel { position: fixed; inset: 0; z-index: -1; padding: 5.5rem 1.5rem 2rem; background: var(--paper); clip-path: circle(150% at calc(100% - 2.4rem) 2.4rem); transition: clip-path .7s var(--ease-out-expo), visibility 0s; }
   .menu-panel[hidden] { display: block; visibility: hidden; clip-path: circle(0 at calc(100% - 2.4rem) 2.4rem); transition: clip-path .5s var(--ease-out-expo), visibility 0s .5s; }
   .menu-panel li { opacity: 0; translate: 0 24px; transition: opacity .5s, translate .7s var(--ease-out-expo); }
   .menu-panel:not([hidden]) li { opacity: 1; translate: 0 0; transition-delay: calc(var(--i, 0) * 50ms + 120ms); }
   .menu-panel .m-link { display: flex; align-items: baseline; gap: 1rem; padding: .55rem 0; font-family: var(--font-display); font-size: clamp(2.2rem, 10vw, 3.4rem); font-weight: 600; line-height: 1.05; border-bottom: 1px solid var(--rule); }
-  .menu-panel .m-link small { font-family: var(--font-sans); font-size: .8rem; font-weight: 500; color: var(--l-ai); }
+  .menu-panel .m-link small { width: 1.6rem; flex: none; font-family: var(--font-sans); font-size: .8rem; font-weight: 500; color: var(--l-ai); }
+  .menu-panel .m-link[aria-current="page"] { color: var(--l-ai); }
+  .menu-panel .m-link[aria-current="page"]::after { content: ""; width: .5rem; height: .5rem; margin-left: auto; align-self: center; border-radius: 50%; background: currentColor; }
 
   /* ---------- Buttons ---------- */
   .btn {
@@ -743,6 +754,8 @@ body::after {
   transition: opacity 1s var(--ease-out-expo), translate 1s var(--ease-out-expo), filter 1s var(--ease-out-expo);
   transition-delay: calc(var(--d, 0) * 90ms + var(--intro));
 }
+/* stacked on phones: no left-to-right stagger, each card reveals as it arrives */
+@media (max-width: 767px) { .js [data-reveal].in { transition-delay: var(--intro); } }
 .js [data-split] .w > span { translate: 0 105%; }
 .js [data-split].in .w > span { translate: 0 0; transition: translate 1.1s var(--ease-out-expo) calc(var(--i) * 55ms + var(--intro)); }
 
@@ -751,7 +764,7 @@ body::after {
 @keyframes flow { from { stroke-dashoffset: 1.035; } to { stroke-dashoffset: 0; } }
 
 @supports (animation-timeline: view()) {
-  .stat-line { transform-origin: left; animation: grow linear both; animation-timeline: view(); animation-range: entry 10% cover 40%; }
+  .stat-line { transform-origin: left; animation: grow linear both; animation-timeline: view(); animation-range: entry 25% cover 50%; }
   @keyframes grow { from { scale: 0 1; } to { scale: 1 1; } }
 }
 
@@ -771,10 +784,12 @@ body::after {
 
 /* Page transitions */
 @view-transition { navigation: auto; }
-::view-transition-old(root) { animation: vt-out .35s var(--ease-out-expo) both; }
-::view-transition-new(root) { animation: vt-in .6s var(--ease-out-expo) both; }
-@keyframes vt-out { to { opacity: 0; translate: 0 -12px; filter: blur(6px); } }
-@keyframes vt-in { from { opacity: 0; translate: 0 18px; filter: blur(6px); } }
+/* the header stays put (own name); the old page sinks back and dims while the new one rises over it like a sheet */
+::view-transition-old(root) { animation: vt-out .8s cubic-bezier(.7,0,.2,1) both; }
+::view-transition-new(root) { animation: vt-in .8s cubic-bezier(.7,0,.2,1) both; }
+::view-transition-group(nav-cur) { animation-duration: .6s; animation-timing-function: var(--ease-out-expo); }
+@keyframes vt-out { to { scale: .96; opacity: .35; filter: brightness(.6); } }
+@keyframes vt-in { from { clip-path: inset(100% 0 0 0 round 28px 28px 0 0); translate: 0 6vh; } to { clip-path: inset(0 round 0); } }
 
 /* Theme switch: new theme expands in a circle from the toggle */
 html.vt-theme::view-transition-old(root) { animation: none; }
