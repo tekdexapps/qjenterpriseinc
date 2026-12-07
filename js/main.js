@@ -3,8 +3,8 @@
 // EmailJS: create a free account at https://www.emailjs.com, then fill these in.
 // Template variables used: {{name}}, {{email}}, {{company}}, {{message}}
 const EMAILJS = {
-  publicKey: "YOUR_PUBLIC_KEY",
-  serviceId: "YOUR_SERVICE_ID",
+  publicKey: "YRJGHWTbqORvuXpm3",
+  serviceId: "service_j33fy9k",
   templateId: "YOUR_TEMPLATE_ID",
 };
 
