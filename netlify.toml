@@ -1,0 +1,9 @@
+[build]
+  command = "npm run dist"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # EmailJS public key, service ID and template ID are meant to ship in client JS (js/main.js).
+  # PRIVATE_KEY is never in the repo or the build, so it stays scanned.
+  SECRETS_SCAN_OMIT_KEYS = "PUBLIC_KEY,SERVICE_ID,TEMPLATE_ID"

@@ -1,15 +1,19 @@
 {
-    "name":  "qj-enterprise-site",
-    "private":  true,
-    "scripts":  {
-                    "build":  "tailwindcss -i src/input.css -o css/styles.css --minify",
-                    "dev":  "tailwindcss -i src/input.css -o css/styles.css --watch",
-                    "test":  "node tests/site.test.mjs . .impeccable/review/shots",
-                    "shots":  "node tests/site.test.mjs . .impeccable/review/shots shots"
-                },
-    "devDependencies":  {
-                            "@tailwindcss/cli":  "^4.3.5",
-                            "playwright-core":  "^1.65.2",
-                            "tailwindcss":  "^4.3.5"
-                        }
+  "name": "qj-enterprise-site",
+  "private": true,
+  "scripts": {
+    "build": "tailwindcss -i src/input.css -o css/styles.css --minify",
+    "dev": "tailwindcss -i src/input.css -o css/styles.css --watch",
+    "test": "node tests/site.test.mjs . .impeccable/review/shots",
+    "shots": "node tests/site.test.mjs . .impeccable/review/shots shots",
+    "dist": "npm run build && node -e \"const fs=require('fs');fs.rmSync('dist',{recursive:true,force:true});for(const f of ['index.html','about.html','blog.html','careers.html','css','js','img','fonts'])fs.cpSync(f,'dist/'+f,{recursive:true})\""
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "playwright-core": "^1.65.2",
+    "tailwindcss": "^4.3.5"
+  },
+  "engines": {
+    "node": ">=20"
+  }
 }
