@@ -1,11 +1,11 @@
 /* QJ Enterprise Inc site script */
 
-// EmailJS: create a free account at https://www.emailjs.com, then fill these in.
-// Template variables used: {{name}}, {{email}}, {{company}}, {{message}}
+// EmailJS IDs are filled in at build time by scripts/dist.mjs from env vars (Netlify) or .env (local).
+// Keep the placeholders here: real values never live in source. Template vars: {{name}} {{email}} {{company}} {{services}} {{message}}
 const EMAILJS = {
-  publicKey: "YRJGHWTbqORvuXpm3",
-  serviceId: "service_j33fy9k",
-  templateId: "template_gaq2hpv",
+  publicKey: "YOUR_PUBLIC_KEY",
+  serviceId: "YOUR_SERVICE_ID",
+  templateId: "YOUR_TEMPLATE_ID",
 };
 
 const $ = (s, r = document) => r.querySelector(s);

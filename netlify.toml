@@ -4,8 +4,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # EmailJS public key, service ID and template ID are meant to ship in client JS (js/main.js).
-  # PRIVATE_KEY is never in the repo or the build, so it stays scanned.
+  # PUBLIC_KEY, SERVICE_ID and TEMPLATE_ID are set as Netlify env vars and written into dist/js/main.js
+  # at build time (scripts/dist.mjs). EmailJS requires them in the browser, so the scanner must allow them
+  # in the output. PRIVATE_KEY is never used by the build and must not be added to Netlify.
   SECRETS_SCAN_OMIT_KEYS = "PUBLIC_KEY,SERVICE_ID,TEMPLATE_ID"
-  # Backstop if the Netlify env vars are named differently: main.js ships the public EmailJS IDs by design.
-  SECRETS_SCAN_OMIT_PATHS = "js/main.js,dist/js/main.js"

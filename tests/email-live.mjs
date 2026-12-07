@@ -3,16 +3,12 @@
 import { chromium } from "playwright-core";
 import http from "http"; import fs from "fs"; import path from "path";
 
-const env = Object.fromEntries(
-  (fs.existsSync(".env") ? fs.readFileSync(".env", "utf8") : "").split(/\r?\n/)
-    .filter((l) => l.includes("=") && !l.trim().startsWith("#"))
-    .map((l) => { const i = l.indexOf("="); return [l.slice(0, i).trim(), l.slice(i + 1).trim().replace(/^["']|["']$/g, "")]; })
-);
-const to = process.env.EMAIL || env.EMAIL;
+try { process.loadEnvFile(); } catch {}
+const to = process.env.EMAIL;
 if (!to) { console.error("Set EMAIL in .env (the inbox to use for testing)."); process.exit(1); }
 
 const mime = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".png": "image/png", ".woff2": "font/woff2" };
-const root = path.resolve(".");
+const root = path.resolve("dist"); // built by npm run dist, with the EmailJS IDs filled in
 const srv = http.createServer((q, s) => {
   const u = decodeURIComponent(q.url.split("?")[0]);
   const f = path.join(root, u === "/" ? "index.html" : u);
