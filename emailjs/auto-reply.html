@@ -6,25 +6,197 @@
     From Name: QJ Enterprise Inc
     Reply To:  the EMAIL value from .env
   Paste everything below this comment into the auto-reply's HTML editor.
+  Logo: https://qjenterpriseinc.net/img/logo-email.png (PNG, because email clients don't render SVG)
 -->
-<div style="margin:0;padding:32px 16px;background:#eef2f8;font-family:Arial,Helvetica,sans-serif;color:#0b1530">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:560px;margin:0 auto;background:#ffffff;border-radius:16px;overflow:hidden">
+<style>
+  @import url("https://api.fontshare.com/v2/css?f[]=clash-display@600&f[]=satoshi@400,500,700&display=swap");
+
+  @media (max-width:520px) {
+    .qj-px {
+      padding-left:24px !important;
+      padding-right:24px !important;
+    }
+    .qj-h1 {
+      font-size:36px !important;
+    }
+  }
+</style>
+
+<div style="margin:0;padding:36px 12px;background:#060b18;font-family:'Satoshi','Segoe UI',Helvetica,Arial,sans-serif;color:#e8edf7;-webkit-font-smoothing:antialiased">
+
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0">
+    Thanks {{name}}. We've received your project inquiry and will be in touch soon.
+  </div>
+
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+    bgcolor="#0a1122"
+    style="max-width:600px;margin:0 auto;background:#0a1122;border:1px solid #1f2a44;border-radius:22px;overflow:hidden;border-collapse:separate">
+
+    <!-- Accent strip -->
     <tr>
-      <td style="background:#0a1122;padding:28px 32px;color:#ffffff">
-        <table role="presentation" cellpadding="0" cellspacing="0"><tr><td style="padding-right:12px;vertical-align:middle"><img src="https://qjenterpriseinc.net/img/logo-email.png" width="36" height="36" alt="" style="display:block;width:36px;height:36px;border:0;outline:none"></td><td style="vertical-align:middle;font-size:20px;font-weight:bold;color:#ffffff">QJ Enterprise <span style="font-size:11px;letter-spacing:2px;color:#6f9bff">INC</span></td></tr></table>
+      <td style="padding:0;font-size:0;line-height:0">
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+          <tr>
+            <td height="4" bgcolor="#2558e8"></td>
+            <td height="4" bgcolor="#38b2ff"></td>
+            <td height="4" bgcolor="#8cc8ff"></td>
+            <td height="4" bgcolor="#22c3d6"></td>
+            <td height="4" bgcolor="#2a54c9"></td>
+          </tr>
+        </table>
       </td>
     </tr>
+
+    <!-- Header and hero -->
     <tr>
-      <td style="padding:32px">
-        <div style="font-size:24px;font-weight:bold;line-height:1.25">Thanks, {{name}}. Your brief is with our team.</div>
-        <p style="font-size:15px;line-height:1.6;color:#3b4459;margin:16px 0 0">We read every message ourselves. Someone who works on {{services}} will reply within one business day, usually with a few questions and times for a short call.</p>
-        <div style="margin-top:24px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#1f4fd6;font-weight:bold">What you sent</div>
-        <div style="margin-top:8px;padding:18px 20px;background:#f4f6fb;border-radius:8px;font-size:14px;line-height:1.6;color:#3b4459;white-space:pre-wrap">{{message}}</div>
-        <p style="font-size:15px;line-height:1.6;color:#3b4459;margin:24px 0 0">Need to add something? Just reply to this email, or call us on <a href="tel:+12092871835" style="color:#1f4fd6">+1 209 287 1835</a>.</p>
+      <td class="qj-px"
+        style="padding:30px 44px 42px;background-image:radial-gradient(ellipse at 100% 0%,rgba(77,130,255,.28),rgba(10,17,34,0) 62%)">
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+          <tr>
+            <td style="vertical-align:middle">
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="padding-right:10px;vertical-align:middle">
+                    <img src="https://qjenterpriseinc.net/img/logo-email.png" width="32" height="32" alt="" style="display:block;width:32px;height:32px;border:0;outline:none">
+                  </td>
+                  <td style="vertical-align:middle;white-space:nowrap;font-family:'Clash Display','Satoshi',sans-serif;font-size:18px;font-weight:600;color:#e8edf7">
+                    QJ Enterprise<sup style="font-size:9px;font-weight:700;letter-spacing:1.5px;color:#4d82ff;margin-left:3px">INC</sup>
+                  </td>
+                </tr>
+              </table>
+            </td>
+
+            <td align="right"
+              style="vertical-align:middle;white-space:nowrap;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#22c3d6">
+              &#10003;&nbsp; Received
+            </td>
+          </tr>
+        </table>
+
+        <div style="height:58px;font-size:0;line-height:58px">&nbsp;</div>
+
+        <div style="font-size:12px;font-weight:700;letter-spacing:2.4px;text-transform:uppercase;color:#4d82ff">
+          Message received
+        </div>
+
+        <div class="qj-h1"
+          style="margin-top:16px;font-family:'Clash Display','Satoshi',sans-serif;font-size:46px;line-height:1.08;font-weight:600;letter-spacing:-1.2px;color:#ffffff">
+          Thank you,<br>
+          <span style="color:#9aa6bf">{{name}}.</span>
+        </div>
+
+        <div style="margin-top:22px;font-size:16px;line-height:1.7;color:#c0cbe0">
+          Your message has successfully landed in our inbox. We appreciate you considering QJ Enterprise for your next project.
+        </div>
+
+        <table role="presentation" cellpadding="0" cellspacing="0" style="margin-top:26px">
+          <tr>
+            <td style="padding:9px 16px;border:1px solid #2a3a63;border-radius:999px;background:#111a30;font-size:13px;font-weight:600;color:#e8edf7">
+              <span style="color:#22c3d6">&#10003;</span>
+              &nbsp; Inquiry successfully submitted
+            </td>
+          </tr>
+        </table>
+
       </td>
     </tr>
+
+    <!-- Message -->
     <tr>
-      <td style="padding:18px 32px;border-top:1px solid #e3e8f2;font-size:12px;color:#5a6478;line-height:1.6">QJ Enterprise Inc &middot; Offices in LA, California<br>You're receiving this because you contacted us through our website.</td>
+      <td class="qj-px" style="padding:0 44px">
+
+        <div style="border-top:2px dotted #2a3a63;font-size:0;line-height:0">&nbsp;</div>
+
+        <div style="padding-top:34px;font-family:'Clash Display',Georgia,sans-serif;font-size:56px;line-height:.6;font-weight:600;color:#4d82ff">
+          &ldquo;
+        </div>
+
+        <div style="padding:2px 0 34px;font-size:16px;line-height:1.8;color:#e8edf7">
+          Every great collaboration starts with a conversation. Our team will review your requirements and get back to you as soon as possible.
+          <br><br>
+          In the meantime, there's nothing else you need to do. We've got your inquiry.
+        </div>
+
+      </td>
     </tr>
+
+    <!-- Submitted details -->
+    <tr>
+      <td class="qj-px" style="padding:0 44px">
+
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+          bgcolor="#111a30"
+          style="background:#111a30;border:1px solid #1f2a44;border-radius:16px;border-collapse:separate">
+
+          <tr>
+            <td style="padding:20px 22px;border-bottom:1px solid #1f2a44">
+
+              <div style="font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#9aa6bf">
+                <span style="color:#4d82ff">01</span>&nbsp; Your requested service
+              </div>
+
+              <div style="margin-top:8px;font-size:15px;font-weight:600;color:#e8edf7">
+                {{services}}
+              </div>
+
+            </td>
+          </tr>
+
+          <tr>
+            <td style="padding:20px 22px">
+
+              <div style="font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase;color:#9aa6bf">
+                <span style="color:#4d82ff">02</span>&nbsp; Your message
+              </div>
+
+              <div style="margin-top:10px;font-size:14px;line-height:1.8;color:#c0cbe0;white-space:pre-wrap">
+                {{message}}
+              </div>
+
+            </td>
+          </tr>
+
+        </table>
+
+      </td>
+    </tr>
+
+    <!-- Closing -->
+    <tr>
+      <td class="qj-px" style="padding:38px 44px 44px">
+
+        <div style="font-family:'Clash Display','Satoshi',sans-serif;font-size:25px;font-weight:600;color:#ffffff">
+          Let's build something great.
+        </div>
+
+        <div style="margin-top:12px;font-size:14px;line-height:1.7;color:#9aa6bf">
+          Thank you for reaching out to QJ Enterprise. We're looking forward to learning more about your vision.
+        </div>
+
+        <div style="margin-top:28px;font-size:14px;font-weight:600;color:#e8edf7">
+          Best regards,<br>
+          <span style="color:#8cc8ff">The QJ Enterprise Team</span>
+        </div>
+
+      </td>
+    </tr>
+
+    <!-- Footer -->
+    <tr>
+      <td class="qj-px" bgcolor="#080e1d"
+        style="padding:22px 44px;background:#080e1d;border-top:1px solid #1f2a44;font-size:12px;line-height:1.8;color:#9aa6bf">
+
+        QJ Enterprise Inc
+        <br>
+        Thank you for being interested in working with us.
+        <br><br>
+        <span style="color:#8a97b0">
+          This is an automated confirmation email. Please do not reply directly to this message.
+        </span>
+
+      </td>
+    </tr>
+
   </table>
 </div>
