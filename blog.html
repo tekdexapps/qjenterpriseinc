@@ -58,83 +58,106 @@
   </header>
 
   <main id="main">
-    <section class="mx-auto max-w-[1320px] px-5 pt-16 pb-12 md:px-8 md:pt-24">
-      <h1 data-split class="max-w-[16ch] text-5xl leading-[1.02] font-semibold tracking-[-0.01em] md:text-7xl">Insights, innovation &amp; technology</h1>
-      <p data-reveal style="--d:1" class="mt-6 max-w-[52ch] text-lg leading-relaxed text-soft">Field-tested thinking from our engineers on AI, cloud, software and security.</p>
+    <!-- Header over the same circuit lines as Home -->
+    <section class="hero overflow-x-clip" data-hero>
+      <svg class="hero-lines" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d="M-20 500H180L250 430H460"/><path d="M1460 50H1260L1200 110H980"/>
+        <path class="run" pathLength="1" d="M-20 500H180L250 430H460"/><path class="run" pathLength="1" style="animation-delay:-5s;animation-duration:12s" d="M1460 50H1260L1200 110H980"/>
+      </svg>
+      <div class="mx-auto grid max-w-[1320px] gap-6 px-5 pt-16 pb-14 md:px-8 md:pt-24 lg:grid-cols-12 lg:items-end">
+        <div class="lg:col-span-7">
+          <p data-reveal class="eyebrow">The QJ journal</p>
+          <h1 data-split class="mt-6 text-[2.8rem] leading-[1.02] tracking-[-0.01em] sm:text-6xl lg:text-[4.5rem]">Insights, innovation &amp; <span class="text-l-ai">technology</span></h1>
+        </div>
+        <p data-reveal style="--d:2" class="max-w-[42ch] text-lg leading-relaxed text-soft lg:col-span-5 lg:justify-self-end">Field-tested thinking from our engineers on AI, cloud, software and security.</p>
+      </div>
     </section>
 
-    <!-- Featured -->
+    <!-- Featured: full-bleed duotone story -->
     <section class="mx-auto max-w-[1320px] px-5 md:px-8" aria-label="Featured article">
-      <article data-reveal data-spot class="grid overflow-hidden rounded-[20px] border border-rule bg-panel/60 lg:grid-cols-12">
-        <div class="relative min-h-[240px] bg-brand lg:col-span-6">
-          <svg class="absolute inset-0 size-full" viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <g stroke="var(--on-brand)" stroke-width="10" opacity=".9"><path d="M-20 250H180L280 150H620"/><path d="M-20 300H230L330 200H620" opacity=".55"/><path d="M120 -20V90L200 170" opacity=".35"/></g>
-            <g fill="var(--l-ai)" stroke="var(--on-brand)" stroke-width="6"><circle cx="180" cy="250" r="14"/><circle cx="420" cy="150" r="14"/><circle cx="330" cy="200" r="10"/></g>
-          </svg>
-        </div>
-        <div class="p-8 md:p-12 lg:col-span-6">
-          <p class="flex items-center gap-3 text-sm text-soft"><span class="bullet" style="--c:var(--l-ai)"></span>AI &amp; Machine Learning <span aria-hidden="true">/</span> <span class="num">July 28, 2026</span> <span aria-hidden="true">/</span> 6 min read</p>
-          <h2 class="mt-6 text-3xl font-semibold tracking-tight md:text-4xl">The Future of Generative AI in Enterprise Workflows</h2>
-          <p class="mt-4 max-w-[52ch] leading-relaxed text-soft">How large language models are moving from pilots to production, and what it takes to deploy them safely across real business processes.</p>
-          <p class="mt-8 flex items-center gap-3"><span class="grid size-10 place-items-center rounded-full bg-ghost font-semibold">S</span><span><span class="block font-medium">Dr. Sarah Chen</span><span class="text-sm text-soft">Head of AI Research</span></span></p>
+      <article data-reveal class="bl-feat">
+        <img src="img/blog/genai.webp" alt="" width="1100" height="760" decoding="async" fetchpriority="high">
+        <span class="bl-pill"><i class="ph-fill ph-star-four" aria-hidden="true"></i>Featured</span>
+        <div class="bl-feat-body">
+          <p class="bl-meta"><span>AI &amp; Machine Learning</span><span aria-hidden="true">·</span><span class="num">July 28, 2026</span><span aria-hidden="true">·</span>6 min read</p>
+          <h2>The Future of Generative AI in Enterprise Workflows</h2>
+          <p class="bl-ex">How large language models are moving from pilots to production, and what it takes to deploy them safely across real business processes.</p>
+          <p class="bl-by"><span class="bl-av" aria-hidden="true">SC</span><span><b>Dr. Sarah Chen</b>Head of AI Research</span></p>
         </div>
       </article>
     </section>
 
     <!-- All articles -->
-    <section class="mx-auto max-w-[1320px] px-5 py-20 md:px-8 md:py-24" aria-labelledby="all-h" data-blog>
-      <div class="flex flex-wrap items-end justify-between gap-6">
-        <h2 id="all-h" class="text-3xl font-semibold tracking-[-0.01em] md:text-4xl">All articles</h2>
-        <p data-blog-count class="text-sm text-soft" aria-live="polite">Showing 6 articles</p>
+    <section class="mx-auto max-w-[1320px] px-5 py-24 md:px-8 md:py-32" aria-labelledby="all-h" data-blog>
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-end">
+        <h2 id="all-h" data-split class="text-4xl tracking-[-0.01em] md:text-6xl lg:col-span-7">All articles</h2>
+        <p data-blog-count class="text-soft lg:col-span-5 lg:justify-self-end" aria-live="polite">Showing 6 articles</p>
       </div>
-      <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter by category">
-        <button type="button" class="chip filter" data-filter="all" aria-pressed="true">All</button>
-        <button type="button" class="chip filter" data-filter="ai" aria-pressed="false">AI &amp; Machine Learning</button>
-        <button type="button" class="chip filter" data-filter="cloud" aria-pressed="false">Cloud Technology</button>
-        <button type="button" class="chip filter" data-filter="sw" aria-pressed="false">Software Engineering</button>
-        <button type="button" class="chip filter" data-filter="sec" aria-pressed="false">Cybersecurity</button>
-        <button type="button" class="chip filter" data-filter="auto" aria-pressed="false">Automation</button>
+      <div class="bl-filters mt-10" role="group" aria-label="Filter by category">
+          <button type="button" class="chip filter" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip filter" data-filter="ai" aria-pressed="false">AI &amp; Machine Learning</button>
+          <button type="button" class="chip filter" data-filter="cloud" aria-pressed="false">Cloud Technology</button>
+          <button type="button" class="chip filter" data-filter="sw" aria-pressed="false">Software Engineering</button>
+          <button type="button" class="chip filter" data-filter="sec" aria-pressed="false">Cybersecurity</button>
+          <button type="button" class="chip filter" data-filter="auto" aria-pressed="false">Automation</button>
       </div>
-
-      <div class="mt-10 grid gap-x-8 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
-        <article data-cat="cloud" data-reveal class="route" style="--c:var(--l-cloud)">
-          <p class="text-sm text-soft">Cloud Technology <span aria-hidden="true">/</span> <span class="num">July 24, 2026</span></p>
-          <h3 class="mt-3 text-xl font-semibold tracking-tight">Architecting for Scale: Serverless vs Edge Computing in 2026</h3>
-          <p class="mt-3 leading-relaxed text-soft">Where each model shines, where it costs you, and how to choose for latency-sensitive products.</p>
-          <p class="mt-5 text-sm"><span class="font-medium">Marcus Vance</span> <span class="text-soft">/ 5 min read</span></p>
+      <div class="mt-12 grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-3">
+        <article data-cat="cloud" data-reveal style="--d:0" class="bl-card">
+          <figure class="bl-thumb"><img src="img/services/cloud.webp" alt="" width="1100" height="760" loading="lazy" decoding="async"><figcaption class="bl-tag">Cloud Technology</figcaption></figure>
+          <p class="bl-meta"><span class="num">July 24, 2026</span><span aria-hidden="true">·</span>5 min read</p>
+          <h3>Architecting for Scale: Serverless vs Edge Computing in 2026</h3>
+          <p class="bl-ex">Where each model shines, where it costs you, and how to choose for latency-sensitive products.</p>
+          <p class="bl-by"><span class="bl-av" aria-hidden="true">MV</span>Marcus Vance</p>
         </article>
-        <article data-cat="sw" data-reveal style="--d:1;--c:var(--l-sw)" class="route">
-          <p class="text-sm text-soft">Software Engineering <span aria-hidden="true">/</span> <span class="num">July 19, 2026</span></p>
-          <h3 class="mt-3 text-xl font-semibold tracking-tight">Clean Architecture &amp; Domain-Driven Design in Modern React Apps</h3>
-          <p class="mt-3 leading-relaxed text-soft">Keeping business logic independent of the UI so large front-end codebases stay easy to change.</p>
-          <p class="mt-5 text-sm"><span class="font-medium">Elena Rostova</span> <span class="text-soft">/ 8 min read</span></p>
+        <article data-cat="sw" data-reveal style="--d:1" class="bl-card">
+          <figure class="bl-thumb"><img src="img/services/sw.webp" alt="" width="1100" height="760" loading="lazy" decoding="async"><figcaption class="bl-tag">Software Engineering</figcaption></figure>
+          <p class="bl-meta"><span class="num">July 19, 2026</span><span aria-hidden="true">·</span>8 min read</p>
+          <h3>Clean Architecture &amp; Domain-Driven Design in Modern React Apps</h3>
+          <p class="bl-ex">Keeping business logic independent of the UI so large front-end codebases stay easy to change.</p>
+          <p class="bl-by"><span class="bl-av" aria-hidden="true">ER</span>Elena Rostova</p>
         </article>
-        <article data-cat="sec" data-reveal style="--d:2;--c:var(--l-data)" class="route">
-          <p class="text-sm text-soft">Cybersecurity <span aria-hidden="true">/</span> <span class="num">July 15, 2026</span></p>
-          <h3 class="mt-3 text-xl font-semibold tracking-tight">Zero Trust Security Blueprint for Multi-Cloud Architectures</h3>
-          <p class="mt-3 leading-relaxed text-soft">A practical framework for identity, segmentation and continuous verification across providers.</p>
-          <p class="mt-5 text-sm"><span class="font-medium">Alex Thorne</span> <span class="text-soft">/ 7 min read</span></p>
+        <article data-cat="sec" data-reveal style="--d:2" class="bl-card">
+          <figure class="bl-thumb"><img src="img/blog/sec.webp" alt="" width="1100" height="760" loading="lazy" decoding="async"><figcaption class="bl-tag">Cybersecurity</figcaption></figure>
+          <p class="bl-meta"><span class="num">July 15, 2026</span><span aria-hidden="true">·</span>7 min read</p>
+          <h3>Zero Trust Security Blueprint for Multi-Cloud Architectures</h3>
+          <p class="bl-ex">A practical framework for identity, segmentation and continuous verification across providers.</p>
+          <p class="bl-by"><span class="bl-av" aria-hidden="true">AT</span>Alex Thorne</p>
         </article>
-        <article data-cat="auto" data-reveal class="route" style="--c:var(--l-auto)">
-          <p class="text-sm text-soft">Automation <span aria-hidden="true">/</span> <span class="num">July 10, 2026</span></p>
-          <h3 class="mt-3 text-xl font-semibold tracking-tight">Building Autonomous Agentic Workflows with Python &amp; LangChain</h3>
-          <p class="mt-3 leading-relaxed text-soft">Designing agents that plan, call tools and recover from errors without constant supervision.</p>
-          <p class="mt-5 text-sm"><span class="font-medium">David Kim</span> <span class="text-soft">/ 6 min read</span></p>
+        <article data-cat="auto" data-reveal style="--d:0" class="bl-card">
+          <figure class="bl-thumb"><img src="img/services/auto.webp" alt="" width="1100" height="760" loading="lazy" decoding="async"><figcaption class="bl-tag">Automation</figcaption></figure>
+          <p class="bl-meta"><span class="num">July 10, 2026</span><span aria-hidden="true">·</span>6 min read</p>
+          <h3>Building Autonomous Agentic Workflows with Python &amp; LangChain</h3>
+          <p class="bl-ex">Designing agents that plan, call tools and recover from errors without constant supervision.</p>
+          <p class="bl-by"><span class="bl-av" aria-hidden="true">DK</span>David Kim</p>
         </article>
-        <article data-cat="ai" data-reveal style="--d:1;--c:var(--l-ai)" class="route">
-          <p class="text-sm text-soft">AI &amp; Machine Learning <span aria-hidden="true">/</span> <span class="num">July 04, 2026</span></p>
-          <h3 class="mt-3 text-xl font-semibold tracking-tight">Fine-Tuning Open-Source LLMs for Domain-Specific Enterprise Tasks</h3>
-          <p class="mt-3 leading-relaxed text-soft">When fine-tuning beats prompting, how to prepare data, and how to evaluate the results.</p>
-          <p class="mt-5 text-sm"><span class="font-medium">Dr. Sarah Chen</span> <span class="text-soft">/ 9 min read</span></p>
+        <article data-cat="ai" data-reveal style="--d:1" class="bl-card">
+          <figure class="bl-thumb"><img src="img/services/ai.webp" alt="" width="1100" height="760" loading="lazy" decoding="async"><figcaption class="bl-tag">AI &amp; Machine Learning</figcaption></figure>
+          <p class="bl-meta"><span class="num">July 04, 2026</span><span aria-hidden="true">·</span>9 min read</p>
+          <h3>Fine-Tuning Open-Source LLMs for Domain-Specific Enterprise Tasks</h3>
+          <p class="bl-ex">When fine-tuning beats prompting, how to prepare data, and how to evaluate the results.</p>
+          <p class="bl-by"><span class="bl-av" aria-hidden="true">SC</span>Dr. Sarah Chen</p>
         </article>
-        <article data-cat="cloud" data-reveal style="--d:2;--c:var(--l-cloud)" class="route">
-          <p class="text-sm text-soft">Cloud Technology <span aria-hidden="true">/</span> <span class="num">June 29, 2026</span></p>
-          <h3 class="mt-3 text-xl font-semibold tracking-tight">The Shift to Cloud-Native Microservices: Best Practices &amp; Pitfalls</h3>
-          <p class="mt-3 leading-relaxed text-soft">Lessons from breaking up monoliths: service boundaries, observability and data ownership.</p>
-          <p class="mt-5 text-sm"><span class="font-medium">Marcus Vance</span> <span class="text-soft">/ 5 min read</span></p>
+        <article data-cat="cloud" data-reveal style="--d:2" class="bl-card">
+          <figure class="bl-thumb"><img src="img/blog/micro.webp" alt="" width="1100" height="760" loading="lazy" decoding="async"><figcaption class="bl-tag">Cloud Technology</figcaption></figure>
+          <p class="bl-meta"><span class="num">June 29, 2026</span><span aria-hidden="true">·</span>5 min read</p>
+          <h3>The Shift to Cloud-Native Microservices: Best Practices &amp; Pitfalls</h3>
+          <p class="bl-ex">Lessons from breaking up monoliths: service boundaries, observability and data ownership.</p>
+          <p class="bl-by"><span class="bl-av" aria-hidden="true">MV</span>Marcus Vance</p>
         </article>
       </div>
       <p data-blog-empty hidden class="mt-10 text-soft">No articles in this category yet. Check back soon.</p>
+    </section>
+
+    <!-- CTA: cobalt panel, as on About -->
+    <section class="mx-auto max-w-[1320px] px-5 pb-24 md:px-8 md:pb-32">
+      <div data-reveal class="ab-cta brand-band">
+        <svg class="pointer-events-none absolute inset-0 h-full w-full opacity-[.14]" viewBox="0 0 1200 400" preserveAspectRatio="none" fill="none" stroke="#ffffff" stroke-width="2" aria-hidden="true"><path d="M0 300H260L340 220H720L800 300H1200"/><path d="M0 80H520L580 140H1200"/></svg>
+        <h2 data-split class="relative max-w-[18ch] text-4xl tracking-[-0.01em] md:text-6xl">Want this thinking on your project?</h2>
+        <div class="relative flex flex-wrap gap-3">
+          <a href="index.html#contact" class="btn ab-btn-light">Talk to an engineer <i class="ph ph-arrow-right" aria-hidden="true"></i></a>
+          <a href="index.html#services" class="btn ab-btn-line">Explore services <i class="ph ph-arrow-up-right" aria-hidden="true"></i></a>
+        </div>
+      </div>
     </section>
   </main>
 
