@@ -31,7 +31,7 @@ Full-stack technology partner: AI, custom software, cloud (AWS/Azure/GCP), data 
 ## Brand Commitments
 
 - Name: QJ Enterprise Inc
-- Address: 6575 Concerto Dr, Eastvale, CA 92880
+- Address: Offices in LA, California
 - Phone: +1 209 287 1835
 - Email: info@qjenterpriseinc.net
 - Needs a wordmark logo and favicon (created in this build).
